@@ -165,7 +165,7 @@ main { flex: 1; display: flex; flex-direction: column; gap: 1rem; min-height: 0;
 .part__none { margin: 0.25rem 0 0 0.2rem; color: var(--ink-2); font-size: 0.85rem; }
 .sess .ghost { align-self: flex-start; font-weight: 600; }
 
-/* ---- backlog view ---- */
+/* ---- view of the open entries ---- */
 .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: start; flex: 1; }
 .entry__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.7rem; align-items: start; }
 .entry__side { display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; font-size: 0.85rem; color: var(--ink-2); white-space: nowrap; }
@@ -254,8 +254,8 @@ a.ghost { display: inline-block; text-decoration: none; font-weight: 600; }
 <header class="bar">
   <div class="bar__id"><h1 id="team">Meeting board</h1><p id="subtitle"></p></div>
   <div class="views" role="group" aria-label="View">
-    <button type="button" data-view="board">Board</button>
-    <button type="button" data-view="backlog">Backlog</button>
+    <button type="button" data-view="week">By week</button>
+    <button type="button" data-view="open">Open</button>
     <button type="button" data-view="meeting">Meeting</button>
   </div>
   <div class="bar__tools">
@@ -266,7 +266,7 @@ a.ghost { display: inline-block; text-decoration: none; font-weight: 600; }
     <div class="pop" id="help" hidden>
       <h2>Keyboard shortcuts</h2>
       <dl>
-        <dt><kbd>B</kbd> <kbd>L</kbd> <kbd>M</kbd></dt><dd>Views Board, Backlog, Meeting</dd>
+        <dt><kbd>W</kbd> <kbd>O</kbd> <kbd>M</kbd></dt><dd>Views By week, Open, Meeting</dd>
         <dt><kbd>Space</kbd></dt><dd>Starts or pauses the time cursor</dd>
         <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Displays the previous or the next block, without moving the time cursor</dd>
         <dt><kbd>T</kbd></dt><dd>Shows or hides the time left in the block of the time cursor</dd>
@@ -357,7 +357,7 @@ const state = {
   board: embedded,
   signature: null,
   error: null,
-  view: store.get('mb.view', 'board'),
+  view: store.get('mb.view', 'week'),
   meetingId: null,
   run: store.get('mb.run', null),
   showTime: store.get('mb.showTime', false),
@@ -549,7 +549,7 @@ function meetingCard(meeting) {
     h('ul', { class: 'parts' }, agenda.groups.map(partOf)),
     h('button', { type: 'button', class: 'ghost', onclick: () => { state.meetingId = meeting.id; setView('meeting'); } }, 'Open this meeting'));
 }
-function viewBoard() {
+function viewWeek() {
   const meetings = state.board.meetings;
   return [meetings.length
     ? h('section', { class: `schedule${meetings.length === 1 ? ' schedule--single' : ''}`, 'aria-label': 'Upcoming meetings',
@@ -557,7 +557,7 @@ function viewBoard() {
     : h('section', { class: 'panel' }, empty('No upcoming meeting is defined. Add iterations to the field Scheduled of the GitHub project.'))];
 }
 
-// ---------- backlog view: the open entries of each kind ----------
+// ---------- view Open: the open entries of each kind ----------
 const blockedFirst = (items) => [...items].sort((a, b) => Number(b.blocked) - Number(a.blocked));
 const shadeOf = (source) => {
   const blocks = state.board.blocks;
@@ -580,7 +580,7 @@ function area(label, source, entries, row, none) {
     h('div', { class: 'area__head', style: `--tint: ${shadeOf(source)}` }, h('h2', {}, label), h('span', { class: 'count num' }, entries.length)),
     entries.length ? h('ul', { class: 'rows' }, entries.map(row)) : empty(none));
 }
-function viewBacklog() {
+function viewOpen() {
   const open = (kind) => state.board.items.filter((i) => i.kind === kind && i.open && !isDone(i));
   const rank = { 'in progress': 0, scheduled: 1, proposed: 2 };
   const byState = (a, b) => (rank[a.status.toLowerCase()] ?? 3) - (rank[b.status.toLowerCase()] ?? 3);
@@ -716,7 +716,7 @@ function tick() {
 }
 
 // ---------- shell ----------
-const VIEWS = { board: viewBoard, backlog: viewBacklog, meeting: viewMeeting };
+const VIEWS = { week: viewWeek, open: viewOpen, meeting: viewMeeting };
 function setView(view) { state.view = view; store.set('mb.view', view); render(); }
 
 function render() {
@@ -728,15 +728,15 @@ function render() {
       h('button', { type: 'button', class: 'ghost', onclick: () => load(true) }, 'Try again'));
   }
   if (!board) { $('view').replaceChildren(state.error ? '' : empty('Reading the GitHub project…')); return; }
-  if (!VIEWS[state.view]) state.view = 'board';
+  if (!VIEWS[state.view]) state.view = 'week';
 
   if (!board.meetings.some((s) => s.id === state.meetingId)) state.meetingId = upcomingId();
   const meeting = board.meetings.find((s) => s.id === state.meetingId);
-  $('team').textContent = board.team;
-  document.title = `${board.team} meeting board`;
+  $('team').textContent = board.title;
+  document.title = board.title;
   $('subtitle').textContent = state.view === 'meeting' && meeting
     ? `Meeting of ${fmtDay(meeting.date)}, ${board.meeting.time}`
-    : state.view === 'backlog' ? 'Open entries' : 'Upcoming meetings';
+    : state.view === 'open' ? 'Open entries' : 'Upcoming meetings';
   const select = $('meeting-select');
   select.hidden = state.view !== 'meeting' || board.meetings.length < 2;
   select.replaceChildren(...board.meetings.map((s) => h('option', { value: s.id, selected: s.id === state.meetingId }, fmtDay(s.date))));
@@ -802,8 +802,8 @@ document.addEventListener('keydown', (event) => {
   if (/^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName)) return;
   const key = event.key.toLowerCase();
   if (key === 'escape') showPop(null);
-  else if (key === 'b') setView('board');
-  else if (key === 'l') setView('backlog');
+  else if (key === 'w') setView('week');
+  else if (key === 'o') setView('open');
   else if (key === 'm') setView('meeting');
   else if (key === 'f') (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {});
   else if (state.view === 'meeting' && state.board && state.run) {

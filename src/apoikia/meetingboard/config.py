@@ -74,7 +74,7 @@ DEFAULT_BLOCKS: tuple[Block, ...] = (
 class Config:
     organization: str
     project_number: int
-    team_name: str = "Research team"
+    title: str = "Team meetings"
     cache_seconds: int = 30
     meetings_ahead: int = 4
     meeting: MeetingTime = field(default_factory=MeetingTime)
@@ -131,7 +131,7 @@ def parse(data: Mapping[str, Any]) -> Config:
     return Config(
         organization=_require(data, "organization", str),
         project_number=_require(data, "project_number", int),
-        team_name=data.get("team_name", "Research team"),
+        title=data.get("title", "Team meetings"),
         cache_seconds=data.get("cache_seconds", 30),
         meetings_ahead=data.get("meetings_ahead", 4),
         meeting=meeting,

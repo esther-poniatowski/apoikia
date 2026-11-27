@@ -1,7 +1,7 @@
 # Which GitHub Project the dashboard reads. Nothing here is secret.
 organization = "{{ org_login }}"
 project_number = {{ team_workspace.meetings.project_number }}
-team_name = "{{ team_workspace.team_name }}"
+title = "Team meetings"
 
 cache_seconds = 30      # minimum delay between two reads of the GitHub API
 meetings_ahead = 4      # number of upcoming meetings shown on the board

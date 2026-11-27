@@ -66,7 +66,7 @@ class Meeting:
 
 @dataclass(frozen=True, slots=True)
 class Board:
-    team: str
+    title: str
     project: Mapping[str, str]
     today: str
     generated_at: str
@@ -284,7 +284,7 @@ def build_board(
     # Stable sort: an explicit Order value wins, the project's own order breaks ties.
     items.sort(key=lambda item: (item.order is None, item.order or 0.0))
     return Board(
-        team=config.team_name,
+        title=config.title,
         project={"title": project["title"], "url": project["url"]},
         today=today.isoformat(),
         generated_at=(now or datetime.now(UTC)).isoformat(timespec="seconds"),
