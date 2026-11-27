@@ -52,10 +52,13 @@ A new Project is private: only the members of the organization see it.
 
 **Adding the field `Nature`.** A view shows and groups the presentations by nature only when the nature is a field of the Project, and a form cannot fill such a field. Add a field named `Nature`, of type *Single select*, with the options of the [form](../usage/forms.md#nature): `Research`, `Literature`, `Conference`, `Tutorial` and `Rehearsal`. The workflow `.github/workflows/project-fields.yml` of the repository copies the answer of the form to this field, each time a presentation is posted or edited.
 
-The workflow writes to the Project with a token, which the repository stores as a secret:
+The workflow writes to the Project as a *GitHub App* of the organization: an identity of its own, independent of any member, from which the workflow obtains a short-lived token at each run.
 
-1. Create a token allowed to write to the Projects of the organization: either a personal access token of an owner, with the organization permission *Projects: read and write* and the repository permission *Issues: read*, or the token of a GitHub App of the organization with the same permissions.
-2. In the repository, open **Settings**, then **Secrets and variables**, then **Actions**, and add the token as a repository secret named `PROJECT_TOKEN`.
+1. In the settings of the organization, open **Developer settings**, then **GitHub Apps**, and select **New GitHub App**. Enter a name and any address as *Homepage URL*, and untick **Active** under *Webhook*.
+2. Grant the repository permission **Issues**: *Read-only*, and the organization permission **Projects**: *Read and write*. Under *Where can this GitHub App be installed?*, select **Only on this account**, then create the App.
+3. On the page of the App, copy its **Client ID**, and select **Generate a private key**, which downloads a file `.pem`.
+4. From the menu **Install App** of that page, install the App on the organization, restricted to this repository.
+5. In the repository, open **Settings**, then **Secrets and variables**, then **Actions**. Add the Client ID as a *variable* named `PROJECT_APP_CLIENT_ID`, and the content of the file `.pem` as a *secret* named `PROJECT_APP_PRIVATE_KEY`.
 
 > [!CHECK] A new entry posted from a form of the meetings by a member other than an owner is listed in the Project, with an empty column `Scheduled`. A presentation posted from its form shows its nature in the column `Nature`.
 
