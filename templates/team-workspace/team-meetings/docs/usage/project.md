@@ -12,7 +12,7 @@ A view is a saved presentation of the entries: a layout, a filter, and possibly 
 | ---- | ------ | ------ | ----------- | --- |
 | By week | Board | `is:open` | Columns by `Scheduled` | Open entries of each meeting, side by side |
 | Open | Table | `is:open` | Grouped by `Scheduled` | Open entries, with their fields |
-| Past presentations | Table | `is:closed reason:completed type:Presentation` | None | Presentations given, with their slides |
+| Past presentations | Table | `is:closed reason:completed type:Presentation` | Sorted by `Scheduled` | Presentations given, with their date and their slides |
 
 In the views *By week* and *Open*, the column or the group of an entry shows its [state](#states):
 
@@ -34,6 +34,7 @@ Each entry carries the fields below, shown as columns in a table:
 | ----- | ------- | ------ |
 | `Scheduled` | Meeting to which the entry is assigned | The organizer |
 | *Assignees* | Members concerned by a logistics entry ([addressees](forms.md#addressees)); [presenter](forms.md#presenter) of a presentation; member in charge of a task | The author of the entry |
+| `Nature` | [Nature](forms.md#nature) of a presentation, copied from the answer of its form | GitHub, by an automation of the repository |
 | *Priority* | Relative importance of the entry, at the discretion of the organizer | The organizer |
 | *Created*, *Closed* | Dates at which the entry was posted and closed | GitHub |
 
@@ -61,10 +62,12 @@ The dashboard shows the state of each entry.
 
 **Deferring an entry in progress.** An entry in progress is reviewed at each meeting. Setting its field `Scheduled` to a later meeting defers its review to that meeting.
 
+**Hiding the week of a past meeting.** The view *By week* keeps one column per week, including the weeks of the meetings already held. Once the column of a past week holds no open entry, open the menu **…** of the column, and select **Hide from view**. A column that still holds an entry in progress stays visible until that entry is closed or assigned to a later meeting.
+
 **Closing an entry.** Once an entry is treated, selecting **Close issue** on its page sets its state to `Done`.
 
 **Cancelling an entry.** On the page of the entry, open the menu attached to the button **Close issue**, and select **Close as not planned**.
 
-**Retrieving a closed entry.** The view *Past presentations* lists the presentations given, with their slides; typing words of a title in its filter bar narrows the list. The other closed entries remain in the tab **Issues** of the repository, under the filter `is:closed`, to which `reason:"not planned"` may be added to obtain the cancelled ones.
+**Retrieving a closed entry.** The view *Past presentations* lists the presentations given, with their slides. Its column `Scheduled` gives the date of each presentation, since an entry keeps its meeting after its closing. Typing words of a title in its filter bar narrows the list. The other closed entries remain in the tab **Issues** of the repository, under the filter `is:closed`, to which `reason:"not planned"` may be added to obtain the cancelled ones.
 
 **Declaring a week without meeting.** A week without meeting is declared from the menu **…** of the Project, under **Settings**, by selecting the field `Scheduled`, then **Insert break**.
