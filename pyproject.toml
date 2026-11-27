@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "apoikia"
+version = "0.1.0"
+description = "Generic materials and tools for administering GitHub organizations"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pyyaml>=6", "jsonschema>=4.18"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+apoikia = "apoikia.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/apoikia"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"schemas/spec.schema.json" = "apoikia/schemas/spec.schema.json"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

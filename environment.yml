@@ -1,0 +1,15 @@
+# Conda environment of apoikia: rendering of the templates, validation of a specification,
+# and the command `apoikia` with its development tools.
+#
+#   conda env create -f environment.yml      (first time)
+#   conda env update -f environment.yml      (after a change of this file)
+name: apoikia
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - copier>=9.4
+      - check-jsonschema
+      - -e .[dev]
