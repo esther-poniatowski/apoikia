@@ -365,18 +365,21 @@ const state = {
 };
 
 // ---------- agenda: the meeting template filled with scheduled items ----------
-const isDone = (item) => item.status.toLowerCase() === 'done';
+const isDone = (item) => ['done', 'cancelled'].includes(item.status.toLowerCase());
 const upcomingId = () => ((state.board.meetings.find((m) => m.is_current) || state.board.meetings[0] || {}).id || null);
 
 function itemsFor(source, meetingId) {
   const items = state.board.items;
-  // Updates and entries in progress belong to no meeting: they are treated at the upcoming one.
+  // Updates and entries in progress are treated at the upcoming meeting, whichever meeting they were assigned to.
   const upcoming = meetingId === upcomingId();
   switch (source) {
-    case 'logistics': return items.filter((i) => i.kind === 'logistics' && i.meeting_id === meetingId);
+    case 'logistics': return [
+      // Entries still open after their meeting come first, whatever their kind.
+      ...(upcoming ? items.filter((i) => i.status === 'In progress' && i.kind !== 'update') : []),
+      ...items.filter((i) => i.kind === 'logistics' && i.meeting_id === meetingId && i.status !== 'In progress'),
+    ];
     case 'presentations': return items.filter((i) => i.kind === 'presentation' && i.meeting_id === meetingId);
     case 'updates': return upcoming ? items.filter((i) => i.kind === 'update' && i.open && !isDone(i)) : [];
-    case 'followup': return upcoming ? items.filter((i) => i.status === 'In progress' && i.open && i.meeting_id !== meetingId) : [];
     default: return [];
   }
 }
@@ -474,7 +477,6 @@ function statusChip(item) {
 }
 const KIND_LABEL = { logistics: 'Logistics', update: 'Update', presentation: 'Presentation' };
 /** Members in charge of an entry: its assignees when there are some, its author otherwise. */
-const inCharge = (item) => (item.addressees ? h('span', { class: 'person' }, (() => { const el = icon('person'); el.classList.add('avatar--neutral'); return el; })(), h('span', {}, item.addressees)) : owners(item));
 const empty = (text) => h('p', { class: 'empty' }, text);
 const cell = (content, cls) => h('span', { class: cls || null }, content || '');
 const purposeChip = (item) => item.purpose && h('span', { class: 'chip chip--purpose' }, item.purpose);
@@ -497,13 +499,11 @@ function stepCount(step, agenda) {
   }
   const n = step.items.length;
   switch (step.block.source) {
-    case 'followup': return n ? `${countOf(n, 'entry', 'entries')} in progress` : 'No entry in progress';
     case 'closing': return null;
     default: return n ? countOf(n, 'entry', 'entries') : 'No entry';
   }
 }
 const ENTRY_WORDS = {
-  followup: ['entry in progress', 'entries in progress', 'No entry is in progress'],
   logistics: ['logistics entry', 'logistics entries', 'No logistics entry is assigned'],
   updates: ['update', 'updates', 'No update is posted'],
   presentations: ['presentation', 'presentations', 'No presentation is assigned'],
@@ -535,7 +535,7 @@ function partOf(group) {
       ? h('ul', { class: 'part__items' }, group.items.map((item, i) => h('li', {},
           dot(group.steps[group.steps.length > 1 ? i : 0].colour, false),
           h('span', {}, item.title),
-          h('span', { class: 'who' }, item.addressees && group.block.source === 'followup' ? item.addressees : names(item)))))
+          h('span', { class: 'who' }, names(item)))))
       : h('p', { class: 'part__none' }, `${words[2]}.`)));
 }
 function meetingCard(meeting) {
@@ -619,7 +619,7 @@ function stageLogistics(items) {
     items.length ? h('ul', { class: 'logi' }, items.map((item) => {
       const s = item.sections;
       return h('li', {},
-        h('h3', {}, titleOf(item)),
+        h('h3', {}, titleOf(item), item.status === 'In progress' && [' ', statusChip(item)]),
         h('div', { class: 'facts facts--logi' }, cell(purposeChip(item)), cell(subjectChip(item)), cell(owners(item)), cell(deadlineLabel(item)),
           cell([item.addressees && `For ${item.addressees}`, item.addressees && item.comments > 0 && ' · ',
             item.comments > 0 && countOf(item.comments, 'comment', 'comments')])),
@@ -627,14 +627,6 @@ function stageLogistics(items) {
           h('p', { class: 'prose' }, s.description || ''),
           s.proposal && h('p', { class: 'ask ask--overhead' }, h('small', {}, 'Proposal'), s.proposal)));
     })) : empty(`${ENTRY_WORDS.logistics[2]} to this meeting.`),
-  ];
-}
-function stageFollowup(items) {
-  const sorted = [...items].sort((a, b) => (a.deadline || '9999').localeCompare(b.deadline || '9999'));
-  return [
-    sorted.length ? h('ul', { class: 'big-rows' }, sorted.map((item) => h('li', {},
-      cell(titleOf(item)), cell(h('span', { class: 'muted' }, KIND_LABEL[item.kind])), cell(inCharge(item)), cell(deadlineLabel(item), 'end'))))
-      : empty(`${ENTRY_WORDS.followup[2]}.`),
   ];
 }
 function stageUpdates(items) {
@@ -665,7 +657,6 @@ function stageClosing(meeting) {
 function stageContent(step, meeting) {
   if (step.item) return stagePresentation(step.item);
   switch (step.block.source) {
-    case 'followup': return stageFollowup(step.items);
     case 'updates': return stageUpdates(step.items);
     case 'closing': return stageClosing(meeting);
     case 'logistics': return stageLogistics(step.items);

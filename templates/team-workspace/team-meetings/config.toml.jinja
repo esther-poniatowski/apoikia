@@ -10,11 +10,11 @@ meetings_ahead = 4      # number of upcoming meetings shown on the board
 weekday = "{{ team_workspace.meetings.weekday }}"
 time = "{{ team_workspace.meetings.time }}"
 
-# Names of the Project fields. "Scheduled" must exist.
+# Names of the Project fields. "Scheduled" must exist: with the closing of an
+# entry, it determines the state of the entry.
 # The others are optional: when present on an entry they override the
 # answers given in the issue form.
 [fields]
-status = "Status"
 meeting = "Scheduled"
 order = "Order"
 purpose = "Purpose"
@@ -36,16 +36,9 @@ kind = "overhead"
 source = "updates"
 
 [[blocks]]
-key = "followup"
-label = "Follow-up"
-minutes = 5
-kind = "overhead"
-source = "followup"
-
-[[blocks]]
 key = "logistics"
 label = "Logistics"
-minutes = 10
+minutes = 15
 kind = "overhead"
 source = "logistics"
 

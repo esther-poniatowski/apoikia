@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 BlockKind = Literal["overhead", "science"]
-BlockSource = Literal["followup", "logistics", "updates", "presentations", "closing"]
+BlockSource = Literal["logistics", "updates", "presentations", "closing"]
 ItemKind = Literal["logistics", "update", "presentation"]
 
 WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
@@ -37,10 +37,9 @@ class Block:
 
 @dataclass(frozen=True, slots=True)
 class FieldNames:
-    """Names of the Project fields. Only ``status`` and ``meeting`` are required
-    to exist; the others override values entered in the issue forms."""
+    """Names of the Project fields. Only ``meeting`` is required to exist; the
+    others override values entered in the issue forms."""
 
-    status: str = "Status"
     meeting: str = "Scheduled"
     order: str = "Order"
     purpose: str = "Purpose"
@@ -65,8 +64,7 @@ DEFAULT_KINDS: Mapping[ItemKind, tuple[str, ...]] = {
 
 DEFAULT_BLOCKS: tuple[Block, ...] = (
     Block("updates", "Updates", 5, "overhead", "updates"),
-    Block("followup", "Follow-up", 5, "overhead", "followup"),
-    Block("logistics", "Logistics", 10, "overhead", "logistics"),
+    Block("logistics", "Logistics", 15, "overhead", "logistics"),
     Block("science", "Presentations", 35, "science", "presentations"),
     Block("closing", "Closing", 5, "overhead", "closing"),
 )
@@ -112,7 +110,7 @@ def _block(table: Mapping[str, Any]) -> Block:
     )
     if block.kind not in ("overhead", "science"):
         raise ConfigError(f"Block '{block.key}': kind must be 'overhead' or 'science'.")
-    if block.source not in ("followup", "logistics", "updates", "presentations", "closing"):
+    if block.source not in ("logistics", "updates", "presentations", "closing"):
         raise ConfigError(f"Block '{block.key}': unknown source '{block.source}'.")
     if block.minutes <= 0:
         raise ConfigError(f"Block '{block.key}': minutes must be positive.")

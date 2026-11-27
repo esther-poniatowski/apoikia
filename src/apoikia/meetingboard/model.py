@@ -15,8 +15,8 @@ from typing import Any
 
 from .config import Config, ItemKind
 
-# Values of the Project field "Status" that remove an entry from the agenda.
-FINAL_STATUSES = frozenset({"done", "cancelled", "canceled"})
+# Reason of closing that GitHub records for an entry withdrawn without being treated.
+NOT_PLANNED = "NOT_PLANNED"
 
 _HEADING = re.compile(r"^###\s+(.+?)\s*$", re.MULTILINE)
 _EMPTY_ANSWERS = {"", "_no response_", "none", "no", "n/a", "na", "-", "nothing"}
@@ -169,7 +169,7 @@ def _owners(content: Mapping[str, Any]) -> tuple[Person, ...]:
     return tuple(people)
 
 
-def _item(node: Mapping[str, Any], config: Config) -> Item | None:
+def _item(node: Mapping[str, Any], config: Config, earlier: frozenset[str]) -> Item | None:
     content = node.get("content") or {}
     if node.get("isArchived") or not content.get("title"):
         return None
@@ -187,13 +187,14 @@ def _item(node: Mapping[str, Any], config: Config) -> Item | None:
 
     is_open = is_draft or content.get("state") == "OPEN"
     meeting_id = values.get(names_of.meeting)
-    # Two-step lifecycle: an item is scheduled as soon as it is placed on a meeting.
-    if not is_open or (values.get(names_of.status) or "").casefold() in FINAL_STATUSES:
-        status = "Done"
+    # The state is derived from two facts: the closing of the entry and its meeting.
+    if not is_open:
+        status = "Cancelled" if content.get("stateReason") == NOT_PLANNED else "Done"
+    elif not meeting_id:
+        status = "Proposed"
     else:
-        # "In progress" is set by hand on an entry whose treatment continues after its meeting.
-        in_progress = (values.get(names_of.status) or "").casefold() == "in progress"
-        status = "In progress" if in_progress else "Scheduled" if meeting_id else "Proposed"
+        # An entry still open after its meeting is in progress until it is closed.
+        status = "In progress" if meeting_id in earlier else "Scheduled"
 
     order = values.get(names_of.order)
 
@@ -236,13 +237,16 @@ def _meeting_date(start: date, duration_days: int, weekday_index: int) -> date:
     return start + timedelta(days=offset if offset < max(duration_days, 1) else 0)
 
 
-def _meetings(project: Mapping[str, Any], config: Config, today: date) -> tuple[Meeting, ...]:
+def _dated_iterations(
+    project: Mapping[str, Any], config: Config
+) -> list[tuple[date, Mapping[str, Any]]]:
+    """Every iteration of the meeting field with the day of its meeting, in order."""
     configuration = (project.get("field") or {}).get("configuration") or {}
     iterations = [
         *(configuration.get("completedIterations") or []),
         *(configuration.get("iterations") or []),
     ]
-    dated = sorted(
+    return sorted(
         (
             (
                 _meeting_date(
@@ -256,6 +260,10 @@ def _meetings(project: Mapping[str, Any], config: Config, today: date) -> tuple[
         ),
         key=lambda pair: pair[0],
     )
+
+
+def _meetings(project: Mapping[str, Any], config: Config, today: date) -> tuple[Meeting, ...]:
+    dated = _dated_iterations(project, config)
     upcoming = [(day, it) for day, it in dated if day >= today][: config.meetings_ahead]
     return tuple(
         Meeting(id=it["id"], title=it["title"], date=day.isoformat(), is_current=index == 0)
@@ -271,7 +279,8 @@ def build_board(
     now: datetime | None = None,
     demo: bool = False,
 ) -> Board:
-    items = [item for node in project["items"] if (item := _item(node, config))]
+    earlier = frozenset(it["id"] for day, it in _dated_iterations(project, config) if day < today)
+    items = [item for node in project["items"] if (item := _item(node, config, earlier))]
     # Stable sort: an explicit Order value wins, the project's own order breaks ties.
     items.sort(key=lambda item: (item.order is None, item.order or 0.0))
     return Board(

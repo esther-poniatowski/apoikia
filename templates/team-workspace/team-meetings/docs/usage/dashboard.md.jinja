@@ -8,7 +8,7 @@ The dashboard is a command of the program `apoikia`, which runs on the computer 
 
 The dashboard only displays what the GitHub Project of the meetings contains. Before its first use:
 
-- **Project configured.** The Project holds the field `Scheduled` and the states of the entries, as set by the [setup](../administration/setup.md#3-project). The dashboard reads the Project named in its [configuration](../administration/dashboard-reference.md#configuration).
+- **Project configured.** The Project holds the field `Scheduled`, as set by the [setup](../administration/setup.md#3-project). The dashboard reads the Project named in its [configuration](../administration/dashboard-reference.md#configuration).
 - **Entries posted and assigned.** The members post their entries with the [forms](forms.md), and the organizer assigns the logistics entries and the presentations to a meeting in the [Project](project.md#handling-of-the-entries). An entry without meeting is absent from the agenda.
 - **Access of the facilitator.** The facilitator is a member of the organization, and can open the Project on GitHub: the dashboard reads it with the facilitator's own sign-in.
 
@@ -52,7 +52,7 @@ The command opens the dashboard in the browser, at the address `http://127.0.0.1
 
 The dashboard offers three views, selected by the buttons at the top of the page.
 
-**Board.** The view shows the upcoming meetings side by side. Each meeting lists its parts, with the duration of each and the entries that it holds; a part without entry is drawn hatched. The updates and the entries in progress belong to no meeting, and appear under the upcoming one.
+**Board.** The view shows the upcoming meetings side by side. Each meeting lists its parts, with the duration of each and the entries that it holds; a part without entry is drawn hatched. The updates and the entries in progress appear under the upcoming meeting: the updates in their own part, the entries in progress at the head of the part *Logistics*.
 
 **Backlog.** The view shows the open entries in three columns, by kind: updates, logistics entries and presentations. A rounded badge states a property of an entry, such as its nature; a rectangle states its state.
 

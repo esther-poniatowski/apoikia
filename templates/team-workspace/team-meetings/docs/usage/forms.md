@@ -22,7 +22,7 @@ The purpose states what the entry expects from its addressees, and therefore how
 | Purpose | Expectation | Result |
 | ------- | ----------- | ------ |
 | Inform | No answer: the entry announces a fact or a decision already taken | The addressees are informed, and may ask for clarifications |
-| Discuss | Opinions about an open question, without commitment | The author collects the opinions, then decides alone or posts a later entry to decide |
+| Discuss | Opinions about an open question, with no decision expected | The author collects the opinions, then decides alone or posts a later entry to decide |
 | Decide | A choice of the team | The decision is recorded in the comments of the entry, during the meeting or just after |
 | Solve | A solution to a problem that the author cannot solve alone | The solution is recorded in the comments, with the member who takes charge of applying it |
 

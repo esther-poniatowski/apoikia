@@ -82,7 +82,7 @@ class BuildBoard(unittest.TestCase):
         self.assertEqual((draft.kind, draft.status), ("logistics", "Proposed"))
         self.assertEqual([i.owners[0].login for i in items if i.blocked], ["alan-turing"])
 
-    def test_entry_in_progress_keeps_its_state_and_its_assignee(self):
+    def test_entry_open_after_its_meeting_is_in_progress_and_keeps_its_assignee(self):
         entry = next(i for i in sample_board().items if i.title.startswith("Migration of"))
         self.assertEqual(
             (entry.kind, entry.status, entry.addressees),
@@ -94,13 +94,28 @@ class BuildBoard(unittest.TestCase):
         node = next(
             n for n in project["items"] if n["content"]["title"].startswith("Journal club:")
         )
-        node["fieldValues"]["nodes"].append({"name": "Cancelled", "field": {"name": "Status"}})
+        node["content"].update(state="CLOSED", stateReason="NOT_PLANNED")
         entry = next(
             i
             for i in build_board(project, SETTINGS, date(2026, 11, 12)).items
             if i.title.startswith("Journal club:")
         )
-        self.assertEqual(entry.status, "Done")
+        self.assertEqual((entry.status, entry.open), ("Cancelled", False))
+
+    def test_closed_entry_is_done_and_scheduled_entry_follows_the_date(self):
+        project = json.loads(SAMPLE.read_text(encoding="utf-8"))
+        node = next(
+            n for n in project["items"] if n["content"]["title"].startswith("Journal club:")
+        )
+        states = {}
+        for day in ("2026-11-12", "2026-11-13"):
+            board = build_board(project, SETTINGS, date.fromisoformat(day))
+            states[day] = next(i for i in board.items if i.title.startswith("Journal club:")).status
+        self.assertEqual(states, {"2026-11-12": "Scheduled", "2026-11-13": "In progress"})
+        node["content"].update(state="CLOSED", stateReason="COMPLETED")
+        board = build_board(project, SETTINGS, date(2026, 11, 13))
+        closed = next(i for i in board.items if i.title.startswith("Journal club:"))
+        self.assertEqual(closed.status, "Done")
 
     def test_untyped_and_archived_items_are_ignored(self):
         project = {

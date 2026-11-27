@@ -8,14 +8,21 @@ Once posted, an entry is listed in the *Project* tab of the repository. The Proj
 
 A view is a saved presentation of the entries: a layout, a filter, and possibly a grouping. Deleting or editing a view changes no entry.
 
-| View | Layout | Filter | Grouping | Use |
-| ---- | ------ | ------ | -------- | --- |
-| Backlog | Table | None | `Status` | All the entries, with their fields |
-| Board | Board with `Status` as column field | None | None | State of the entries, including those `In progress` |
-| Next meeting | Table | `scheduled:@current` | *Type* | Agenda of the upcoming meeting, by kind of entry |
-| Scheduled | Table | `scheduled:>=@current` | `Scheduled` | Entries assigned to each upcoming meeting |
+| View | Layout | Filter | Arrangement | Use |
+| ---- | ------ | ------ | ----------- | --- |
+| By week | Board | `is:open` | Columns by `Scheduled` | Open entries of each meeting, side by side |
+| Open | Table | `is:open` | Grouped by `Scheduled` | Open entries, with their fields |
+| Past presentations | Table | `is:closed reason:completed type:Presentation` | None | Presentations given, with their slides |
 
-In a filter, `@current` designates the week in progress, which ends with the upcoming meeting.
+In the views *By week* and *Open*, the column or the group of an entry shows its [state](#states):
+
+| Column or group | State |
+| --------------- | ----- |
+| *No Scheduled* | Proposed |
+| Week before the upcoming meeting | In progress |
+| Week of the upcoming meeting, or later week | Scheduled |
+
+In a filter typed by a member, `@current` designates the week in progress, which ends with the upcoming meeting: `scheduled:@current` keeps the entries of the upcoming meeting.
 
 Each member obtains the entries of which that member is an assignee by typing `assignee:@me` in the filter of a view.
 
@@ -26,8 +33,7 @@ Each entry carries the fields below, shown as columns in a table:
 | Field | Content | Set by |
 | ----- | ------- | ------ |
 | `Scheduled` | Meeting to which the entry is assigned | The organizer |
-| `Status` | [State](#states) of the entry | GitHub or a member, depending on the state |
-| *Assignees* | Members concerned by a logistics entry ([addressees](forms.md#addressees)); [presenter](forms.md#presenter) of a presentation; member in charge of a commitment | The author of the entry |
+| *Assignees* | Members concerned by a logistics entry ([addressees](forms.md#addressees)); [presenter](forms.md#presenter) of a presentation; member in charge of a task | The author of the entry |
 | *Priority* | Relative importance of the entry, at the discretion of the organizer | The organizer |
 | *Created*, *Closed* | Dates at which the entry was posted and closed | GitHub |
 
@@ -35,24 +41,30 @@ The field `Scheduled` is of type *Iteration*: its values are successive weeks, w
 
 ### States
 
-The field `Status` records the state of an entry:
+The state of an entry follows from two facts that GitHub records: the meeting to which the entry is assigned, and its closing.
 
-| State | Meaning | Set by |
-| ----- | ------- | ------ |
-| Proposed | Posted, and not yet assigned to a meeting | GitHub, when the entry is added to the Project |
-| Scheduled | Assigned to a meeting | The organizer, together with the field `Scheduled` |
-| In progress | Treatment started, and continued after the meeting: a commitment recorded in the comments remains to fulfil | The scribe, or the member in charge |
-| Done | Treated, and closed | GitHub, when the entry is closed |
-| Cancelled | Withdrawn without being treated | The member who withdraws the entry |
+| State | Definition | Reached by |
+| ----- | ---------- | ---------- |
+| Proposed | Open, and not yet assigned to a meeting | Posting the entry |
+| Scheduled | Open, and assigned to the upcoming meeting or to a later one | Assigning the entry to a meeting |
+| In progress | Still open after the meeting to which it was assigned: its treatment continues, or a task remains | The passing of the meeting |
+| Done | Treated, and closed | Closing the entry |
+| Cancelled | Withdrawn without being treated | Closing the entry as *not planned* |
 
-The dashboard builds the agenda from the field `Scheduled`, and leaves out the entries closed, done or cancelled. A state left at `Proposed` on a scheduled entry therefore has no effect on the meeting.
+The dashboard shows the state of each entry.
 
 ## Handling of the entries
 
-**Assigning an entry to a meeting.** To build the agenda, the organizer sets the field `Scheduled` of an entry to an upcoming meeting, from the row of the entry in the view *Backlog*, or from the page of the entry. The organizer then sets the state of the entry to `Scheduled`. Once assigned, the entry is listed in the view *Scheduled*, under its meeting.
+**Assigning an entry to a meeting.** To build the agenda, the organizer sets the field `Scheduled` of an entry to an upcoming meeting, by dragging its card to the column of that meeting in the view *By week*, or from the page of the entry.
 
-**Moving or withdrawing an entry from a meeting.** In the view *Scheduled*, dragging the row of an entry under another meeting assigns the entry to that meeting. Emptying the field `Scheduled` withdraws the entry from its meeting; the organizer then sets its state back to `Proposed`.
+**Moving or withdrawing an entry from a meeting.** Dragging the card of an entry to another column assigns the entry to that meeting. Dragging it to the column *No Scheduled* withdraws the entry from its meeting.
 
-**Cancelling an entry.** The entry is closed, which sets its state to `Done`; its state is then changed to `Cancelled`.
+**Deferring an entry in progress.** An entry in progress is reviewed at each meeting. Setting its field `Scheduled` to a later meeting defers its review to that meeting.
+
+**Closing an entry.** Once an entry is treated, selecting **Close issue** on its page sets its state to `Done`.
+
+**Cancelling an entry.** On the page of the entry, open the menu attached to the button **Close issue**, and select **Close as not planned**.
+
+**Retrieving a closed entry.** The view *Past presentations* lists the presentations given, with their slides; typing words of a title in its filter bar narrows the list. The other closed entries remain in the tab **Issues** of the repository, under the filter `is:closed`, to which `reason:"not planned"` may be added to obtain the cancelled ones.
 
 **Declaring a week without meeting.** A week without meeting is declared from the menu **…** of the Project, under **Settings**, by selecting the field `Scheduled`, then **Insert break**.

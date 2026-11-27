@@ -47,13 +47,6 @@
       "fieldValues": {
         "nodes": [
           {
-            "__typename": "ProjectV2ItemFieldSingleSelectValue",
-            "name": "Scheduled",
-            "field": {
-              "name": "Status"
-            }
-          },
-          {
             "__typename": "ProjectV2ItemFieldIterationValue",
             "iterationId": "w46",
             "field": {
@@ -99,13 +92,6 @@
       "fieldValues": {
         "nodes": [
           {
-            "__typename": "ProjectV2ItemFieldSingleSelectValue",
-            "name": "Scheduled",
-            "field": {
-              "name": "Status"
-            }
-          },
-          {
             "__typename": "ProjectV2ItemFieldIterationValue",
             "iterationId": "w46",
             "field": {
@@ -149,15 +135,7 @@
       "id": "PVTI_103",
       "isArchived": false,
       "fieldValues": {
-        "nodes": [
-          {
-            "__typename": "ProjectV2ItemFieldSingleSelectValue",
-            "name": "Proposed",
-            "field": {
-              "name": "Status"
-            }
-          }
-        ]
+        "nodes": []
       },
       "content": {
         "__typename": "Issue",
@@ -205,15 +183,7 @@
       "id": "PVTI_104",
       "isArchived": false,
       "fieldValues": {
-        "nodes": [
-          {
-            "__typename": "ProjectV2ItemFieldSingleSelectValue",
-            "name": "Proposed",
-            "field": {
-              "name": "Status"
-            }
-          }
-        ]
+        "nodes": []
       },
       "content": {
         "__typename": "Issue",
@@ -270,13 +240,6 @@
       "fieldValues": {
         "nodes": [
           {
-            "__typename": "ProjectV2ItemFieldSingleSelectValue",
-            "name": "Scheduled",
-            "field": {
-              "name": "Status"
-            }
-          },
-          {
             "__typename": "ProjectV2ItemFieldIterationValue",
             "iterationId": "w46",
             "field": {
@@ -327,13 +290,6 @@
       "isArchived": false,
       "fieldValues": {
         "nodes": [
-          {
-            "__typename": "ProjectV2ItemFieldSingleSelectValue",
-            "name": "Scheduled",
-            "field": {
-              "name": "Status"
-            }
-          },
           {
             "__typename": "ProjectV2ItemFieldIterationValue",
             "iterationId": "w46",
@@ -386,13 +342,6 @@
       "fieldValues": {
         "nodes": [
           {
-            "__typename": "ProjectV2ItemFieldSingleSelectValue",
-            "name": "Scheduled",
-            "field": {
-              "name": "Status"
-            }
-          },
-          {
             "__typename": "ProjectV2ItemFieldIterationValue",
             "iterationId": "w47",
             "field": {
@@ -442,15 +391,7 @@
       "id": "PVTI_108",
       "isArchived": false,
       "fieldValues": {
-        "nodes": [
-          {
-            "__typename": "ProjectV2ItemFieldSingleSelectValue",
-            "name": "Proposed",
-            "field": {
-              "name": "Status"
-            }
-          }
-        ]
+        "nodes": []
       },
       "content": {
         "__typename": "Issue",
@@ -494,13 +435,6 @@
       "isArchived": false,
       "fieldValues": {
         "nodes": [
-          {
-            "__typename": "ProjectV2ItemFieldSingleSelectValue",
-            "name": "Scheduled",
-            "field": {
-              "name": "Status"
-            }
-          },
           {
             "__typename": "ProjectV2ItemFieldIterationValue",
             "iterationId": "w48",
@@ -551,15 +485,7 @@
       "id": "PVTI_110",
       "isArchived": false,
       "fieldValues": {
-        "nodes": [
-          {
-            "__typename": "ProjectV2ItemFieldSingleSelectValue",
-            "name": "Proposed",
-            "field": {
-              "name": "Status"
-            }
-          }
-        ]
+        "nodes": []
       },
       "content": {
         "__typename": "Issue",
@@ -603,13 +529,6 @@
       "isArchived": false,
       "fieldValues": {
         "nodes": [
-          {
-            "__typename": "ProjectV2ItemFieldSingleSelectValue",
-            "name": "Proposed",
-            "field": {
-              "name": "Status"
-            }
-          },
           {
             "__typename": "ProjectV2ItemFieldIterationValue",
             "iterationId": "w46",
@@ -662,13 +581,6 @@
       "fieldValues": {
         "nodes": [
           {
-            "__typename": "ProjectV2ItemFieldSingleSelectValue",
-            "name": "Proposed",
-            "field": {
-              "name": "Status"
-            }
-          },
-          {
             "__typename": "ProjectV2ItemFieldIterationValue",
             "iterationId": "w46",
             "field": {
@@ -719,13 +631,6 @@
       "isArchived": false,
       "fieldValues": {
         "nodes": [
-          {
-            "__typename": "ProjectV2ItemFieldSingleSelectValue",
-            "name": "Proposed",
-            "field": {
-              "name": "Status"
-            }
-          },
           {
             "__typename": "ProjectV2ItemFieldIterationValue",
             "iterationId": "w46",
@@ -778,13 +683,6 @@
       "fieldValues": {
         "nodes": [
           {
-            "__typename": "ProjectV2ItemFieldSingleSelectValue",
-            "name": "Proposed",
-            "field": {
-              "name": "Status"
-            }
-          },
-          {
             "__typename": "ProjectV2ItemFieldIterationValue",
             "iterationId": "w46",
             "field": {
@@ -835,13 +733,6 @@
       "isArchived": false,
       "fieldValues": {
         "nodes": [
-          {
-            "__typename": "ProjectV2ItemFieldSingleSelectValue",
-            "name": "Proposed",
-            "field": {
-              "name": "Status"
-            }
-          },
           {
             "__typename": "ProjectV2ItemFieldIterationValue",
             "iterationId": "w46",
@@ -894,13 +785,6 @@
       "fieldValues": {
         "nodes": [
           {
-            "__typename": "ProjectV2ItemFieldSingleSelectValue",
-            "name": "Proposed",
-            "field": {
-              "name": "Status"
-            }
-          },
-          {
             "__typename": "ProjectV2ItemFieldIterationValue",
             "iterationId": "w46",
             "field": {
@@ -952,13 +836,6 @@
       "fieldValues": {
         "nodes": [
           {
-            "__typename": "ProjectV2ItemFieldSingleSelectValue",
-            "name": "In progress",
-            "field": {
-              "name": "Status"
-            }
-          },
-          {
             "__typename": "ProjectV2ItemFieldIterationValue",
             "iterationId": "w45",
             "field": {
@@ -1005,13 +882,6 @@
       "isArchived": false,
       "fieldValues": {
         "nodes": [
-          {
-            "__typename": "ProjectV2ItemFieldSingleSelectValue",
-            "name": "In progress",
-            "field": {
-              "name": "Status"
-            }
-          },
           {
             "__typename": "ProjectV2ItemFieldIterationValue",
             "iterationId": "w45",
@@ -1060,13 +930,6 @@
       "fieldValues": {
         "nodes": [
           {
-            "__typename": "ProjectV2ItemFieldSingleSelectValue",
-            "name": "In progress",
-            "field": {
-              "name": "Status"
-            }
-          },
-          {
             "__typename": "ProjectV2ItemFieldIterationValue",
             "iterationId": "w45",
             "field": {
@@ -1113,13 +976,6 @@
       "isArchived": false,
       "fieldValues": {
         "nodes": [
-          {
-            "__typename": "ProjectV2ItemFieldSingleSelectValue",
-            "name": "In progress",
-            "field": {
-              "name": "Status"
-            }
-          },
           {
             "__typename": "ProjectV2ItemFieldIterationValue",
             "iterationId": "w45",

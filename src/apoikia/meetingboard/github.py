@@ -153,6 +153,7 @@ query MeetingBoard($org: String!, $number: Int!, $meetingField: String!, $cursor
               title
               url
               state
+              stateReason
               body
               updatedAt
               issueType { name }

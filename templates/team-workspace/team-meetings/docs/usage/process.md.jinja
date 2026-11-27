@@ -25,7 +25,7 @@ Each step of a week is performed by a role, held by one member:
 | Organizer | Builds the agenda, by assigning the entries to the meetings |
 | Facilitator | Displays the dashboard during the meeting, and leads the team through the agenda |
 | Timekeeper | Follows the time allotted to each entry, and signals when it is exceeded |
-| Scribe | Records the decisions and the commitments, when the team designates a scribe; otherwise, each member records those of the entries that the member posted |
+| Scribe | Records the decisions and the tasks, when the team designates a scribe; otherwise, each member records those of the entries that the member posted |
 
 ## Steps of a week
 
@@ -64,14 +64,13 @@ The meeting proceeds through the parts below, in order:
 | Part | Content |
 | ---- | ------- |
 | Updates | Brief reading of the updates, displayed on the dashboard |
-| Follow-up | Review of the entries left in progress, with the commitments taken on each |
-| Logistics | Discussion of the logistics entries assigned to the meeting and still open |
+| Logistics | Review of the entries still open after an earlier meeting, then discussion of the logistics entries assigned to the meeting |
 | Presentations | Presentations assigned to the meeting, each followed by its discussion |
-| Closing | Summary of the decisions and of the commitments, and agenda of the following meeting |
+| Closing | Summary of the decisions and of the tasks, and agenda of the following meeting |
 
 The duration of each part is stated in a single place, the [configuration of the dashboard](../administration/dashboard-reference.md#configuration), which the team adjusts when needed. Each part has one duration for all its entries: the presentations of a meeting share the time of their part equally, and each presenter adapts to it.
 
-The logistics entries left untreated at the end of their part are carried over to the following meeting, which preserves the time of the presentations.
+An entry left open at the end of a meeting reappears in the part *Logistics* of the following meetings, until it is closed. A logistics entry that is not reached within the time of its part is thus treated at the following meeting, which preserves the time of the presentations.
 
 The facilitator displays the parts and the entries with the [dashboard](dashboard.md).
 
@@ -79,7 +78,7 @@ The facilitator displays the parts and the entries with the [dashboard](dashboar
 
 During or in between the meetings, members or a dedicated scribe may add each decision to the comments of the entries. After the meeting, the entries treated are closed, which removes them from the following agendas.
 
-A commitment taken by a member is recorded in the same way, in a comment of the entry from which it arises, naming the member (`@name`). The entry then stays open, in the state [In progress](project.md#states), and is reviewed at the beginning of the following meetings until the commitment is fulfilled and the entry closed.
+A task that a member takes charge of is recorded in the same way, in a comment of the entry from which it arises, naming the member (`@name`). The entry then stays open: it takes the state [In progress](project.md#states) once its meeting has passed, and is reviewed at the following meetings until the task is completed and the entry closed. An entry whose task is due at a later date may be [assigned to the meeting](project.md#handling-of-the-entries) of that date, at which it reappears.
 
 Each presenter attaches the [slides](forms.md#slides) to the entry of the presentation.
 

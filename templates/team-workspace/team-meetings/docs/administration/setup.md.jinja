@@ -24,7 +24,7 @@ A member designates the addressees of an entry with the *Assignees* of GitHub, w
 
 ## 3. Project
 
-The Project gathers the entries of the repository, and holds the [fields](../usage/project.md#fields) that assign each entry to a meeting and record its state. A field of a Project is defined inside the Project itself, from one of its table views.
+The Project gathers the entries of the repository, and holds the [fields](../usage/project.md#fields), among which the field that assigns each entry to a meeting. A field of a Project is defined inside the Project itself, from one of its table views.
 
 **Creating the Project.**
 
@@ -35,7 +35,7 @@ The Project gathers the entries of the repository, and holds the [fields](../usa
 
 A new Project is private: only the members of the organization see it.
 
-**Adding the field `Scheduled`.** The field is of type *Iteration*: its values are successive weeks, each ending on the day of a meeting. The filter `@current` of the [views](../usage/project.md#views) then designates the upcoming meeting until that meeting is held.
+**Adding the field `Scheduled`.** The field is of type *Iteration*: its values are successive weeks, each ending on the day of a meeting. The week in progress then corresponds to the upcoming meeting, until that meeting is held.
 
 1. In the table of the Project, select the button **+** at the right end of the row of column headers, then **New field**.
 2. Enter the name `Scheduled`, and select **Iteration** as field type.
@@ -48,9 +48,7 @@ A new Project is private: only the members of the organization see it.
 2. Open the menu **…** at the top right of the Project, and select **Settings**, then **Manage access**. Set the base role of the members of the organization to *Write*: a form adds an entry to a Project only when the author of the entry holds this role.
 3. In the menu **…**, select **Workflows**, and turn off the workflow **Auto-add to project**, which would collect the entries of every kind.
 
-**Defining the states.** The field `Status`, present in every Project, records the [state of each entry](../usage/project.md#states). From the menu **…** of the Project, under **Settings**, select the field `Status`, and define its options: `Proposed`, `Scheduled`, `In progress`, `Done` and `Cancelled`.
-
-Two built-in workflows of the menu **Workflows** set a state: select `Proposed` as value of the workflow *Item added to project*, and `Done` as value of the workflow *Item closed*. The other states are set by hand.
+**Leaving the field `Status` unused.** The [state of an entry](../usage/project.md#states) follows from the field `Scheduled` and from the closing of the entry, so that the field `Status`, present in every Project, receives no value. In the menu **Workflows**, turn off the workflows *Item added to project* and *Item closed*, which would fill it. In each view, the column `Status` is hidden from the menu of its header, with **Hide field**.
 
 > [!CHECK] A new entry posted from a form of the meetings by a member other than an owner is listed in the Project, with an empty column `Scheduled`.
 
@@ -63,7 +61,7 @@ The views of the Project serve the organizer, and leave the dashboard unaffected
 3. From the menu of the tab of the view, select the grouping under **Group by**, or the column field of a board under **Column by**, then rename the view.
 4. Select **Save**.
 
-> [!CHECK] An entry whose field `Scheduled` is set to the current week is listed in the views *Next meeting* and *Scheduled*.
+> [!CHECK] An open entry is listed in the views *By week* and *Open*, under the week of its field `Scheduled`. A presentation closed is listed in the view *Past presentations*.
 
 ## 5. Configuration of the dashboard
 
