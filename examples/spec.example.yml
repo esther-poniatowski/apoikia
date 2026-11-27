@@ -1,6 +1,6 @@
-# Example organization profile, validated by schemas/org.schema.json.
+# Example organization specification, validated by schemas/spec.schema.json.
 #
-# The real profile of an organization lives in its private administration repository, as `org.yml`.
+# The real specification of an organization lives in its private administration repository, as `spec.yml`.
 # The top-level scalar keys answer the questions of copier.yml; `settings`, `actions`, `teams`,
 # `repositories` and `labels` are applied through the GitHub API.
 
@@ -23,9 +23,21 @@ license_policy: MIT for code, CC BY 4.0 for documentation and figures
 topics: [eeg, meg, modelling]
 languages: [Python, MATLAB]
 
+# Values of the repository `team-workspace`, rendered from the template of the same name.
+team_workspace:
+  repository: team-workspace
+  team_name: Example team
+  research_field: the research of the team
+  meetings:
+    project_number: 1
+    weekday: thursday
+    time: "14:00"
+  tracking:
+    project_number: 2
+
 settings:
   default_repository_permission: read
-  members_can_create_public_repositories: false
+  members_can_create_public_repositories: true   # cannot be forbidden alone below GitHub Enterprise Cloud; the contribution guidelines state the rule
   members_can_create_private_repositories: true
   members_can_fork_private_repositories: false
 
@@ -33,7 +45,7 @@ actions:
   allowed_actions: selected
   github_owned_allowed: true
   patterns_allowed:
-    - esther-poniatowski/apoikia/.github/workflows/*
+    - esther-poniatowski/apoikia/.github/workflows/*@*
 
 teams:
   - name: admins
@@ -48,14 +60,16 @@ teams:
 repositories:
   - name: .github
     visibility: public
-    template: org-github
+    template: github
     description: Profile, contribution guidelines and default templates
-  - name: team-meetings
+  - name: team-workspace
     visibility: private
-    description: Agendas, minutes and action items of the team meetings
-  - name: org-admin
+    template: team-workspace
+    description: Weekly meeting, tracking of the research projects and discussions of the team
+  - name: .github-private
     visibility: private
-    description: Organization profile, settings and plans
+    template: github-private
+    description: Member home page, and administration of the organization (specification, decisions, plans)
 
 labels:
   - name: task
