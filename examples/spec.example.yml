@@ -34,6 +34,8 @@ team_workspace:
     time: "14:00"
   tracking:
     project_number: 2
+  productions:
+    project_number: 3
 
 settings:
   default_repository_permission: read

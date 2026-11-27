@@ -122,6 +122,8 @@ team_workspace:
       time: "14:00"
     tracking:
       project_number: 2
+    productions:
+      project_number: 3
 
 # Folder of the issue forms in the rendered repository. The template keeps the forms in a visible
 # folder named after this variable, since GitHub reads them from a hidden one.

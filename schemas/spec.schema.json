@@ -242,7 +242,8 @@
         "repository",
         "team_name",
         "meetings",
-        "tracking"
+        "tracking",
+        "productions"
       ],
       "properties": {
         "repository": {
@@ -289,6 +290,20 @@
           }
         },
         "tracking": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "project_number"
+          ],
+          "properties": {
+            "project_number": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Number of the organization Project (last segment of its address)"
+            }
+          }
+        },
+        "productions": {
           "type": "object",
           "additionalProperties": false,
           "required": [
