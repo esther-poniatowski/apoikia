@@ -1,0 +1,17 @@
+---
+role: index
+status: wip
+index: "[[docs/_index]]"
+aliases: [Decisions on apoikia]
+tags: []
+purpose: "gathers the choices that govern apoikia and the systems derived from it, each with its problem, options, assessment and outcome"
+---
+
+# Decisions
+
+Choices that govern apoikia and the systems derived from it. Each decision records its problem, the options considered, their assessment, and the outcome.
+
+- [Recording of commitments in the meeting system](team-meetings-commitments.md): chooses how a commitment taken during a meeting is recorded and followed, between a dedicated entry and a comment on the originating entry.
+- [Structure of the timeline of the research projects](team-timeline-structure.md): chooses how GitHub represents the research projects of a team and their goals on a common time axis, between repositories, Projects, a field, milestones and parent issues.
+- [Scope of the repository of the team](team-repository-scope.md): chooses whether the entries of the meetings and of the timeline share one repository.
+- [Scope of the meeting dashboard](team-meetings-dashboard-scope.md): chooses what the dashboard of the meetings displays, given the views that a GitHub Project offers.
