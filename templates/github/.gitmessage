@@ -1,14 +1,26 @@
-prefix(scope): Title (< 50 characters)
+# <type>(<scope>): <summary in the imperative, 50 characters at most>
 ###################################################
 
-Description (< 72 characters):
-  - Description of change 1 in `file_1.txt`
-  - Description of change 2 in `file_2.txt`
+# <body: describe what changed and why (wrap at 72 characters)>
+
 ######################################################################
 
-Ref-Keyword: #ID
+# <footer (optional): ref-keyword followed by issue number>
+# <Closes, | Fixes | Refs> #<ID>
+# e.g. "Closes #12"; "BREAKING CHANGE: <description>"
 
-# Prefixes: feat, fix, refactor, test, style, docs, perf, build, chore, revert, merge.
-# Summary: imperative mood, at most 50 characters.
-# Ref-Keyword: Closes, Fixes or Refs, followed by the issue number; delete the line if none.
-# Lines starting with '#' are ignored by git.
+# Prefixes:
+#   feat      adds a functionality
+#   fix       corrects a defect
+#   refactor  restructures code without affecting behaviour
+#   perf      improves performance without affecting behaviour
+#   test      adds or corrects tests
+#   docs      changes the documentation only
+#   style     changes the formatting without affecting behaviour
+#   build     changes the build system, the packaging or the dependencies
+#   config    changes the configuration of a tool, of the automation or of the repository
+#   chore     maintains the repository without touching code, tests or documentation
+#   revert    undoes an earlier commit
+#   merge     merges two branches
+# Comments: lines starting with '#' are ignored by git.
+
