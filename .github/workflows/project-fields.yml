@@ -1,0 +1,109 @@
+# Reusable workflow: copies answers of an issue form to single-select fields of a Project.
+#
+# A form cannot set a field of a Project, and the views of a Project show, filter and group by
+# fields only. This workflow reads the answers in the body of the issue (each one under a heading
+# `### Label`), and sets the fields named in `fields` to the options of the same name. The answer
+# of the form remains the source: the workflow runs again when the issue is edited.
+#
+# Callers reference it as `<owner>/apoikia/.github/workflows/project-fields.yml@<ref>`, from a
+# workflow triggered by the event `issues` (types `opened`, `edited`, `typed`).
+#
+# The default token of a workflow cannot write to a Project of an organization. The secret
+# `project_token` holds a token that can: a personal access token (classic: scopes `project` and
+# `repo`; fine-grained: organization permission "Projects: read and write"), or the token of a
+# GitHub App with the same permission.
+
+name: Project fields from form answers (reusable)
+
+on:
+  workflow_call:
+    inputs:
+      organization:
+        description: Organization that owns the Project
+        type: string
+        required: true
+      project-number:
+        description: Number of the Project (last segment of its address)
+        type: number
+        required: true
+      issue-types:
+        description: Issue types concerned, separated by commas; empty for every issue
+        type: string
+        default: ""
+      fields:
+        description: JSON object mapping the label of a form answer to the name of a single-select field
+        type: string
+        required: true
+    secrets:
+      project_token:
+        description: Token allowed to write to the Project
+        required: true
+
+permissions: {}
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copy the answers to the fields
+        uses: actions/github-script@v7
+        env:
+          ORGANIZATION: ${{ inputs.organization }}
+          PROJECT_NUMBER: ${{ inputs.project-number }}
+          ISSUE_TYPES: ${{ inputs.issue-types }}
+          FIELDS: ${{ inputs.fields }}
+        with:
+          github-token: ${{ secrets.project_token }}
+          script: |
+            const issue = context.payload.issue;
+            const wanted = process.env.ISSUE_TYPES.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean);
+            const type = ((issue.type && issue.type.name) || '').toLowerCase();
+            if (wanted.length && !wanted.includes(type)) {
+              core.info(`Issue #${issue.number} has the type "${type || 'none'}": left unchanged.`);
+              return;
+            }
+
+            // Answers of the form: "### Label" followed by the answer.
+            const parts = (issue.body || '').replace(/\r\n/g, '\n').split(/^###[ \t]+(.+?)[ \t]*$/m);
+            const answers = {};
+            for (let i = 1; i < parts.length; i += 2) answers[parts[i].trim().toLowerCase()] = parts[i + 1].trim();
+
+            const { organization } = await github.graphql(
+              `query($owner: String!, $number: Int!) {
+                 organization(login: $owner) { projectV2(number: $number) {
+                   id
+                   fields(first: 50) { nodes { ... on ProjectV2SingleSelectField { id name options { id name } } } }
+                 } }
+               }`,
+              { owner: process.env.ORGANIZATION, number: Number(process.env.PROJECT_NUMBER) },
+            );
+            const project = organization.projectV2;
+
+            // Adding an issue that the Project already holds returns its existing item.
+            const added = await github.graphql(
+              `mutation($project: ID!, $content: ID!) {
+                 addProjectV2ItemById(input: { projectId: $project, contentId: $content }) { item { id } }
+               }`,
+              { project: project.id, content: issue.node_id },
+            );
+            const item = added.addProjectV2ItemById.item.id;
+
+            for (const [label, fieldName] of Object.entries(JSON.parse(process.env.FIELDS))) {
+              const answer = answers[label.toLowerCase()];
+              if (!answer || answer.toLowerCase() === '_no response_') continue;
+              // An option of a form may carry its own explanation: "Decide: a decision is taken".
+              const choice = answer.split(':')[0].trim().toLowerCase();
+              const field = project.fields.nodes.find((f) => f.name === fieldName);
+              if (!field) { core.warning(`The Project holds no single-select field "${fieldName}".`); continue; }
+              const option = field.options.find((o) => o.name.toLowerCase() === choice);
+              if (!option) { core.warning(`The field "${fieldName}" holds no option "${answer}".`); continue; }
+              await github.graphql(
+                `mutation($project: ID!, $item: ID!, $field: ID!, $option: String!) {
+                   updateProjectV2ItemFieldValue(input: {
+                     projectId: $project, itemId: $item, fieldId: $field, value: { singleSelectOptionId: $option }
+                   }) { projectV2Item { id } }
+                 }`,
+                { project: project.id, item, field: field.id, option: option.id },
+              );
+              core.info(`Issue #${issue.number}: ${fieldName} = ${option.name}.`);
+            }
