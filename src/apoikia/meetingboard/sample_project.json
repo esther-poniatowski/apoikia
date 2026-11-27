@@ -1,0 +1,1166 @@
+{
+  "today": "2026-11-12",
+  "title": "Team meetings",
+  "url": "https://github.com/orgs/sample-lab/projects/1",
+  "field": {
+    "configuration": {
+      "completedIterations": [
+        {
+          "id": "w45",
+          "title": "Week 45",
+          "startDate": "2026-11-02",
+          "duration": 7
+        }
+      ],
+      "iterations": [
+        {
+          "id": "w46",
+          "title": "Week 46",
+          "startDate": "2026-11-09",
+          "duration": 7
+        },
+        {
+          "id": "w47",
+          "title": "Week 47",
+          "startDate": "2026-11-16",
+          "duration": 7
+        },
+        {
+          "id": "w48",
+          "title": "Week 48",
+          "startDate": "2026-11-23",
+          "duration": 7
+        },
+        {
+          "id": "w49",
+          "title": "Week 49",
+          "startDate": "2026-11-30",
+          "duration": 7
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": "PVTI_101",
+      "isArchived": false,
+      "fieldValues": {
+        "nodes": [
+          {
+            "__typename": "ProjectV2ItemFieldSingleSelectValue",
+            "name": "Scheduled",
+            "field": {
+              "name": "Status"
+            }
+          },
+          {
+            "__typename": "ProjectV2ItemFieldIterationValue",
+            "iterationId": "w46",
+            "field": {
+              "name": "Scheduled"
+            }
+          }
+        ]
+      },
+      "content": {
+        "__typename": "Issue",
+        "number": 101,
+        "title": "Computing quota before the January submissions",
+        "url": "https://github.com/sample-lab/team-meetings/issues/101",
+        "state": "OPEN",
+        "body": "### Purpose\n\nDecide\n\n### Subject\n\nComputing\n\n### Description\n\nThree projects plan large simulations in the same two weeks, and the shared quota covers about two of them. Proposal: reserve 60 % of the quota for the two submissions, and schedule the third series after 15 January.\n\n### Deadline\n\n2026-11-20",
+        "updatedAt": "2026-11-11T16:20:00Z",
+        "issueType": {
+          "name": "Logistics"
+        },
+        "author": {
+          "login": "albert-einstein",
+          "avatarUrl": null,
+          "name": "Albert Einstein"
+        },
+        "assignees": {
+          "nodes": []
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "logistics"
+            }
+          ]
+        },
+        "comments": {
+          "totalCount": 4
+        }
+      }
+    },
+    {
+      "id": "PVTI_102",
+      "isArchived": false,
+      "fieldValues": {
+        "nodes": [
+          {
+            "__typename": "ProjectV2ItemFieldSingleSelectValue",
+            "name": "Scheduled",
+            "field": {
+              "name": "Status"
+            }
+          },
+          {
+            "__typename": "ProjectV2ItemFieldIterationValue",
+            "iterationId": "w46",
+            "field": {
+              "name": "Scheduled"
+            }
+          }
+        ]
+      },
+      "content": {
+        "__typename": "Issue",
+        "number": 102,
+        "title": "Journal club: move to a fortnightly rhythm?",
+        "url": "https://github.com/sample-lab/team-meetings/issues/102",
+        "state": "OPEN",
+        "body": "### Purpose\n\nDiscuss\n\n### Subject\n\nPractices\n\n### Description\n\nAttendance fell below half of the team over the last four weeks. Proposal: alternate the journal club with a writing hour, and review after six weeks.\n\n### Deadline\n\n_No response_",
+        "updatedAt": "2026-11-11T16:20:00Z",
+        "issueType": {
+          "name": "Logistics"
+        },
+        "author": {
+          "login": "emmy-noether",
+          "avatarUrl": null,
+          "name": "Emmy Noether"
+        },
+        "assignees": {
+          "nodes": []
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "logistics"
+            }
+          ]
+        },
+        "comments": {
+          "totalCount": 2
+        }
+      }
+    },
+    {
+      "id": "PVTI_103",
+      "isArchived": false,
+      "fieldValues": {
+        "nodes": [
+          {
+            "__typename": "ProjectV2ItemFieldSingleSelectValue",
+            "name": "Proposed",
+            "field": {
+              "name": "Status"
+            }
+          }
+        ]
+      },
+      "content": {
+        "__typename": "Issue",
+        "number": 103,
+        "title": "Spring conference: who attends, and who presents the poster",
+        "url": "https://github.com/sample-lab/team-meetings/issues/103",
+        "state": "OPEN",
+        "body": "### Purpose\n\nDecide\n\n### Subject\n\nEvents\n\n### Description\n\nRegistration closes on 4 December, and the budget covers three members.\n\n### Deadline\n\n2026-12-04",
+        "updatedAt": "2026-11-11T16:20:00Z",
+        "issueType": {
+          "name": "Logistics"
+        },
+        "author": {
+          "login": "marie-curie",
+          "avatarUrl": null,
+          "name": "Marie Curie"
+        },
+        "assignees": {
+          "nodes": [
+            {
+              "login": "william-james",
+              "avatarUrl": null,
+              "name": "William James"
+            },
+            {
+              "login": "alan-turing",
+              "avatarUrl": null,
+              "name": "Alan Turing"
+            }
+          ]
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "logistics"
+            }
+          ]
+        },
+        "comments": {
+          "totalCount": 1
+        }
+      }
+    },
+    {
+      "id": "PVTI_104",
+      "isArchived": false,
+      "fieldValues": {
+        "nodes": [
+          {
+            "__typename": "ProjectV2ItemFieldSingleSelectValue",
+            "name": "Proposed",
+            "field": {
+              "name": "Status"
+            }
+          }
+        ]
+      },
+      "content": {
+        "__typename": "Issue",
+        "number": 104,
+        "title": "Naming convention for the analysis scripts",
+        "url": "https://github.com/sample-lab/team-meetings/issues/104",
+        "state": "OPEN",
+        "body": "### Purpose\n\nInform\n\n### Subject\n\nPractices\n\n### Description\n\nThe convention is described in the linked document. It is adopted unless an objection is posted before the meeting.\n\n### Deadline\n\n_No response_",
+        "updatedAt": "2026-11-11T16:20:00Z",
+        "issueType": {
+          "name": "Logistics"
+        },
+        "author": {
+          "login": "ada-lovelace",
+          "avatarUrl": null,
+          "name": "Ada Lovelace"
+        },
+        "assignees": {
+          "nodes": []
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "logistics"
+            }
+          ]
+        },
+        "comments": {
+          "totalCount": 0
+        }
+      }
+    },
+    {
+      "id": "PVTI_draft1",
+      "isArchived": false,
+      "fieldValues": {
+        "nodes": []
+      },
+      "content": {
+        "__typename": "DraftIssue",
+        "title": "Seminar room unavailable on 17 December",
+        "body": "",
+        "updatedAt": "2026-11-10T09:00:00Z",
+        "creator": {
+          "login": "alan-turing",
+          "avatarUrl": null,
+          "name": "Alan Turing"
+        }
+      }
+    },
+    {
+      "id": "PVTI_105",
+      "isArchived": false,
+      "fieldValues": {
+        "nodes": [
+          {
+            "__typename": "ProjectV2ItemFieldSingleSelectValue",
+            "name": "Scheduled",
+            "field": {
+              "name": "Status"
+            }
+          },
+          {
+            "__typename": "ProjectV2ItemFieldIterationValue",
+            "iterationId": "w46",
+            "field": {
+              "name": "Scheduled"
+            }
+          }
+        ]
+      },
+      "content": {
+        "__typename": "Issue",
+        "number": 105,
+        "title": "On the simultaneity of distant events",
+        "url": "https://github.com/sample-lab/team-meetings/issues/105",
+        "state": "OPEN",
+        "body": "### Nature\n\nResearch\n\n### Description\n\nTwo events are called simultaneous when two clocks show the same time; the talk examines how distant clocks are synchronized, and shows that observers in relative motion disagree on the result.\n\nWhich measurement would reveal the disagreement?\n\nMaterial: https://github.com/sample-lab/notes/blob/main/simultaneity.pdf\n\n### Keywords\n\nsimultaneity, measurement of time\n\n### Follow-up\n\n_No response_\n\n### Deadline\n\n_No response_",
+        "updatedAt": "2026-11-11T16:20:00Z",
+        "issueType": {
+          "name": "Presentation"
+        },
+        "author": {
+          "login": "albert-einstein",
+          "avatarUrl": null,
+          "name": "Albert Einstein"
+        },
+        "assignees": {
+          "nodes": [
+            {
+              "login": "albert-einstein",
+              "avatarUrl": null,
+              "name": "Albert Einstein"
+            }
+          ]
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "presentation"
+            }
+          ]
+        },
+        "comments": {
+          "totalCount": 3
+        }
+      }
+    },
+    {
+      "id": "PVTI_106",
+      "isArchived": false,
+      "fieldValues": {
+        "nodes": [
+          {
+            "__typename": "ProjectV2ItemFieldSingleSelectValue",
+            "name": "Scheduled",
+            "field": {
+              "name": "Status"
+            }
+          },
+          {
+            "__typename": "ProjectV2ItemFieldIterationValue",
+            "iterationId": "w46",
+            "field": {
+              "name": "Scheduled"
+            }
+          }
+        ]
+      },
+      "content": {
+        "__typename": "Issue",
+        "number": 106,
+        "title": "Can machines think? The imitation game",
+        "url": "https://github.com/sample-lab/team-meetings/issues/106",
+        "state": "OPEN",
+        "body": "### Nature\n\nResearch\n\n### Description\n\nThe question is replaced by a game: an interrogator converses in writing with a machine and with a person, and tries to tell them apart. The talk states the game, and answers the main objections.\n\nWhich objection does the team find the strongest?\n\n### Keywords\n\ncomputing machinery, intelligence\n\n### Follow-up\n\n_No response_\n\n### Deadline\n\n_No response_",
+        "updatedAt": "2026-11-11T16:20:00Z",
+        "issueType": {
+          "name": "Presentation"
+        },
+        "author": {
+          "login": "alan-turing",
+          "avatarUrl": null,
+          "name": "Alan Turing"
+        },
+        "assignees": {
+          "nodes": [
+            {
+              "login": "alan-turing",
+              "avatarUrl": null,
+              "name": "Alan Turing"
+            }
+          ]
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "presentation"
+            }
+          ]
+        },
+        "comments": {
+          "totalCount": 1
+        }
+      }
+    },
+    {
+      "id": "PVTI_107",
+      "isArchived": false,
+      "fieldValues": {
+        "nodes": [
+          {
+            "__typename": "ProjectV2ItemFieldSingleSelectValue",
+            "name": "Scheduled",
+            "field": {
+              "name": "Status"
+            }
+          },
+          {
+            "__typename": "ProjectV2ItemFieldIterationValue",
+            "iterationId": "w47",
+            "field": {
+              "name": "Scheduled"
+            }
+          }
+        ]
+      },
+      "content": {
+        "__typename": "Issue",
+        "number": 107,
+        "title": "Rays emitted by the compounds of uranium and thorium: review of the measurements",
+        "url": "https://github.com/sample-lab/team-meetings/issues/107",
+        "state": "OPEN",
+        "body": "### Nature\n\nLiterature\n\n### Description\n\nReview of the published measurements of the rays of uranium, and of the electrical method that compares the activity of different compounds.\n\n### Keywords\n\nradioactivity, measurement\n\n### Follow-up\n\n_No response_\n\n### Deadline\n\n_No response_",
+        "updatedAt": "2026-11-11T16:20:00Z",
+        "issueType": {
+          "name": "Presentation"
+        },
+        "author": {
+          "login": "marie-curie",
+          "avatarUrl": null,
+          "name": "Marie Curie"
+        },
+        "assignees": {
+          "nodes": [
+            {
+              "login": "marie-curie",
+              "avatarUrl": null,
+              "name": "Marie Curie"
+            }
+          ]
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "presentation"
+            }
+          ]
+        },
+        "comments": {
+          "totalCount": 0
+        }
+      }
+    },
+    {
+      "id": "PVTI_108",
+      "isArchived": false,
+      "fieldValues": {
+        "nodes": [
+          {
+            "__typename": "ProjectV2ItemFieldSingleSelectValue",
+            "name": "Proposed",
+            "field": {
+              "name": "Status"
+            }
+          }
+        ]
+      },
+      "content": {
+        "__typename": "Issue",
+        "number": 108,
+        "title": "Notes on the Analytical Engine: computing the Bernoulli numbers",
+        "url": "https://github.com/sample-lab/team-meetings/issues/108",
+        "state": "OPEN",
+        "body": "### Nature\n\nTutorial\n\n### Description\n\nA walk through the sequence of operations by which the engine computes the Bernoulli numbers: variables, cycles of operations, and the diagram that records them.\n\n### Keywords\n\ncomputation, analytical engine\n\n### Follow-up\n\n_No response_\n\n### Deadline\n\n_No response_",
+        "updatedAt": "2026-11-11T16:20:00Z",
+        "issueType": {
+          "name": "Presentation"
+        },
+        "author": {
+          "login": "ada-lovelace",
+          "avatarUrl": null,
+          "name": "Ada Lovelace"
+        },
+        "assignees": {
+          "nodes": [
+            {
+              "login": "ada-lovelace",
+              "avatarUrl": null,
+              "name": "Ada Lovelace"
+            }
+          ]
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "presentation"
+            }
+          ]
+        },
+        "comments": {
+          "totalCount": 5
+        }
+      }
+    },
+    {
+      "id": "PVTI_109",
+      "isArchived": false,
+      "fieldValues": {
+        "nodes": [
+          {
+            "__typename": "ProjectV2ItemFieldSingleSelectValue",
+            "name": "Scheduled",
+            "field": {
+              "name": "Status"
+            }
+          },
+          {
+            "__typename": "ProjectV2ItemFieldIterationValue",
+            "iterationId": "w48",
+            "field": {
+              "name": "Scheduled"
+            }
+          }
+        ]
+      },
+      "content": {
+        "__typename": "Issue",
+        "number": 109,
+        "title": "Symmetries and conservation laws",
+        "url": "https://github.com/sample-lab/team-meetings/issues/109",
+        "state": "OPEN",
+        "body": "### Nature\n\nResearch\n\n### Description\n\nTo each continuous symmetry of a variational problem corresponds a conserved quantity. The talk states the result, and applies it to the conservation of energy.\n\n### Keywords\n\nsymmetry, calculus of variations\n\n### Follow-up\n\n#105\n\n### Deadline\n\n2026-12-10",
+        "updatedAt": "2026-11-11T16:20:00Z",
+        "issueType": {
+          "name": "Presentation"
+        },
+        "author": {
+          "login": "emmy-noether",
+          "avatarUrl": null,
+          "name": "Emmy Noether"
+        },
+        "assignees": {
+          "nodes": [
+            {
+              "login": "emmy-noether",
+              "avatarUrl": null,
+              "name": "Emmy Noether"
+            }
+          ]
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "presentation"
+            }
+          ]
+        },
+        "comments": {
+          "totalCount": 0
+        }
+      }
+    },
+    {
+      "id": "PVTI_110",
+      "isArchived": false,
+      "fieldValues": {
+        "nodes": [
+          {
+            "__typename": "ProjectV2ItemFieldSingleSelectValue",
+            "name": "Proposed",
+            "field": {
+              "name": "Status"
+            }
+          }
+        ]
+      },
+      "content": {
+        "__typename": "Issue",
+        "number": 110,
+        "title": "The stream of thought",
+        "url": "https://github.com/sample-lab/team-meetings/issues/110",
+        "state": "OPEN",
+        "body": "### Nature\n\nResearch\n\n### Description\n\nThought is presented as a continuous stream rather than a chain of separate ideas: personal, always changing, and selective.\n\n### Keywords\n\n_No response_\n\n### Follow-up\n\n_No response_\n\n### Deadline\n\n_No response_",
+        "updatedAt": "2026-11-11T16:20:00Z",
+        "issueType": {
+          "name": "Presentation"
+        },
+        "author": {
+          "login": "william-james",
+          "avatarUrl": null,
+          "name": "William James"
+        },
+        "assignees": {
+          "nodes": [
+            {
+              "login": "william-james",
+              "avatarUrl": null,
+              "name": "William James"
+            }
+          ]
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "presentation"
+            }
+          ]
+        },
+        "comments": {
+          "totalCount": 0
+        }
+      }
+    },
+    {
+      "id": "PVTI_111",
+      "isArchived": false,
+      "fieldValues": {
+        "nodes": [
+          {
+            "__typename": "ProjectV2ItemFieldSingleSelectValue",
+            "name": "Proposed",
+            "field": {
+              "name": "Status"
+            }
+          },
+          {
+            "__typename": "ProjectV2ItemFieldIterationValue",
+            "iterationId": "w46",
+            "field": {
+              "name": "Scheduled"
+            }
+          }
+        ]
+      },
+      "content": {
+        "__typename": "Issue",
+        "number": 111,
+        "title": "Drafted the chapter on attention",
+        "url": "https://github.com/sample-lab/team-meetings/issues/111",
+        "state": "OPEN",
+        "body": "### Nature\n\nProgress\n\n### Description\n\nThe chapter distinguishes voluntary from involuntary attention. Next: the chapter on habit.\n\n### Obstacle\n\n- [ ] An obstacle prevents the work from advancing",
+        "updatedAt": "2026-11-11T16:20:00Z",
+        "issueType": {
+          "name": "Update"
+        },
+        "author": {
+          "login": "william-james",
+          "avatarUrl": null,
+          "name": "William James"
+        },
+        "assignees": {
+          "nodes": [
+            {
+              "login": "william-james",
+              "avatarUrl": null,
+              "name": "William James"
+            }
+          ]
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "update"
+            }
+          ]
+        },
+        "comments": {
+          "totalCount": 0
+        }
+      }
+    },
+    {
+      "id": "PVTI_112",
+      "isArchived": false,
+      "fieldValues": {
+        "nodes": [
+          {
+            "__typename": "ProjectV2ItemFieldSingleSelectValue",
+            "name": "Proposed",
+            "field": {
+              "name": "Status"
+            }
+          },
+          {
+            "__typename": "ProjectV2ItemFieldIterationValue",
+            "iterationId": "w46",
+            "field": {
+              "name": "Scheduled"
+            }
+          }
+        ]
+      },
+      "content": {
+        "__typename": "Issue",
+        "number": 112,
+        "title": "Completed two of four simulations of the pattern-formation model",
+        "url": "https://github.com/sample-lab/team-meetings/issues/112",
+        "state": "OPEN",
+        "body": "### Nature\n\nProgress\n\n### Description\n\nThe remaining two have not started, since the queue of the cluster has been full since Monday. A spare allocation of about 40 hours would unblock them.\n\n### Obstacle\n\n- [X] An obstacle prevents the work from advancing",
+        "updatedAt": "2026-11-11T16:20:00Z",
+        "issueType": {
+          "name": "Update"
+        },
+        "author": {
+          "login": "alan-turing",
+          "avatarUrl": null,
+          "name": "Alan Turing"
+        },
+        "assignees": {
+          "nodes": [
+            {
+              "login": "alan-turing",
+              "avatarUrl": null,
+              "name": "Alan Turing"
+            }
+          ]
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "update"
+            }
+          ]
+        },
+        "comments": {
+          "totalCount": 0
+        }
+      }
+    },
+    {
+      "id": "PVTI_113",
+      "isArchived": false,
+      "fieldValues": {
+        "nodes": [
+          {
+            "__typename": "ProjectV2ItemFieldSingleSelectValue",
+            "name": "Proposed",
+            "field": {
+              "name": "Status"
+            }
+          },
+          {
+            "__typename": "ProjectV2ItemFieldIterationValue",
+            "iterationId": "w46",
+            "field": {
+              "name": "Scheduled"
+            }
+          }
+        ]
+      },
+      "content": {
+        "__typename": "Issue",
+        "number": 113,
+        "title": "Submitted the note on the rays of thorium compounds",
+        "url": "https://github.com/sample-lab/team-meetings/issues/113",
+        "state": "OPEN",
+        "body": "### Nature\n\nDissemination\n\n### Description\n\nThe note is submitted to the academy. Next: isolating the active substance of pitchblende.\n\n### Obstacle\n\n- [ ] An obstacle prevents the work from advancing",
+        "updatedAt": "2026-11-11T16:20:00Z",
+        "issueType": {
+          "name": "Update"
+        },
+        "author": {
+          "login": "marie-curie",
+          "avatarUrl": null,
+          "name": "Marie Curie"
+        },
+        "assignees": {
+          "nodes": [
+            {
+              "login": "marie-curie",
+              "avatarUrl": null,
+              "name": "Marie Curie"
+            }
+          ]
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "update"
+            }
+          ]
+        },
+        "comments": {
+          "totalCount": 0
+        }
+      }
+    },
+    {
+      "id": "PVTI_114",
+      "isArchived": false,
+      "fieldValues": {
+        "nodes": [
+          {
+            "__typename": "ProjectV2ItemFieldSingleSelectValue",
+            "name": "Proposed",
+            "field": {
+              "name": "Status"
+            }
+          },
+          {
+            "__typename": "ProjectV2ItemFieldIterationValue",
+            "iterationId": "w46",
+            "field": {
+              "name": "Scheduled"
+            }
+          }
+        ]
+      },
+      "content": {
+        "__typename": "Issue",
+        "number": 114,
+        "title": "Completed the diagram of operations for the Bernoulli numbers",
+        "url": "https://github.com/sample-lab/team-meetings/issues/114",
+        "state": "OPEN",
+        "body": "### Nature\n\nProgress\n\n### Description\n\nThe diagram lists each operation with its variables. Next: checking it against a computation by hand; two volunteers are welcome to review the notes.\n\n### Obstacle\n\n- [ ] An obstacle prevents the work from advancing",
+        "updatedAt": "2026-11-11T16:20:00Z",
+        "issueType": {
+          "name": "Update"
+        },
+        "author": {
+          "login": "ada-lovelace",
+          "avatarUrl": null,
+          "name": "Ada Lovelace"
+        },
+        "assignees": {
+          "nodes": [
+            {
+              "login": "ada-lovelace",
+              "avatarUrl": null,
+              "name": "Ada Lovelace"
+            }
+          ]
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "update"
+            }
+          ]
+        },
+        "comments": {
+          "totalCount": 0
+        }
+      }
+    },
+    {
+      "id": "PVTI_115",
+      "isArchived": false,
+      "fieldValues": {
+        "nodes": [
+          {
+            "__typename": "ProjectV2ItemFieldSingleSelectValue",
+            "name": "Proposed",
+            "field": {
+              "name": "Status"
+            }
+          },
+          {
+            "__typename": "ProjectV2ItemFieldIterationValue",
+            "iterationId": "w46",
+            "field": {
+              "name": "Scheduled"
+            }
+          }
+        ]
+      },
+      "content": {
+        "__typename": "Issue",
+        "number": 115,
+        "title": "Attended the summer school on the calculus of variations",
+        "url": "https://github.com/sample-lab/team-meetings/issues/115",
+        "state": "OPEN",
+        "body": "### Nature\n\nEvent\n\n### Description\n\nFive days of lectures; the notes are available on request.\n\n### Obstacle\n\n- [ ] An obstacle prevents the work from advancing",
+        "updatedAt": "2026-11-11T16:20:00Z",
+        "issueType": {
+          "name": "Update"
+        },
+        "author": {
+          "login": "emmy-noether",
+          "avatarUrl": null,
+          "name": "Emmy Noether"
+        },
+        "assignees": {
+          "nodes": [
+            {
+              "login": "emmy-noether",
+              "avatarUrl": null,
+              "name": "Emmy Noether"
+            }
+          ]
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "update"
+            }
+          ]
+        },
+        "comments": {
+          "totalCount": 0
+        }
+      }
+    },
+    {
+      "id": "PVTI_116",
+      "isArchived": false,
+      "fieldValues": {
+        "nodes": [
+          {
+            "__typename": "ProjectV2ItemFieldSingleSelectValue",
+            "name": "Proposed",
+            "field": {
+              "name": "Status"
+            }
+          },
+          {
+            "__typename": "ProjectV2ItemFieldIterationValue",
+            "iterationId": "w46",
+            "field": {
+              "name": "Scheduled"
+            }
+          }
+        ]
+      },
+      "content": {
+        "__typename": "Issue",
+        "number": 116,
+        "title": "Arranged the visit of the Bern group",
+        "url": "https://github.com/sample-lab/team-meetings/issues/116",
+        "state": "OPEN",
+        "body": "### Nature\n\nCollaboration\n\n### Description\n\nTwo members of the group visit in January to work on the synchronization of clocks.\n\n### Obstacle\n\n- [ ] An obstacle prevents the work from advancing",
+        "updatedAt": "2026-11-11T16:20:00Z",
+        "issueType": {
+          "name": "Update"
+        },
+        "author": {
+          "login": "albert-einstein",
+          "avatarUrl": null,
+          "name": "Albert Einstein"
+        },
+        "assignees": {
+          "nodes": [
+            {
+              "login": "albert-einstein",
+              "avatarUrl": null,
+              "name": "Albert Einstein"
+            }
+          ]
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "update"
+            }
+          ]
+        },
+        "comments": {
+          "totalCount": 0
+        }
+      }
+    },
+    {
+      "id": "PVTI_117",
+      "isArchived": false,
+      "fieldValues": {
+        "nodes": [
+          {
+            "__typename": "ProjectV2ItemFieldSingleSelectValue",
+            "name": "In progress",
+            "field": {
+              "name": "Status"
+            }
+          },
+          {
+            "__typename": "ProjectV2ItemFieldIterationValue",
+            "iterationId": "w45",
+            "field": {
+              "name": "Scheduled"
+            }
+          }
+        ]
+      },
+      "content": {
+        "__typename": "Issue",
+        "number": 117,
+        "title": "Migration of the scripts to the new pipeline",
+        "url": "https://github.com/sample-lab/team-meetings/issues/117",
+        "state": "OPEN",
+        "body": "### Purpose\n\nSolve\n\n### Subject\n\nComputing\n\n### Description\n\nThe figure scripts still use the former options.\n\n### Deadline\n\n2026-11-10",
+        "updatedAt": "2026-11-11T16:20:00Z",
+        "issueType": {
+          "name": "Logistics"
+        },
+        "author": {
+          "login": "ada-lovelace",
+          "avatarUrl": null,
+          "name": "Ada Lovelace"
+        },
+        "assignees": {
+          "nodes": [
+            {
+              "login": "ada-lovelace",
+              "avatarUrl": null,
+              "name": "Ada Lovelace"
+            }
+          ]
+        },
+        "labels": {
+          "nodes": []
+        },
+        "comments": {
+          "totalCount": 0
+        }
+      }
+    },
+    {
+      "id": "PVTI_118",
+      "isArchived": false,
+      "fieldValues": {
+        "nodes": [
+          {
+            "__typename": "ProjectV2ItemFieldSingleSelectValue",
+            "name": "In progress",
+            "field": {
+              "name": "Status"
+            }
+          },
+          {
+            "__typename": "ProjectV2ItemFieldIterationValue",
+            "iterationId": "w45",
+            "field": {
+              "name": "Scheduled"
+            }
+          }
+        ]
+      },
+      "content": {
+        "__typename": "Issue",
+        "number": 118,
+        "title": "Travel to the spring conference",
+        "url": "https://github.com/sample-lab/team-meetings/issues/118",
+        "state": "OPEN",
+        "body": "### Purpose\n\nDecide\n\n### Subject\n\nEvents\n\n### Description\n\nThree members attend; the quotes for the travel are awaited.\n\n### Deadline\n\n2026-11-12",
+        "updatedAt": "2026-11-11T16:20:00Z",
+        "issueType": {
+          "name": "Logistics"
+        },
+        "author": {
+          "login": "marie-curie",
+          "avatarUrl": null,
+          "name": "Marie Curie"
+        },
+        "assignees": {
+          "nodes": [
+            {
+              "login": "marie-curie",
+              "avatarUrl": null,
+              "name": "Marie Curie"
+            }
+          ]
+        },
+        "labels": {
+          "nodes": []
+        },
+        "comments": {
+          "totalCount": 0
+        }
+      }
+    },
+    {
+      "id": "PVTI_119",
+      "isArchived": false,
+      "fieldValues": {
+        "nodes": [
+          {
+            "__typename": "ProjectV2ItemFieldSingleSelectValue",
+            "name": "In progress",
+            "field": {
+              "name": "Status"
+            }
+          },
+          {
+            "__typename": "ProjectV2ItemFieldIterationValue",
+            "iterationId": "w45",
+            "field": {
+              "name": "Scheduled"
+            }
+          }
+        ]
+      },
+      "content": {
+        "__typename": "Issue",
+        "number": 119,
+        "title": "Use of the computing quota in October",
+        "url": "https://github.com/sample-lab/team-meetings/issues/119",
+        "state": "OPEN",
+        "body": "### Purpose\n\nInform\n\n### Subject\n\nComputing\n\n### Description\n\nThe report of the use by project is in preparation.\n\n### Deadline\n\n2026-11-19",
+        "updatedAt": "2026-11-11T16:20:00Z",
+        "issueType": {
+          "name": "Logistics"
+        },
+        "author": {
+          "login": "albert-einstein",
+          "avatarUrl": null,
+          "name": "Albert Einstein"
+        },
+        "assignees": {
+          "nodes": [
+            {
+              "login": "albert-einstein",
+              "avatarUrl": null,
+              "name": "Albert Einstein"
+            }
+          ]
+        },
+        "labels": {
+          "nodes": []
+        },
+        "comments": {
+          "totalCount": 0
+        }
+      }
+    },
+    {
+      "id": "PVTI_120",
+      "isArchived": false,
+      "fieldValues": {
+        "nodes": [
+          {
+            "__typename": "ProjectV2ItemFieldSingleSelectValue",
+            "name": "In progress",
+            "field": {
+              "name": "Status"
+            }
+          },
+          {
+            "__typename": "ProjectV2ItemFieldIterationValue",
+            "iterationId": "w45",
+            "field": {
+              "name": "Scheduled"
+            }
+          }
+        ]
+      },
+      "content": {
+        "__typename": "Issue",
+        "number": 120,
+        "title": "Next cycle of the journal club",
+        "url": "https://github.com/sample-lab/team-meetings/issues/120",
+        "state": "OPEN",
+        "body": "### Purpose\n\nDiscuss\n\n### Subject\n\nPractices\n\n### Description\n\nThree articles are to be proposed for the next cycle.\n\n### Deadline\n\n_No response_",
+        "updatedAt": "2026-11-11T16:20:00Z",
+        "issueType": {
+          "name": "Logistics"
+        },
+        "author": {
+          "login": "emmy-noether",
+          "avatarUrl": null,
+          "name": "Emmy Noether"
+        },
+        "assignees": {
+          "nodes": [
+            {
+              "login": "emmy-noether",
+              "avatarUrl": null,
+              "name": "Emmy Noether"
+            }
+          ]
+        },
+        "labels": {
+          "nodes": []
+        },
+        "comments": {
+          "totalCount": 0
+        }
+      }
+    }
+  ]
+}

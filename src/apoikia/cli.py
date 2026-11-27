@@ -1,4 +1,4 @@
-"""Command line: `apoikia validate | plan | apply SPEC`.
+"""Command line: `apoikia validate | plan | apply SPEC`, and `apoikia meetings`.
 
 Exit status: 0 when the organization matches the specification at the end of the command, 1 on
 error, 2 when differences remain (found by `plan`, declined, or left by `apply` without
@@ -14,6 +14,7 @@ from pathlib import Path
 
 from apoikia import spec as specification
 from apoikia.github import GhCli, GitHubApi, GitHubApiError
+from apoikia.meetingboard import cli as meetings
 from apoikia.plan import Plan, combine, execute
 from apoikia.sections import SECTIONS
 
@@ -26,6 +27,8 @@ def main(
     confirm: Callable[[str], str] = input,
 ) -> int:
     arguments = _parser().parse_args(argv)
+    if arguments.command == "meetings":
+        return meetings.run(arguments)
     try:
         spec = specification.load(arguments.spec)
         if arguments.command == "validate":
@@ -82,4 +85,7 @@ def _parser() -> argparse.ArgumentParser:
                 "--prune", action="store_true", help="also remove what the specification omits"
             )
             command.add_argument("--yes", action="store_true", help="apply without confirmation")
+    meetings.add_arguments(
+        commands.add_parser("meetings", help="display the dashboard of the team meetings")
+    )
     return parser
