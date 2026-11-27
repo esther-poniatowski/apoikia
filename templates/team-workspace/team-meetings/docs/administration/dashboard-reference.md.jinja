@@ -1,0 +1,54 @@
+# Dashboard reference
+
+This document addresses the member who configures or maintains the dashboard. It covers the commands, the configuration and the confidentiality of the program. The installation and the use during a meeting are covered by the [dashboard guide](../usage/dashboard.md).
+
+## Commands
+
+Each command is run from the root of the clone.
+
+| Command | Effect |
+| ------- | ------ |
+| `apoikia meetings --demo` | Starts the dashboard with sample data, without sign-in |
+| `apoikia meetings --config team-meetings/config.toml --export FILE` | Writes the current state of the dashboard into one HTML file, which opens without the program |
+
+The [start command](../usage/dashboard.md#start) and the first command above accept the options below:
+
+| Option | Effect |
+| ------ | ------ |
+| `--port PORT` | Uses another port than 8765 in the address of the dashboard |
+| `--no-open` | Starts the dashboard without opening the browser |
+| `--config FILE` | Reads the configuration file given; by default, `config.toml` in the current folder |
+
+## Configuration
+
+The file `team-meetings/config.toml` adapts the dashboard to the team. The file contains no password or access key, so it is committed to the repository.
+
+| Key | Content |
+| --- | ------- |
+| `organization`, `project_number` | Project read by the dashboard, set during the [setup](setup.md#5-configuration-of-the-dashboard) |
+| `team_name` | Name shown at the top of the page |
+| `[meeting]` | Weekday and time of the meeting |
+| `[[blocks]]` | Parts of a meeting, in order, each with its duration in minutes (`minutes`) |
+| `meetings_ahead` | Number of upcoming meetings shown in the view *Board* |
+| `cache_seconds` | Minimum delay between two readings of the Project |
+| `[fields]` | Names of the fields of the Project |
+| `[kinds]` | Issue types that identify each kind of entry |
+
+The dashboard identifies the answers of a form by the label of each question. Renaming a question in a form therefore requires the matching change in the program.
+
+### Optional fields of the Project
+
+The Project may hold the fields `Order` (number), `Purpose` and `Nature`. When set on an entry, each replaces the corresponding answer of the form. Their names are set under `[fields]`.
+
+## Confidentiality
+
+The content of the Project remains restricted to the members allowed by GitHub:
+
+- **Local access:** the program accepts connections from its own computer only.
+- **Personal credentials:** the program reads the Project with the sign-in of the member who runs it, so the access rights of GitHub apply.
+- **Protected sign-in:** the sign-in remains inside the program, and is absent from the page shown in the browser.
+- **Exported file:** the file written by `--export` contains the entries shown, and is therefore as confidential as the Project.
+
+## Program
+
+The program is the module `apoikia.meetingboard` of [apoikia](https://github.com/{{ apoikia_repo }}), whose documentation covers its internals and its tests.

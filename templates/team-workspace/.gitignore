@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# Snapshots contain the board data
+*.snapshot.html
+board.html

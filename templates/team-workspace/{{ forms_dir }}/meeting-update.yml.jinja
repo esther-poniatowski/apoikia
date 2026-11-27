@@ -1,0 +1,38 @@
+name: "Meeting: Update"
+description: "Recent work or news of a member"
+type: Update
+# Adds each entry created from this form to the Project "Team meetings".
+projects: ["{{ org_login }}/{{ team_workspace.meetings.project_number }}"]
+body:
+  - type: dropdown
+    id: nature
+    attributes:
+      label: Nature
+      description: |
+        - Progress: advance or result in ongoing work
+        - Dissemination: work made public, such as an article submitted or published, a talk or a poster presented, a thesis defended
+        - Recognition: distinction received from the community, such as a funding, an award or an invitation
+        - Event: conference, workshop, school or seminar attended
+        - Collaboration: collaboration started, visit or exchange with another team
+      options:
+        - "Progress"
+        - "Dissemination"
+        - "Recognition"
+        - "Event"
+        - "Collaboration"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: "The achievement, the next step, and/or obstacles met, if any."
+    validations:
+      required: true
+  - type: checkboxes
+    id: obstacle
+    attributes:
+      label: Obstacle
+      description: "To tick when a difficulty prevents the work from advancing."
+      options:
+        - label: "An obstacle prevents the work from advancing"

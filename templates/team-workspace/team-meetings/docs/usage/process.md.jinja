@@ -1,0 +1,88 @@
+# Process
+
+This document states the guidelines of the meetings workflow: the entries, the roles, and the steps of a week. The reasons for these guidelines are given by the [principles](../../README.md#principles).
+
+## Entries
+
+Each [entry](../../README.md#components) belongs to one of the kinds below:
+
+| Kind            | Content                                                                      | Example                          | Treatment                                                                                                               |
+| --------------- | ---------------------------------------------------------------------------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Logistics       | Practical or organizational matter to settle                                 | Who attends the spring workshop? | May be answered in its comments before the meeting, so that only the entries still open are discussed during the meeting |
+| Update          | Recent work or news of a member                                              | Results of the last experiment   | Displayed on the dashboard and read briefly at the beginning of the meeting                                             |
+| Presentation    | Subject that a member proposes to present to the team                        | Review of a recent article       | Assigned by the organizer to a future meeting                                                                           |
+
+The fields of each form are explained in the [forms](forms.md) guide.
+
+Each entry has a [state](project.md#states), from proposed to done or cancelled.
+
+## Roles
+
+Each step of a week is performed by a role, held by one member:
+
+| Role | Responsibility |
+| ---- | -------------- |
+| Organizer | Builds the agenda, by assigning the entries to the meetings |
+| Facilitator | Displays the dashboard during the meeting, and leads the team through the agenda |
+| Timekeeper | Follows the time allotted to each entry, and signals when it is exceeded |
+| Scribe | Records the decisions and the commitments, when the team designates a scribe; otherwise, each member records those of the entries that the member posted |
+
+## Steps of a week
+
+The steps follow one another around the day of the meeting, noted D:
+
+| Step | Performed by | Deadline |
+| ---- | ------------ | -------- |
+| [Posting entries](#posting-entries) | Every member | D-1 for logistics entries and updates |
+| [Building the agenda](#building-the-agenda) | Organizer | D-2 for presentations, D-1 for the other entries |
+| [Holding the meeting](#holding-the-meeting) | Facilitator and timekeeper | D |
+| [Recording the outcomes](#recording-the-outcomes) | Scribe, or every member | D+1 |
+
+### Posting entries
+
+Each member posts an entry from a GitHub account that belongs to the organization:
+
+1. Open the form of the kind of entry: [logistics](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=meeting-logistics.yml), [update](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=meeting-update.yml) or [presentation](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=meeting-presentation.yml).
+2. Fill its fields, and select **Create**.
+
+The forms are also reached from the tab **Issues** of the repository, by selecting **New issue**: the forms of the meetings are those whose name starts with *Meeting*.
+
+The tab **Issues** lists the entries already posted. Selecting an entry opens its page, whose comment box receives the answers.
+
+A presentation may be proposed at any time, since the organizer assigns it to a future meeting.
+
+A logistics entry posted after its deadline is discussed if time remains in the part of the meeting reserved for logistics, and at the following meeting otherwise.
+
+### Building the agenda
+
+The organizer builds the agenda in the [Project](project.md), by [assigning the entries](project.md#handling-of-the-entries) proposed to an upcoming meeting, within the deadlines above.
+
+### Holding the meeting
+
+The meeting proceeds through the parts below, in order:
+
+| Part | Content |
+| ---- | ------- |
+| Updates | Brief reading of the updates, displayed on the dashboard |
+| Follow-up | Review of the entries left in progress, with the commitments taken on each |
+| Logistics | Discussion of the logistics entries assigned to the meeting and still open |
+| Presentations | Presentations assigned to the meeting, each followed by its discussion |
+| Closing | Summary of the decisions and of the commitments, and agenda of the following meeting |
+
+The duration of each part is stated in a single place, the [configuration of the dashboard](../administration/dashboard-reference.md#configuration), which the team adjusts when needed. Each part has one duration for all its entries: the presentations of a meeting share the time of their part equally, and each presenter adapts to it.
+
+The logistics entries left untreated at the end of their part are carried over to the following meeting, which preserves the time of the presentations.
+
+The facilitator displays the parts and the entries with the [dashboard](dashboard.md).
+
+### Recording the outcomes
+
+During or in between the meetings, members or a dedicated scribe may add each decision to the comments of the entries. After the meeting, the entries treated are closed, which removes them from the following agendas.
+
+A commitment taken by a member is recorded in the same way, in a comment of the entry from which it arises, naming the member (`@name`). The entry then stays open, in the state [In progress](project.md#states), and is reviewed at the beginning of the following meetings until the commitment is fulfilled and the entry closed.
+
+Each presenter attaches the [slides](forms.md#slides) to the entry of the presentation.
+
+## Review of the process
+
+The process itself is reviewed at the end of the pilot, then at regular intervals.

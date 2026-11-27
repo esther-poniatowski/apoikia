@@ -1,0 +1,53 @@
+name: "Meeting: Logistics"
+description: "Practical or organizational matter to settle"
+type: Logistics
+# Adds each entry created from this form to the Project "Team meetings".
+projects: ["{{ org_login }}/{{ team_workspace.meetings.project_number }}"]
+body:
+  - type: dropdown
+    id: purpose
+    attributes:
+      label: Purpose
+      description: |
+        - Inform: announce a fact or a decision already taken
+        - Discuss: gather opinions on an open question
+        - Decide: take a decision collectively during the meeting
+        - Solve: find a solution to a problem
+      options:
+        - "Inform"
+        - "Discuss"
+        - "Decide"
+        - "Solve"
+    validations:
+      required: true
+  - type: dropdown
+    id: subject
+    attributes:
+      label: Subject
+      description: |
+        - Facilities: rooms, furniture and equipment
+        - Computing: computing resources, storage, software and cloud services
+        - Events: conferences, workshops, seminars and travel
+        - People: arrivals, departures, recruitment and roles
+        - Practices: working methods of the team, including the meeting itself
+        - Other: any matter outside the domains above
+      options:
+        - "Facilities"
+        - "Computing"
+        - "Events"
+        - "People"
+        - "Practices"
+        - "Other"
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: "The matter itself, and optionally the decision or solution proposed, and links to the documents concerned, if any. The members may answer in the comments before the meeting."
+    validations:
+      required: true
+  - type: input
+    id: deadline
+    attributes:
+      label: Deadline
+      description: "Date by which the matter must be settled, written as YYYY-MM-DD."
+      placeholder: "2026-12-04"

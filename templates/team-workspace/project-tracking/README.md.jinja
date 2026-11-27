@@ -1,0 +1,46 @@
+# Project tracking
+
+This GitHub Project tracks the research projects of the {{ team_workspace.team_name }} on a common timeline, recording their goals and their progress.
+
+---
+
+## Overview
+
+### Motivation
+
+The team develops several research projects in parallel, each with several contributors. Several needs follow:
+
+- the team leader and contributors must follow progress towards each goal, and the changes of plan;
+- each project must state the goals that it aims at, and the date expected for each;
+- the information on each project must be kept up to date by the members who carry it out.
+
+### Principles
+
+This GitHub Project answers these needs as follows:
+
+- **Distributing the updates:** each member can update the goals of the research projects to which that member contributes;
+- **Specifying goals:** each goal carries a target date by which it should be reached, and a change of date remains visible in the history of the goal;
+- **Following-up on goals:** each goal owns a page, which provides a thread of comments;
+- **Sharing one page:** the team leader and every member can read the timeline.
+
+### Components
+
+These principles are implemented through the following components:
+
+- **Tracks:** each research project is associated with a *GitHub issue* of the repository [`{{ team_workspace.repository }}`](https://github.com/{{ org_login }}/{{ team_workspace.repository }}). Each issue provides a page with a title, a text and a thread of comments, and names the contributors of the research project.
+- **Goals:** within a project, each goal is specified by a *sub-issue* attached to its corresponding track.
+- **Project:** the goals are gathered in this *GitHub Project*, whose view *Timeline* displays one row per track, where each goal is drawn over its dates.
+
+A track is opened with the form [*Project: Track*](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=project-track.yml); a goal is created from the page of its track.
+
+### Status
+
+Specified. The types of entries, the forms and the views are created by the [setup](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/blob/HEAD/project-tracking/docs/administration/setup.md).
+
+---
+
+## Documentation
+
+- [Tracking](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/blob/HEAD/project-tracking/docs/usage/tracking.md), for every member: tracks and goals, fields, states, views, handling of the entries.
+- [Forms](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/blob/HEAD/project-tracking/docs/usage/forms.md), for every member: fields of the forms, with their meanings.
+- [Setup](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/blob/HEAD/project-tracking/docs/administration/setup.md), for an administrator ("owner") of the organization: issue types, Project, forms and views, done once.

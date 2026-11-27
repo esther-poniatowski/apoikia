@@ -1,0 +1,70 @@
+# Project tracking
+
+This document describes the tracking of the research projects of the team, for every member: its entries, its fields, and the handling of the entries. The creation of the system is covered by its [setup](../administration/setup.md).
+
+The system shows the research projects of the team on a common time axis, one row per research project, with the results that each one aims at. Its motivation and its principles are stated in the [presentation of the Project](../../README.md).
+
+## Entries
+
+The system holds two kinds of entries, each identified by its issue type:
+
+| Kind | Content | Example |
+| ---- | ------- | ------- |
+| Track | A research project of the team, whether or not it has a code repository | The chemical basis of morphogenesis |
+| Goal | A result that a track aims to reach by a date | Simulations of the pattern-formation model completed; article submitted |
+
+A track is opened with the form *Project: Track*, whose fields are explained in the [forms guide](forms.md#track). Each goal belongs to one track. On GitHub, this relation is that of a *sub-issue* to its *parent issue*: the page of a track lists its goals, with the share of goals reached.
+
+A goal may be posted in the repository of the code of its research project, when one exists, and still belong to its track.
+
+## Fields
+
+Once created, a track or a goal carries the fields below, shown as columns in a table:
+
+| Field | Content | Set by |
+| ----- | ------- | ------ |
+| `Target date` | Date by which a goal is to be reached; expected end of a track | The author of the entry |
+| `Start date` | Date at which the work begins; may be left empty for a goal attached to a single date | The author of the entry |
+| `Status` | [State](#states) of the entry | GitHub or a member, depending on the state |
+| *Assignees* | Contributors of a track; members who work towards a goal | The author of the entry |
+
+The dates of a track bound those of its goals. GitHub does not check this rule, which the comparison of the views *Tracks* and *Timeline* makes visible.
+
+### States
+
+| State | Meaning | Set by |
+| ----- | ------- | ------ |
+| Planned | Posted, work not started | GitHub, when the entry is added to the Project |
+| In progress | Work started | A member who works on the entry |
+| Achieved | Goal reached, or project ended; the entry is closed | GitHub, when the entry is closed |
+| Dropped | Abandoned | The member who abandons the entry |
+
+## Views
+
+The tracks and the goals are gathered in the *GitHub Project* [Project tracking](https://github.com/orgs/{{ org_login }}/projects/{{ team_workspace.tracking.project_number }}), distinct from the [Project of the meetings](../../../team-meetings/docs/usage/project.md):
+
+| View | Layout | Filter | Grouping | Use |
+| ---- | ------ | ------ | -------- | --- |
+| Timeline | Roadmap, with `Start date` and `Target date` as dates | `type:Goal` | *Parent issue* | One row per track, each goal drawn over its dates |
+| Tracks | Roadmap, with `Start date` and `Target date` as dates | `type:Track` | None | Each project drawn over its duration |
+| Goals | Table | `type:Goal` | *Parent issue* | All the goals, with their fields |
+
+In a Roadmap view, an entry with both dates is drawn as a bar, and an entry with a target date only is drawn at that date. A vertical line marks the current day. The scale of the axis is selected among month, quarter and year.
+
+Each member obtains the goals of which that member is an assignee by typing `assignee:@me` in the filter of a view.
+
+## Handling of the entries
+
+**Opening a track.** Open the form [*Project: Track*](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=project-track.yml), fill its fields, and select **Create**. The form is also reached from the tab **Issues** of the repository, by selecting **New issue**. Once the track is created, select its contributors under *Assignees*, and set its dates from its row in the view *Tracks*, or from the panel at the right of its page.
+
+**Posting a goal.** Open the page of the track, and select **Create sub-issue**, then the form [*Project: Goal*](forms.md#goal). The goal is then attached to the track and added to the Project. Its members in charge are selected under *Assignees*, and its dates are set from its row in the view *Goals*, or from the panel at the right of its page.
+
+**Revising a goal.** A date is changed from the view *Goals*, or by dragging an end of the bar in the view *Timeline*. A comment on the goal may state the reason for the change.
+
+**Closing a goal.** A goal reached is closed, which sets its state to `Achieved`. A goal abandoned is closed, then its state is changed to `Dropped`.
+
+**Closing a track.** A track is closed when its research project ends, which sets its state to `Achieved`.
+
+## Relation with the meetings
+
+An [update](../../../team-meetings/docs/usage/forms.md#update) that reports progress towards a goal may cite the goal by its number (`#12`). The page of the goal then lists the update.

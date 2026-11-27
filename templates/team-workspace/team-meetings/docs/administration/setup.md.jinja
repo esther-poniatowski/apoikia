@@ -1,0 +1,72 @@
+# Setup
+
+This procedure prepares the organization and the *Project* workspace, so that each form assigns its kind of entry and the dashboard reads the entries. The steps must be performed once, in order, by an owner of the organization. Each step ends with a check.
+
+## 1. Issue types
+
+An issue type identifies the [kind of an entry](../usage/process.md#entries). The types are created in the organization, then assigned by the forms, which are published in the repository.
+
+**Creating the issue types.** The types are defined once for the whole organization:
+
+1. On GitHub, open the page of the organization, and select **Settings**.
+2. In the sidebar, under *Code, planning, and automation*, select **Planning**, then **Issue types**.
+3. Select **Create new type**, enter the name (e.g. `Logistics`), a description and a color, and select **Create**.
+
+**Publishing the forms.** Each form is a YAML file, which assigns its type to the entries that it creates. GitHub reads the forms from the folder `.github/ISSUE_TEMPLATE/` of the repository, and from no other location. The rendering of this repository from apoikia writes the forms there, together with `config.yml`, which restricts the creation of entries to the forms. They are published by committing and pushing the rendered repository.
+
+> [!CHECK] Under **Issues**, **New issue** lists the forms, and an entry created from the form *Meeting: Logistics* carries the type `Logistics`.
+
+## 2. Role of the members
+
+A member designates the addressees of an entry with the *Assignees* of GitHub, which requires the role *Triage* or a higher one on the repository. In the settings of the repository `{{ team_workspace.repository }}`, under **Collaborators and teams**, give the role *Triage* to the team gathering the members.
+
+> [!CHECK] A member other than an owner can select **Assignees** on an entry.
+
+## 3. Project
+
+The Project gathers the entries of the repository, and holds the [fields](../usage/project.md#fields) that assign each entry to a meeting and record its state. A field of a Project is defined inside the Project itself, from one of its table views.
+
+**Creating the Project.**
+
+1. On GitHub, open the page of the organization, and select the tab **Projects**.
+2. Select **New project**, then **Table** under *Start from scratch*.
+3. Enter the name `Team meetings`, and select **Create project**.
+4. From the menu **…** of the Project, under **Settings**, enter the short description: "Plans the weekly meeting: builds its agenda from the logistics matters, updates and presentations posted by the members".
+
+A new Project is private: only the members of the organization see it.
+
+**Adding the field `Scheduled`.** The field is of type *Iteration*: its values are successive weeks, each ending on the day of a meeting. The filter `@current` of the [views](../usage/project.md#views) then designates the upcoming meeting until that meeting is held.
+
+1. In the table of the Project, select the button **+** at the right end of the row of column headers, then **New field**.
+2. Enter the name `Scheduled`, and select **Iteration** as field type.
+3. Under *Starts on*, select the current day, set the duration to 7 days, and select **Save**. The interface accepts no earlier date.
+4. From the menu **…** of the Project, under **Settings**, select the field `Scheduled`, and change the dates of the first week so that it ends on the day of the next meeting. Change the dates of the following weeks so that each starts the day after a meeting, and select **Save changes**.
+
+**Collecting the entries.** Each form adds its entries to the Project, through its key `projects`, which holds the name of the organization and the number of the Project (the last segment of its address). The repository also holds the entries of the [project tracking](../../../project-tracking/docs/administration/setup.md), which go to another Project in the same way.
+
+1. In each form of the meetings, check the line `projects: ["{{ org_login }}/{{ team_workspace.meetings.project_number }}"]`.
+2. Open the menu **…** at the top right of the Project, and select **Settings**, then **Manage access**. Set the base role of the members of the organization to *Write*: a form adds an entry to a Project only when the author of the entry holds this role.
+3. In the menu **…**, select **Workflows**, and turn off the workflow **Auto-add to project**, which would collect the entries of every kind.
+
+**Defining the states.** The field `Status`, present in every Project, records the [state of each entry](../usage/project.md#states). From the menu **…** of the Project, under **Settings**, select the field `Status`, and define its options: `Proposed`, `Scheduled`, `In progress`, `Done` and `Cancelled`.
+
+Two built-in workflows of the menu **Workflows** set a state: select `Proposed` as value of the workflow *Item added to project*, and `Done` as value of the workflow *Item closed*. The other states are set by hand.
+
+> [!CHECK] A new entry posted from a form of the meetings by a member other than an owner is listed in the Project, with an empty column `Scheduled`.
+
+## 4. Views
+
+The views of the Project serve the organizer, and leave the dashboard unaffected, since the dashboard reads the fields. Create each of the [views](../usage/project.md#views):
+
+1. In the row of tabs of the Project, select **New view**, and the layout of the view.
+2. Enter the filter of the view in the bar above the entries.
+3. From the menu of the tab of the view, select the grouping under **Group by**, or the column field of a board under **Column by**, then rename the view.
+4. Select **Save**.
+
+> [!CHECK] An entry whose field `Scheduled` is set to the current week is listed in the views *Next meeting* and *Scheduled*.
+
+## 5. Configuration of the dashboard
+
+The file `team-meetings/config.toml` is rendered from the key `team_workspace` of the specification of the organization: the organization, the number of the Project (the last segment of its address), the name of the team, and the weekday and time of the meeting. The durations of the parts are adjusted in the file itself, which later renderings leave unchanged. The other keys are described in the [configuration of the dashboard](dashboard-reference.md#configuration).
+
+> [!CHECK] The dashboard, started as described in the [dashboard guide](../usage/dashboard.md#start), shows the entries of the Project. If the dashboard shows no entry, compare the names of the fields and of the issue types with those of `config.toml`.

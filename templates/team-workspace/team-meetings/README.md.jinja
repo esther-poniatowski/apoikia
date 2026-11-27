@@ -1,0 +1,55 @@
+# Team meetings
+
+This GitHub Project plans the weekly meeting of the {{ team_workspace.team_name }}, and feeds the private dashboard that displays each meeting.
+
+---
+
+## Overview
+
+### Motivation
+
+The beginning of a weekly meeting is often spent on practical matters: announcements, logistics, and a round of updates from each member. Several limitations follow:
+
+- part of the agenda builds lively, which prevents its preparation;
+- the time available for scientific discussion is reduced;
+- points raised orally and resulting decisions are not recorded, which leads to repeated discussions and hinders their follow-up.
+
+### Principles
+
+This GitHub Project answers these limitations as follows:
+
+- **Collecting contributions before a meeting:** each member posts the logistics matters to raise, updates on recent work, and candidate subjects to present, from which the agenda is built.
+- **Allotting the time:** each part of the meeting receives a duration fixed in advance, which reserves the time of the presentations.
+- **Keeping a record:** each contribution remains available, with comments and decisions taken during or in between meetings.
+
+### Components
+
+These principles are implemented through the following components:
+
+- **Entries:** each contribution is specified by a *GitHub issue* of the repository [`{{ team_workspace.repository }}`](https://github.com/{{ org_login }}/{{ team_workspace.repository }}). Each issue provides a page with a title, a text and a thread of comments. An entry is created by filling the form of the corresponding kind: [logistics](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=meeting-logistics.yml), [update](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=meeting-update.yml) or [presentation](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=meeting-presentation.yml).
+- **Project:** the entries are gathered in this *GitHub Project*, in which the organizer builds the agenda of each meeting.
+- **Dashboard:** during the meeting, the agenda is displayed by the *dashboard*, which shows the entries of the meeting in order, and counts down the time allotted to each one.
+
+The [process](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/blob/HEAD/team-meetings/docs/usage/process.md) states how the components are used over a week.
+
+### Status
+
+Pilot. The forms and the dashboard are tested with sample data. The GitHub Project is configured by the [setup](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/blob/HEAD/team-meetings/docs/administration/setup.md), after which the dashboard reads the entries of the team.
+
+---
+
+## Documentation
+
+Each document addresses one role and the whole documentation splits by frequency of use.
+
+**Usage**: the documents followed by the members across weeks.
+
+- [Process](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/blob/HEAD/team-meetings/docs/usage/process.md), for every member: kinds of entries, roles, steps of a week, review of the process.
+- [Forms](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/blob/HEAD/team-meetings/docs/usage/forms.md), for every member: fields of the forms, with their meanings.
+- [Project](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/blob/HEAD/team-meetings/docs/usage/project.md), for the organizer: views, fields and states of the entries, assignment of the entries to the meetings.
+- [Dashboard](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/blob/HEAD/team-meetings/docs/usage/dashboard.md), for the facilitator: installation, start, views, keyboard shortcuts.
+
+**Administration**: the documents followed once, or on rare occasions, to set up and maintain the system.
+
+- [Setup](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/blob/HEAD/team-meetings/docs/administration/setup.md), for an administrator ("owner") of the organization: configuration of the organization and of the GitHub Project, achieved once.
+- [Dashboard reference](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/blob/HEAD/team-meetings/docs/administration/dashboard-reference.md), for the member who maintains the dashboard: commands, configuration, confidentiality, internals.

@@ -1,0 +1,29 @@
+name: "Project: Goal"
+description: "Outcome that a research project aims to reach by a date"
+type: Goal
+# Adds each entry created from this form to the Project "Project tracking".
+projects: ["{{ org_login }}/{{ team_workspace.tracking.project_number }}"]
+body:
+  - type: dropdown
+    id: nature
+    attributes:
+      label: Nature
+      description: |
+        - Preparation: design protocol, obtain ethics approval or funding, preregister study
+        - Data: collect or acquire data
+        - Analysis: complete analysis, or establish result
+        - Dissemination: submit or publish article, give talk or poster, defend thesis
+        - Resource: release tool, dataset or protocol
+      options:
+        - "Preparation"
+        - "Data"
+        - "Analysis"
+        - "Dissemination"
+        - "Resource"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: "Result expected, and completion criteria, if details are needed."

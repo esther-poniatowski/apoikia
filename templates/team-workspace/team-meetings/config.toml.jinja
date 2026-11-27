@@ -1,0 +1,64 @@
+# Which GitHub Project the dashboard reads. Nothing here is secret.
+organization = "{{ org_login }}"
+project_number = {{ team_workspace.meetings.project_number }}
+team_name = "{{ team_workspace.team_name }}"
+
+cache_seconds = 30      # minimum delay between two reads of the GitHub API
+meetings_ahead = 4      # number of upcoming meetings shown on the board
+
+[meeting]
+weekday = "{{ team_workspace.meetings.weekday }}"
+time = "{{ team_workspace.meetings.time }}"
+
+# Names of the Project fields. "Scheduled" must exist.
+# The others are optional: when present on an entry they override the
+# answers given in the issue form.
+[fields]
+status = "Status"
+meeting = "Scheduled"
+order = "Order"
+purpose = "Purpose"
+nature = "Nature"
+
+# Issue types that place an entry in each area.
+[kinds]
+logistics = ["Logistics", "logistics"]
+update = ["Update", "update"]
+presentation = ["Presentation", "presentation"]
+
+# Meeting template. "minutes" is the budget of the block; the dashboard flags
+# a part whose scheduled entries exceed it. kind = "science" marks protected time.
+[[blocks]]
+key = "updates"
+label = "Updates"
+minutes = 5
+kind = "overhead"
+source = "updates"
+
+[[blocks]]
+key = "followup"
+label = "Follow-up"
+minutes = 5
+kind = "overhead"
+source = "followup"
+
+[[blocks]]
+key = "logistics"
+label = "Logistics"
+minutes = 10
+kind = "overhead"
+source = "logistics"
+
+[[blocks]]
+key = "science"
+label = "Presentations"
+minutes = 35
+kind = "science"
+source = "presentations"
+
+[[blocks]]
+key = "closing"
+label = "Closing"
+minutes = 5
+kind = "overhead"
+source = "closing"

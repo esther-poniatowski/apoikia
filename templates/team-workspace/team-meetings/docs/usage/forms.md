@@ -1,0 +1,200 @@
+# Forms
+
+This document explains the fields of the forms, for the member who posts an entry. It covers the forms of the [kinds of entries](process.md#entries): *Logistics*, *Presentation* and *Update*.
+
+## Logistics
+
+A logistics entry raises a practical or organizational matter. Its form asks what the entry expects, from whom, on what matter, and by when:
+
+| Field | Required | Content |
+| ----- | :------: | ------- |
+| Title | Yes | The matter in one line |
+| [Purpose](#purpose) | Yes | What the entry expects from its addressees |
+| [Subject](#subject) | No | Domain of the matter |
+| [Addressees](#addressees) | No | Members concerned, when the entry does not concern the whole team; set with the *Assignees*, outside the form |
+| [Description](#description) | Yes | The matter itself, with the decision or the solution proposed, if any |
+| [Deadline](#deadline) | No | Date by which the matter must be settled |
+
+### Purpose
+
+The purpose states what the entry expects from its addressees, and therefore how the meeting treats it:
+
+| Purpose | Expectation | Result |
+| ------- | ----------- | ------ |
+| Inform | No answer: the entry announces a fact or a decision already taken | The addressees are informed, and may ask for clarifications |
+| Discuss | Opinions about an open question, without commitment | The author collects the opinions, then decides alone or posts a later entry to decide |
+| Decide | A choice of the team | The decision is recorded in the comments of the entry, during the meeting or just after |
+| Solve | A solution to a problem that the author cannot solve alone | The solution is recorded in the comments, with the member who takes charge of applying it |
+
+Two questions separate the neighbouring purposes:
+
+- **Discuss or Decide:** an entry to decide commits the team to a choice, whereas an entry to discuss leaves the choice open.
+- **Decide or Solve:** an entry to decide starts from options that the author can state, whereas an entry to solve starts from a problem without known solution.
+
+### Subject
+
+The subject states the domain of the matter, chosen in a list specific to the logistics entries:
+
+| Subject | Covers |
+| ------- | ------ |
+| Facilities | Rooms, furniture and equipment |
+| Computing | Computing resources, storage, software and cloud services |
+| Events | Conferences, workshops, seminars and travel |
+| People | Arrivals, departures, recruitment and roles |
+| Practices | Working methods of the team, including the meeting itself |
+| Other | Any matter outside the domains above |
+
+The subject serves the [review of the process](process.md#review-of-the-process), by showing which domains occupy the meetings. It is shown on the page of the entry and on the dashboard.
+
+### Addressees
+
+The addressees are the members concerned by the entry. They are designated outside the form, with the *Assignees* of GitHub: in the side panel of the page, select **Assignees**, then the members. Each member assigned receives a notification, and finds the entry with the filter "assigned to me".
+
+For a logistics entry, an assignee is therefore a member concerned, not a member in charge. An entry without assignee concerns the whole team, which is the usual case.
+
+### Description
+
+The description states the matter itself: the facts, the question raised, and the constraints known. It may also contain:
+
+- the decision that the author suggests, for an entry to decide, or a possible solution, for an entry to solve;
+- links to the documents concerned.
+
+The members may answer in the comments before the meeting, which shortens the treatment of the entry during the meeting.
+
+For an entry to inform, the description is the announcement.
+
+### Deadline
+
+The deadline is the date by which the matter must be settled, written as year, month and day, for instance `2026-12-04`. The organizer relies on it to assign the entry to a meeting held before that date.
+
+The field is left empty when the matter has no time constraint.
+
+### Example
+
+| Field | Answer |
+| ----- | ------ |
+| Title | Spring conference: who attends, and who presents the poster |
+| Purpose | Decide |
+| Subject | Events |
+| Assignees | William James, Alan Turing |
+| Description | The registration closes on 4 December, and the budget covers three members. Proposal: the members presenting a poster attend. |
+| Deadline | `2026-12-04` |
+
+## Presentation
+
+A presentation entry proposes a subject to present to the team. Its form asks what kind of content is presented and what it is about:
+
+| Field | Required | Content |
+| ----- | :------: | ------- |
+| Title | Yes | The subject in one line |
+| [Nature](#nature) | Yes | Kind of content presented |
+| [Presenter](#presenter) | No | Member who presents, when different from the author; set with the *Assignees*, outside the form |
+| [Description](#description-1) | Yes | Summary of the content |
+| [Keywords](#keywords) | No | Terms that characterize the subject |
+| [Follow-up](#follow-up) | No | Earlier presentation that this one continues |
+| [Deadline](#deadline-1) | No | Date before which the presentation must take place |
+| [Slides](#slides) | No | File of the presentation, attached to the entry outside the form |
+
+The form asks for no duration: the presentations of a meeting share the time of their [part of the meeting](process.md#holding-the-meeting), to which each presenter adapts.
+
+### Nature
+
+The nature states the kind of content presented, whatever its length:
+
+| Nature | Content |
+| ------ | ------- |
+| Research | Own work, completed or in progress |
+| Literature | Published work of others, from one article to a comparative review |
+| Conference | Account of talks attended at a conference or a workshop |
+| Tutorial | Method or tool taught to the team |
+| Rehearsal | Practice of a talk intended for an outside audience |
+
+### Presenter
+
+The presenter is designated outside the form, with the *Assignees* of GitHub, as the [addressees](#addressees) of a logistics entry are. Several members may be assigned. Without assignee, the author of the entry presents.
+
+### Description
+
+The description summarizes the content of the presentation. It may also contain:
+
+- the questions that the presenter addresses to the team;
+- links to the material to read before the meeting.
+
+### Keywords
+
+The keywords are the terms that characterize the subject, separated by commas. They help to find a presentation among the past entries.
+
+### Follow-up
+
+The follow-up designates the earlier presentation that this one continues, by the number of its entry, written as `#12`. GitHub turns the number into a link, and mentions the new entry on the page of the earlier one.
+
+### Deadline
+
+The deadline is the date before which the presentation must take place, written as year, month and day. It applies, for instance, to a rehearsal held before a conference.
+
+### Slides
+
+The file of the presentation is attached to its entry, and stored nowhere else. The presenter drags the file, for instance a PDF, into the comment box of the entry, and submits the comment, at the latest the day after the meeting.
+
+The slides thus stay with the entry, and are found afterwards with the filters of the entries: by type, by keyword or by presenter.
+
+### Example
+
+| Field | Answer |
+| ----- | ------ |
+| Title | Rays emitted by the compounds of uranium and thorium: review of the measurements |
+| Nature | Literature |
+| Assignees | Marie Curie |
+| Description | Review of the published measurements of the rays of uranium, and of the electrical method that compares the activity of different compounds. Question: which compounds should the team measure next? |
+| Keywords | radioactivity, measurement |
+| Follow-up | `#12` |
+| Deadline | *(empty)* |
+
+## Update
+
+An update entry shares recent work or news of a member, read briefly at the beginning of the meeting. Its form asks what kind of news it is, and whether an obstacle arises:
+
+| Field | Required | Content |
+| ----- | :------: | ------- |
+| Title | Yes | The news in one line |
+| [Nature](#nature-1) | Yes | Kind of news |
+| [Description](#description-2) | Yes | What was achieved, the next step, and the obstacle met, if any |
+| [Obstacle](#obstacle) | No | Box ticked when an obstacle arises |
+
+### Title
+
+The title states the news itself, as a headline, for instance "Camera-ready version submitted". The author is recorded by GitHub, so the title does not repeat the name of the member.
+
+### Nature
+
+The nature states the kind of news:
+
+| Nature | Content |
+| ------ | ------- |
+| Progress | Advance or result in ongoing work |
+| Dissemination | Work made public: article submitted or published, talk or poster given, thesis defended |
+| Recognition | Distinction received from the community: funding, award, invitation |
+| Event | Conference, workshop, school or seminar attended |
+| Collaboration | Collaboration started, visit or exchange with another team |
+
+Two neighbouring kinds of entries take over when the news calls for more than a brief reading: a result that deserves a discussion is proposed as a [presentation](#presentation), and the account of the talks of a conference as a presentation of nature "Conference".
+
+### Description
+
+The description states, in a few lines, what was achieved, the next step, and the obstacle met, if any.
+
+### Obstacle
+
+The box is ticked when a difficulty stated in the description prevents the work from advancing. The dashboard then highlights the update and shows it first, so that the team notices it.
+
+An obstacle of practical order, which requires a solution from the team, is rather posted as a [logistics](#logistics) entry with the purpose "Solve".
+
+### Example
+
+| Field | Answer |
+| ----- | ------ |
+| Title | Completed two of four simulations of the pattern-formation model |
+| Nature | Progress |
+| Description | The remaining two have not started, since the queue of the cluster has been full since Monday. A spare allocation of about 40 hours would unblock them. |
+| Obstacle | Ticked |
+

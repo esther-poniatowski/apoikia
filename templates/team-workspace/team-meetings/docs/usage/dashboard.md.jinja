@@ -1,0 +1,96 @@
+# Dashboard
+
+This document addresses the facilitator, who displays the dashboard during the meeting. It covers the prerequisites of the dashboard, its installation, its start and its use. The [dashboard reference](../administration/dashboard-reference.md) covers its options, its configuration and its confidentiality.
+
+The dashboard is a command of the program `apoikia`, which runs on the computer used for the projection. Therefore, this computer must hold the program and a copy of this repository (a *clone*), which contains the configuration of the dashboard, and a member must be signed in to GitHub on that computer.
+
+## Prerequisites
+
+The dashboard only displays what the GitHub Project of the meetings contains. Before its first use:
+
+- **Project configured.** The Project holds the field `Scheduled` and the states of the entries, as set by the [setup](../administration/setup.md#3-project). The dashboard reads the Project named in its [configuration](../administration/dashboard-reference.md#configuration).
+- **Entries posted and assigned.** The members post their entries with the [forms](forms.md), and the organizer assigns the logistics entries and the presentations to a meeting in the [Project](project.md#handling-of-the-entries). An entry without meeting is absent from the agenda.
+- **Access of the facilitator.** The facilitator is a member of the organization, and can open the Project on GitHub: the dashboard reads it with the facilitator's own sign-in.
+
+## Installation
+
+The installation is done once per computer.
+
+1. Install [Python](https://www.python.org/downloads/) (3.11 or later) and the [GitHub CLI](https://cli.github.com/), the program that signs in to GitHub from a terminal.
+
+2. Sign in, then grant the right to read Projects. Both commands open a confirmation page in the browser:
+
+    ```sh
+    gh auth login
+    gh auth refresh -s read:project
+    ```
+
+3. Install the program:
+
+    ```sh
+    pip install "git+https://github.com/{{ apoikia_repo }}@{{ apoikia_ref }}"
+    ```
+
+4. Clone the repository. The command creates a folder `{{ team_workspace.repository }}` in the current folder:
+
+    ```sh
+    gh repo clone {{ org_login }}/{{ team_workspace.repository }}
+    ```
+
+## Start
+
+At each meeting, start the dashboard from the clone:
+
+```sh
+cd {{ team_workspace.repository }}
+apoikia meetings --config team-meetings/config.toml
+```
+
+The command opens the dashboard in the browser, at the address `http://127.0.0.1:8765/`. This address is internal to the computer, so the page remains private. The dashboard runs until the terminal is closed.
+
+## Views
+
+The dashboard offers three views, selected by the buttons at the top of the page.
+
+**Board.** The view shows the upcoming meetings side by side. Each meeting lists its parts, with the duration of each and the entries that it holds; a part without entry is drawn hatched. The updates and the entries in progress belong to no meeting, and appear under the upcoming one.
+
+**Backlog.** The view shows the open entries in three columns, by kind: updates, logistics entries and presentations. A rounded badge states a property of an entry, such as its nature; a rectangle states its state.
+
+**Meeting.** The view shows one meeting, block by block. A block is a part of the meeting, or one presentation: the presentations of a meeting share the duration of their part equally. The meeting displayed is selected in the list at the top of the page.
+
+### Time of the meeting
+
+In the view *Meeting*, a row of bars represents the blocks, the width of each bar being proportional to its duration. The time is counted in one block at a time, marked by a cursor that advances along its bar. The controls below the bars act on this cursor:
+
+| Control | Effect |
+| ------- | ------ |
+| *Start*, *Pause*, *Resume* | Starts or stops the cursor |
+| *Reset* | Returns the cursor to the first block, and erases the time spent in every block |
+| *Time cursor in* | Moves the cursor to the block selected; the time already spent in the other blocks is kept |
+| *Time left* | Shows or hides the time left in the block of the cursor |
+
+A bar turns red once the duration of its block is exceeded.
+
+### Display of the blocks
+
+The block displayed is independent of the time cursor. A click on a bar, or the arrows beside *Displayed block*, show the content of any block without moving the cursor; the bar of the block displayed is outlined. Moving the cursor to a block also displays that block.
+
+### Demonstration
+
+The command `apoikia meetings --demo` shows the dashboard with sample data. It requires no sign-in, and reads nothing from GitHub.
+
+## Keyboard shortcuts
+
+| Key | Effect |
+| --- | ------ |
+The shortcuts are also listed in the page, under the help icon at the top right.
+
+| Key | Effect |
+| --- | ------ |
+| `B`, `L`, `M` | Shows the view *Board*, *Backlog* or *Meeting* |
+| `Space` | Starts or pauses the time cursor |
+| `←`, `→` | Displays the previous or the next block, without moving the time cursor |
+| `T` | Shows or hides the time left |
+| `F` | Enters or leaves full screen |
+
+The position of the cursor and the time spent in each block are kept when the page is reloaded. The light or dark appearance is selected under the gear icon.
