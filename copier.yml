@@ -2,20 +2,27 @@
 #
 # Copier reads this file at the repository root, so that `copier update` can locate it in any
 # rendered instance. The `template` answer selects the subdirectory that renders the instance.
+# A template that renders a repository whose name GitHub fixes carries that name without its
+# leading dot (`github` renders `.github`), so that the folder stays visible. The template
+# `team-workspace` renders the repository of the same name.
 
 _min_copier_version: "9.4.0"
 _subdirectory: "templates/{{ template }}"
 
 # Files owned by the organization once created: rendered on the first copy only, never
-# overwritten by `copier update`.
+# overwritten by `copier update`. `profile/README.md` is the public profile in `.github`, and the
+# member home page in `.github-private`.
 _skip_if_exists:
   - profile/README.md
+  - team-meetings/config.toml
 
 template:
   type: str
   help: Instance to render
   choices:
-    Public `.github` repository of the organization: org-github
+    Public `.github` repository of the organization: github
+    Private `team-workspace` repository of the organization (meetings, project tracking, discussions): team-workspace
+    Private `.github-private` repository of the organization (member home page, administration): github-private
 
 org_login:
   type: str
@@ -97,3 +104,30 @@ languages:
   type: yaml
   default: []
   help: Supported languages, as a YAML list
+
+# Values of the repository `team-workspace` (template of the same name), declared under one key
+# of the organization specification.
+
+team_workspace:
+  type: yaml
+  when: "{{ template in ['team-workspace', 'github-private'] }}"
+  help: Workspace of the team, as a YAML mapping (see `team_workspace` in examples/spec.example.yml)
+  default:
+    repository: team-workspace
+    team_name: Research team
+    research_field: the research of the team
+    meetings:
+      project_number: 1
+      weekday: thursday
+      time: "14:00"
+    tracking:
+      project_number: 2
+
+# Folder of the issue forms in the rendered repository. The template keeps the forms in a visible
+# folder named after this variable, since GitHub reads them from a hidden one.
+
+forms_dir:
+  type: str
+  default: .github/ISSUE_TEMPLATE
+  when: false
+
