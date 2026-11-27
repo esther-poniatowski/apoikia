@@ -171,11 +171,11 @@ The nature states the kind of news:
 
 | Nature | Content |
 | ------ | ------- |
-| Progress | Advance or result in ongoing work |
-| Dissemination | Work made public: article submitted or published, talk or poster given, thesis defended |
-| Recognition | Distinction received from the community: funding, award, invitation |
-| Event | Conference, workshop, school or seminar attended |
-| Collaboration | Collaboration started, visit or exchange with another team |
+| Progress | Advanced or obtained a result in ongoing work |
+| Dissemination | Made a work public: submitted or published an article, gave a talk or a poster, defended a thesis |
+| Recognition | Received a distinction from the community: funding, award, invitation |
+| Event | Attended a conference, a workshop, a school or a seminar |
+| Collaboration | Started a collaboration, a visit or an exchange with another team |
 
 Two neighbouring kinds of entries take over when the news calls for more than a brief reading: a result that deserves a discussion is proposed as a [presentation](#presentation), and the account of the talks of a conference as a presentation of nature "Conference".
 
