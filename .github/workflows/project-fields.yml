@@ -1,9 +1,11 @@
-# Reusable workflow: copies answers of an issue form to single-select fields of a Project.
+# Reusable workflow: copies answers of an issue form to fields of a Project.
 #
 # A form cannot set a field of a Project, and the views of a Project show, filter and group by
 # fields only. This workflow reads the answers in the body of the issue (each one under a heading
-# `### Label`), and sets the fields named in `fields` to the options of the same name. The answer
-# of the form remains the source: the workflow runs again when the issue is edited.
+# `### Label`), and sets the fields named in `fields`: a single-select field takes the option of the
+# same name, and a date field takes a date written as YYYY-MM-DD. The answer of the form remains
+# the source: the workflow runs again when the issue is edited, and empties the field of an answer
+# left empty. A single-select field is also emptied when the answer lists several choices.
 #
 # Callers reference it as `<owner>/apoikia/.github/workflows/project-fields.yml@<ref>`, from a
 # workflow triggered by the event `issues` (types `opened`, `edited`, `typed`).
@@ -35,7 +37,7 @@ on:
         type: string
         default: ""
       fields:
-        description: JSON object mapping the label of a form answer to the name of a single-select field
+        description: JSON object mapping the label of a form answer to the name of a single-select or date field
         type: string
         required: true
       app-client-id:
@@ -92,7 +94,10 @@ jobs:
               `query($owner: String!, $number: Int!) {
                  organization(login: $owner) { projectV2(number: $number) {
                    id
-                   fields(first: 50) { nodes { ... on ProjectV2SingleSelectField { id name options { id name } } } }
+                   fields(first: 50) { nodes {
+                     ... on ProjectV2FieldCommon { id name dataType }
+                     ... on ProjectV2SingleSelectField { options { id name } }
+                   } }
                  } }
                }`,
               { owner: process.env.ORGANIZATION, number: Number(process.env.PROJECT_NUMBER) },
@@ -108,22 +113,50 @@ jobs:
             );
             const item = added.addProjectV2ItemById.item.id;
 
+            const set = (field, value) => github.graphql(
+              `mutation($project: ID!, $item: ID!, $field: ID!, $value: ProjectV2FieldValue!) {
+                 updateProjectV2ItemFieldValue(input: { projectId: $project, itemId: $item, fieldId: $field, value: $value }) {
+                   projectV2Item { id }
+                 }
+               }`,
+              { project: project.id, item, field: field.id, value },
+            );
+            const clear = (field) => github.graphql(
+              `mutation($project: ID!, $item: ID!, $field: ID!) {
+                 clearProjectV2ItemFieldValue(input: { projectId: $project, itemId: $item, fieldId: $field }) {
+                   projectV2Item { id }
+                 }
+               }`,
+              { project: project.id, item, field: field.id },
+            );
+
             for (const [label, fieldName] of Object.entries(JSON.parse(process.env.FIELDS))) {
+              // A form that lacks this answer leaves the field as it is.
+              if (!(label.toLowerCase() in answers)) continue;
               const answer = answers[label.toLowerCase()];
-              if (!answer || answer.toLowerCase() === '_no response_') continue;
-              // An option of a form may carry its own explanation: "Decide: a decision is taken".
-              const choice = answer.split(':')[0].trim().toLowerCase();
               const field = project.fields.nodes.find((f) => f.name === fieldName);
-              if (!field) { core.warning(`The Project holds no single-select field "${fieldName}".`); continue; }
-              const option = field.options.find((o) => o.name.toLowerCase() === choice);
-              if (!option) { core.warning(`The field "${fieldName}" holds no option "${answer}".`); continue; }
-              await github.graphql(
-                `mutation($project: ID!, $item: ID!, $field: ID!, $option: String!) {
-                   updateProjectV2ItemFieldValue(input: {
-                     projectId: $project, itemId: $item, fieldId: $field, value: { singleSelectOptionId: $option }
-                   }) { projectV2Item { id } }
-                 }`,
-                { project: project.id, item, field: field.id, option: option.id },
-              );
-              core.info(`Issue #${issue.number}: ${fieldName} = ${option.name}.`);
+              if (!field) { core.warning(`The Project holds no field "${fieldName}".`); continue; }
+              if (!answer || answer.toLowerCase() === '_no response_') {
+                await clear(field);
+                core.info(`Issue #${issue.number}: ${fieldName} emptied.`);
+              } else if (field.dataType === 'DATE') {
+                const date = (answer.match(/\d{4}-\d{2}-\d{2}/) || [])[0];
+                if (!date || Number.isNaN(Date.parse(date))) { core.warning(`The answer "${answer}" holds no date written as YYYY-MM-DD.`); continue; }
+                await set(field, { date });
+                core.info(`Issue #${issue.number}: ${fieldName} = ${date}.`);
+              } else if (field.dataType === 'SINGLE_SELECT') {
+                // An option of a form may carry its own explanation: "Decide: a decision is taken".
+                const choice = answer.split(':')[0].trim().toLowerCase();
+                const option = field.options.find((o) => o.name.toLowerCase() === choice);
+                if (option) {
+                  await set(field, { singleSelectOptionId: option.id });
+                  core.info(`Issue #${issue.number}: ${fieldName} = ${option.name}.`);
+                } else {
+                  // Several choices, or a choice that the field lacks: the field cannot hold the answer.
+                  await clear(field);
+                  core.warning(`The field "${fieldName}" holds no single option for the answer "${answer}": emptied.`);
+                }
+              } else {
+                core.warning(`The field "${fieldName}" has the type ${field.dataType}, which this workflow does not set.`);
+              }
             }
