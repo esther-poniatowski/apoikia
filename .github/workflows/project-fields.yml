@@ -8,10 +8,14 @@
 # Callers reference it as `<owner>/apoikia/.github/workflows/project-fields.yml@<ref>`, from a
 # workflow triggered by the event `issues` (types `opened`, `edited`, `typed`).
 #
-# The default token of a workflow cannot write to a Project of an organization. The secret
-# `project_token` holds a token that can: a personal access token (classic: scopes `project` and
-# `repo`; fine-grained: organization permission "Projects: read and write"), or the token of a
-# GitHub App with the same permission.
+# The default token of a workflow cannot write to a Project of an organization. The caller provides
+# one of two credentials:
+# - a GitHub App installed on the organization, with the organization permission "Projects: read
+#   and write" and the repository permission "Issues: read": its Client ID in the input
+#   `app-client-id`, and its private key in the secret `app_private_key`. The workflow generates a
+#   short-lived token at each run.
+# - a personal access token with the same permissions (classic: scopes `project` and `repo`), in
+#   the secret `project_token`.
 
 name: Project fields from form answers (reusable)
 
@@ -34,10 +38,17 @@ on:
         description: JSON object mapping the label of a form answer to the name of a single-select field
         type: string
         required: true
+      app-client-id:
+        description: Client ID of the GitHub App that writes to the Project; empty to use `project_token`
+        type: string
+        default: ""
     secrets:
+      app_private_key:
+        description: Private key of the GitHub App
+        required: false
       project_token:
-        description: Token allowed to write to the Project
-        required: true
+        description: Personal access token allowed to write to the Project, when no GitHub App is used
+        required: false
 
 permissions: {}
 
@@ -45,15 +56,24 @@ jobs:
   copy:
     runs-on: ubuntu-latest
     steps:
+      - name: Generate a token from the GitHub App
+        id: app
+        if: ${{ inputs.app-client-id != '' }}
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ inputs.app-client-id }}
+          private-key: ${{ secrets.app_private_key }}
+          owner: ${{ inputs.organization }}
+
       - name: Copy the answers to the fields
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           ORGANIZATION: ${{ inputs.organization }}
           PROJECT_NUMBER: ${{ inputs.project-number }}
           ISSUE_TYPES: ${{ inputs.issue-types }}
           FIELDS: ${{ inputs.fields }}
         with:
-          github-token: ${{ secrets.project_token }}
+          github-token: ${{ steps.app.outputs.token || secrets.project_token }}
           script: |
             const issue = context.payload.issue;
             const wanted = process.env.ISSUE_TYPES.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean);
