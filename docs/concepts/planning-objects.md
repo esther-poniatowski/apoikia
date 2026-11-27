@@ -15,7 +15,7 @@ A team plans collective work on GitHub: its meetings, the progress of its resear
 - **A field specific to one Project is a field of that Project.** Issue fields of the organization appear on the issues of every repository; they suit a value that describes the issue itself and that every Project shares. Dates and states that have a meaning in one Project only stay in that Project.
 - **A container without repository is a parent issue.** A research project that has no repository is an issue, and its items are its sub-issues. The parent has a page, assignees and a discussion, which an option of a field lacks. Milestones remain reserved to the code repositories, for instance for the versions of a package. ([Decision](../_decisions/team-timeline-structure.md))
 - **An iteration ends with its event.** The iteration of a weekly meeting starts the day after a meeting and ends on the day of the next one, so that the filter `@current` designates the upcoming meeting until it is held.
-- **The lightest record that is followed.** A commitment taken in a meeting is a comment on its entry, left in a state "In progress", and not an entry of its own: a binding format that the members do not accept returns the commitments to oral statements. ([Decision](../_decisions/team-meetings-commitments.md))
+- **The lightest record that is followed.** A task taken in a meeting is a comment on its entry, which stays open and is reviewed at the following meetings, and not an entry of its own: a binding format that the members do not accept returns the tasks to oral statements. ([Decision](../_decisions/team-meetings-tasks.md))
 - **Each enabled feature has a stated use.** A feature of the repository that the members can reach (issues, discussions, wiki) is either assigned to one need in the README of the repository, or disabled. Each category of Discussions kept is assigned in the same way, and the others are deleted. Discussions hold the exchanges that expect no decision; whatever is treated at a meeting, decided or followed is an issue. Converting an issue into a discussion removes it from its Project and cannot be undone.
 - **Nothing is published to display.** A page shown during a meeting reads the Project on the machine of the person presenting, with that person's credentials, and writes nothing. Private GitHub Pages and a GitHub App are thus unnecessary.
 
@@ -29,7 +29,7 @@ A name is checked against the vocabulary of GitHub before adoption, since a coll
 | "Milestone", for a dated result | The milestones of GitHub | "Goal" |
 | `team`, for the repository of the planning | The teams of GitHub, and the members themselves | `team-workspace`, which designates a place |
 | `activities`, for the same repository | No collision, but an ambiguous word: scientific, social or administrative activities | `team-workspace` |
-| "Action", for a commitment | GitHub Actions | None: the kind was removed |
+| "Action", for a task | GitHub Actions | None: the kind was removed |
 
 A name is also a single term where possible, and a noun of the same form as its neighbours (`staff`, `phd`, `interns`; `Logistics`, `Update`, `Presentation`).
 

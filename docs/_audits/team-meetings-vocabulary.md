@@ -89,7 +89,7 @@ The category gathers the matters that are not scientific content. It is defined 
 
 | Concept | Term |
 | --- | --- |
-| Kinds of entries | Logistics, Update, Presentation ("Action" was removed by the [decision on commitments](../_decisions/team-meetings-commitments.md)) |
+| Kinds of entries | Logistics, Update, Presentation ("Action" was removed by the [decision on tasks](../_decisions/team-meetings-tasks.md)) |
 | States of an entry | Proposed, Scheduled, In progress, Done, Cancelled ("In progress" and "Cancelled" were added later) |
 | Purposes of a logistics entry | Inform, Discuss, Decide, Solve |
 | Parts of a meeting | Follow-up, Logistics, Updates, Presentations, Closing ("Follow-up" replaced "Actions") |
