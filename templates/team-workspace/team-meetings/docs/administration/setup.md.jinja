@@ -50,7 +50,14 @@ A new Project is private: only the members of the organization see it.
 
 **Leaving the field `Status` unused.** The [state of an entry](../usage/project.md#states) follows from the field `Scheduled` and from the closing of the entry, so that the field `Status`, present in every Project, receives no value. In the menu **Workflows**, turn off the workflows *Item added to project* and *Item closed*, which would fill it. In each view, the column `Status` is hidden from the menu of its header, with **Hide field**.
 
-**Adding the field `Nature`.** A view shows and groups the presentations by nature only when the nature is a field of the Project, and a form cannot fill such a field. Add a field named `Nature`, of type *Single select*, with the options of the [form](../usage/forms.md#nature): `Research`, `Literature`, `Conference`, `Tutorial` and `Rehearsal`. The workflow `.github/workflows/project-fields.yml` of the repository copies the answer of the form to this field, each time a presentation is posted or edited.
+**Adding the fields filled from the forms.** A view shows, filters and groups the entries by a field of the Project only, and a form cannot fill such a field. The workflow `.github/workflows/project-fields.yml` of the repository therefore copies some answers of the forms to these fields, each time an entry is posted or edited. Add these fields to the Project:
+
+| Field | Type | Options |
+| ----- | ---- | ------- |
+| `Nature` | Single select | The natures of a [presentation](../usage/forms.md#nature) and of an [update](../usage/forms.md#nature-1), and the [purposes](../usage/forms.md#purpose) of a logistics entry |
+| `Deadline` | Date | None |
+
+The options of a field carry the same names as those of the form: the workflow reports a warning in its log for an answer that matches no option.
 
 The workflow writes to the Project as a *GitHub App* of the organization: an identity of its own, independent of any member, from which the workflow obtains a short-lived token at each run.
 

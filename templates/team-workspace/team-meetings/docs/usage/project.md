@@ -34,9 +34,12 @@ Each entry carries the fields below, shown as columns in a table:
 | ----- | ------- | ------ |
 | `Scheduled` | Meeting to which the entry is assigned | The organizer |
 | *Assignees* | Members concerned by a logistics entry ([addressees](forms.md#addressees)); [presenter](forms.md#presenter) of a presentation; member in charge of a task | The author of the entry |
-| `Nature` | [Nature](forms.md#nature) of a presentation, copied from the answer of its form | GitHub, by an automation of the repository |
+| `Nature` | Nature of a [presentation](forms.md#nature) or of an [update](forms.md#nature-1), or [purpose](forms.md#purpose) of a logistics entry, copied from the answer of its form | GitHub, by an automation of the repository |
+| `Deadline` | Deadline of a logistics entry or of a presentation, copied from the answer of its form | GitHub, by the same automation |
 | *Priority* | Relative importance of the entry, at the discretion of the organizer | The organizer |
 | *Created*, *Closed* | Dates at which the entry was posted and closed | GitHub |
+
+The fields `Nature` and `Deadline` follow the answers of the form: editing the answer in the text of the entry updates the field, whereas a value changed in the Project is replaced at the next edit of the entry.
 
 The field `Scheduled` is of type *Iteration*: its values are successive weeks, which GitHub adds as time passes. Each week ends on the day of a meeting, and gathers the entries of that meeting.
 

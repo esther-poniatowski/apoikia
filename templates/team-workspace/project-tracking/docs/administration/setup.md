@@ -14,6 +14,8 @@ Create the issue types `Track` and `Goal`, as described for the [types of the me
 
 **Adding the dates.** A Project created from a *Roadmap* holds the fields `Start date` and `Target date`, both of type *Date*; the other fields of the template (`Team`, `Iteration`, `Quarter`) are deleted from the settings of the Project.
 
+**Adding the field `Nature`.** Add a field named `Nature`, of type *Single select*, whose options are the natures of a track and of a goal, as named in their forms. The workflow of the repository fills it from the answer of the form, as described for the [fields of the meetings](../../../team-meetings/docs/administration/setup.md#3-project). A track whose form lists several natures keeps an empty field.
+
 **Defining the states.** In the settings of the Project, define the options of the field `Status`: `Planned`, `In progress`, `Achieved` and `Dropped`. In the menu **Workflows**, select `Planned` as value of the workflow *Item added to project*, and `Achieved` as value of the workflow *Item closed*.
 
 **Giving access to the members.** In the settings of the Project, under **Manage access**, set the base role of the members of the organization to *Write*. A form adds an entry to a Project only when the author of the entry holds this role.
