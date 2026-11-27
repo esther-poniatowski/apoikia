@@ -56,7 +56,7 @@ The view *Board* of the dashboard crosses the meetings, which is the role of the
 
 Option D is adopted: the dashboard keeps the view of the upcoming meetings, and is revised.
 
-- **Views:** *Board* (upcoming meetings, each with its parts and their entries), *Backlog* (open entries in three columns by kind, formerly below the meetings), *Meeting* (one meeting, block by block).
+- **Views:** *By week*, first named *Board* (upcoming meetings, each with its parts and their entries), *Open*, first named *Backlog* (open entries in three columns by kind, formerly below the meetings), *Meeting* (one meeting, block by block). The first two carry the names of the views of the Project that show the same entries.
 - **Time:** a single cursor, moved through a list of the blocks; the block displayed is independent of the cursor. The elapsed time of the meeting, the share of non-scientific time, the large countdown and the time summary of the closing are removed, as too insistent for the team; the time left in the current block is shown on request.
 - **Order of the parts:** updates, follow-up, logistics, presentations, closing.
 - **Closing:** the entries assigned to the next meeting, without instruction.
