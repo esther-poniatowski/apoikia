@@ -66,6 +66,7 @@ Source: [Adding items automatically](https://docs.github.com/en/issues/planning-
 | *Auto-add to project* filters by `is`, `label`, `reason`, `assignee` and `no`, and not by issue type; one such workflow per Project on the Free plan, five on Team | Doc |
 | *Item closed* sets its state on every closure, whatever the reason | Open |
 | In a filter, `@current` designates the iteration that contains the current day; `FIELD:>=@current` keeps the current and later iterations | Seen for the storage; effect open |
+| `FIELD:<@current` keeps the iterations before the current one; `no:FIELD` keeps the items whose field is empty; `reason:completed` and `reason:"not planned"` keep the items closed with that reason | Doc ([Filtering projects](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/filtering-projects)); effect open |
 | The interface refuses an iteration starting in the past; the API accepts it | Seen |
 | A table has a single grouping; the column field of a board is a single select or an iteration, never the issue type | Seen |
 | The README of a Project is shown in a side panel, closed by default; relative links do not resolve in it | Seen |
