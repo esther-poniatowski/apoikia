@@ -1,0 +1,68 @@
+name: "Production"
+description: "Talk, poster, abstract, article, thesis or memoir produced by members of the team"
+type: Production
+# Adds each entry created from this form to the GitHub Project "Productions".
+projects: ["{{ org_login }}/{{ team_workspace.productions.project_number }}"]
+body:
+  - type: dropdown
+    id: nature
+    attributes:
+      label: Nature
+      description: |
+        - Talk: slides of a talk given outside the team
+        - Poster: poster presented at an event
+        - Abstract: short text submitted to a conference
+        - Article: article published or accepted
+        - Preprint: manuscript deposited before publication
+        - Thesis: doctoral thesis
+        - Memoir: master's memoir
+      options:
+        - "Talk"
+        - "Poster"
+        - "Abstract"
+        - "Article"
+        - "Preprint"
+        - "Thesis"
+        - "Memoir"
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: "Date of the talk, of the presentation, of the publication or of the defence, written as YYYY-MM-DD."
+      placeholder: "2026-12-04"
+    validations:
+      required: true
+  - type: input
+    id: venue
+    attributes:
+      label: Venue
+      description: "Conference, journal or institution in which the production was presented or published."
+  - type: input
+    id: other-authors
+    attributes:
+      label: Other authors
+      description: "Authors outside the team, in the order of the production. The authors who are members of the team are set with the Assignees, outside the form."
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: "DOI or address of the archive that holds the file. Leave empty when the file is attached to the description below."
+      placeholder: "https://doi.org/..."
+  - type: input
+    id: track
+    attributes:
+      label: Track
+      description: "Number of the research project to which the production belongs, written as `#12`. Several numbers may be given."
+      placeholder: "#12"
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: "Abstract or summary. When no archive holds the file, drop the file into this field."
+  - type: input
+    id: keywords
+    attributes:
+      label: Keywords
+      description: "Terms that characterize the production, separated by commas."

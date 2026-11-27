@@ -1,0 +1,64 @@
+# Productions
+
+This document explains how a member records and retrieves a production of the team. The purpose of the system is given by its [overview](../../README.md#overview).
+
+## Recording a production
+
+A production is recorded once it exists: after the talk is given, the poster presented, the abstract submitted, the article accepted or deposited, the thesis or the memoir defended.
+
+1. Open the form [*Production*](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=production.yml).
+2. Enter the title of the production as title of the entry, and fill the [fields](#fields).
+3. Under **Assignees**, at the right of the form, select the authors who are members of the team.
+4. Select **Create**.
+
+The entry is then closed automatically: a production is a record, and calls for no further treatment. It is listed in the GitHub Project [Productions](https://github.com/orgs/{{ org_login }}/projects/{{ team_workspace.productions.project_number }}), with its nature and its date.
+
+## Fields
+
+| Field | Required | Content |
+| ----- | :------: | ------- |
+| Title | Yes | Title of the production |
+| [Nature](#nature) | Yes | Kind of production |
+| Date | Yes | Date of the talk, of the presentation, of the publication or of the defence, written as year, month and day |
+| Venue | No | Conference, journal or institution in which the production was presented or published |
+| [Authors](#authors) | No | Members of the team, set with the *Assignees*; other authors, written in the form |
+| [Link](#link) | No | DOI or address of the archive that holds the file |
+| [Track](#track) | No | Research project to which the production belongs |
+| [Description](#description) | No | Abstract or summary, and the file when no archive holds it |
+| Keywords | No | Terms that characterize the production, separated by commas |
+
+### Nature
+
+| Nature | Content |
+| ------ | ------- |
+| Talk | Slides of a talk given outside the team |
+| Poster | Poster presented at an event |
+| Abstract | Short text submitted to a conference |
+| Article | Article published or accepted |
+| Preprint | Manuscript deposited before publication |
+| Thesis | Doctoral thesis |
+| Memoir | Master's memoir |
+
+A preprint and the article that follows it are two productions, each with its own date and its own link.
+
+### Authors
+
+The authors who are members of the team are designated outside the form, with the *Assignees* of GitHub, so that the productions of a member are obtained with the filter `assignee:`. The field *Other authors* lists the authors outside the team, in the order of the production.
+
+### Link
+
+The link designates the place where the file is found, when an archive holds it: the DOI of an article, the address of a thesis on an institutional archive, the address of a poster on a public repository. A production that is archived elsewhere is thus recorded without copying its file.
+
+### Track
+
+The track is the entry of the [project tracking](../../../project-tracking/README.md) that presents the research project, designated by its number, written as `#12`. GitHub turns the number into a link, and mentions the production on the page of the track. Several numbers may be given for a production that arises from several research projects.
+
+### Description
+
+The description holds the abstract or a summary. When no archive holds the file, the file is dropped into this field, and is then stored with the entry. A file too large to be attached is stored on a storage of the institution, whose address is given in the field *Link*.
+
+## Retrieving a production
+
+The GitHub Project [Productions](https://github.com/orgs/{{ org_login }}/projects/{{ team_workspace.productions.project_number }}) lists the productions, grouped by nature and sorted by date. Typing words of a title in the filter bar of the view narrows the list, and `assignee:` followed by the name of an account keeps the productions of one member.
+
+The productions of a research project are also listed on the page of its track, among the references that GitHub adds there.

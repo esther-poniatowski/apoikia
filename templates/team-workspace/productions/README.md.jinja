@@ -1,0 +1,39 @@
+# Productions
+
+This GitHub Project records the productions of the {{ team_workspace.team_name }}: talks, posters, abstracts, articles, theses and memoirs, with the place where each is found.
+
+---
+
+## Overview
+
+### Motivation
+
+The members of the team produce documents for audiences outside the team: slides of talks, posters, abstracts, articles, theses and memoirs. Several needs follow:
+
+- a production must remain available to the team after the event or the departure of its author;
+- the productions must be listed in one place, whatever the archive that holds each file;
+- each production must be related to the research project from which it arises.
+
+### Principles
+
+This GitHub Project answers these needs as follows:
+
+- **Recording each production:** a production is described by an entry, which states its nature, its date, its authors and its venue;
+- **Pointing to the file:** the entry either holds the file itself, or gives the link to the archive that holds it, such as a DOI;
+- **Relating to a research project:** the entry names its track of the [project tracking](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/blob/HEAD/project-tracking/README.md), and GitHub shows the production on the page of that track.
+
+### Components
+
+These principles are implemented through the following components:
+
+- **Entries:** each production is specified by a *GitHub issue* of the repository [`{{ team_workspace.repository }}`](https://github.com/{{ org_login }}/{{ team_workspace.repository }}), created by filling the form [*Production*](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=production.yml). Each issue provides a page with a title, a text and a thread of comments.
+- **GitHub Project:** the entries are gathered in this *GitHub Project*, whose view lists the productions by nature and by date.
+
+The presentations given at the meetings of the team are recorded apart, as entries of the [team meetings](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/blob/HEAD/team-meetings/README.md). The materials of a workshop organized by the team are kept in a repository dedicated to that workshop.
+
+---
+
+## Documentation
+
+- [Productions](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/blob/HEAD/productions/docs/usage/productions.md), for every member: recording a production, fields of the form, retrieval.
+- [Setup](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/blob/HEAD/productions/docs/administration/setup.md), for an administrator ("owner") of the organization: issue type, GitHub Project, form and view, done once.
