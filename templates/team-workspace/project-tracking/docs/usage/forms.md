@@ -17,7 +17,7 @@ A track presents a research project of the team. Its form asks what the project 
 | [Collaborators](#collaborators) | No | Partners outside the team |
 | [Resources](#resources) | No | Links to the material of the project |
 
-The form asks for no date: the start and the end of the project are [fields of the Project](tracking.md#fields), set once the track is created.
+The form asks for no date: the start and the end of the project are [fields of the GitHub Project](tracking.md#fields), set once the track is created.
 
 ### Nature
 

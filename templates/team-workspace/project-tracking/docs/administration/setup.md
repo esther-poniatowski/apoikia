@@ -8,27 +8,27 @@ Create the issue types `Track` and `Goal`, as described for the [types of the me
 
 > [!CHECK] On a new issue of the repository, the menu **Type** offers `Track` and `Goal`.
 
-## 2. Project
+## 2. GitHub Project
 
-**Creating the Project.** Create a Project from the tab **Projects** of the organization, starting from a *Roadmap*, with the name `Project tracking`. In its settings, enter the short description: "Tracks the research projects of the team on a common timeline, with the goals of each and their progress".
+**Creating the GitHub Project.** Create a GitHub Project from the tab **Projects** of the organization, starting from a *Roadmap*, with the name `Project tracking`. In its settings, enter the short description: "Tracks the research projects of the team on a common timeline, with the goals of each and their progress".
 
-**Adding the dates.** A Project created from a *Roadmap* holds the fields `Start date` and `Target date`, both of type *Date*; the other fields of the template (`Team`, `Iteration`, `Quarter`) are deleted from the settings of the Project.
+**Adding the dates.** A GitHub Project created from a *Roadmap* holds the fields `Start date` and `Target date`, both of type *Date*; the other fields of the template (`Team`, `Iteration`, `Quarter`) are deleted from the settings of the GitHub Project.
 
-**Adding the field `Nature`.** Add a field named `Nature`, of type *Single select*, whose options are the natures of a track and of a goal, as named in their forms. The workflow of the repository fills it from the answer of the form, as described for the [fields of the meetings](../../../team-meetings/docs/administration/setup.md#3-project). A track whose form lists several natures keeps an empty field.
+**Adding the field `Nature`.** Add a field named `Nature`, of type *Single select*, whose options are the natures of a track and of a goal, as named in their forms. The workflow of the repository fills it from the answer of the form, as described for the [fields of the meetings](../../../team-meetings/docs/administration/setup.md#3-github-project). A track whose form lists several natures keeps an empty field.
 
-**Defining the states.** In the settings of the Project, define the options of the field `Status`: `Planned`, `In progress`, `Achieved` and `Dropped`. In the menu **Workflows**, select `Planned` as value of the workflow *Item added to project*, and `Achieved` as value of the workflow *Item closed*.
+**Defining the states.** In the settings of the GitHub Project, define the options of the field `Status`: `Planned`, `In progress`, `Achieved` and `Dropped`. In the menu **Workflows**, select `Planned` as value of the workflow *Item added to project*, and `Achieved` as value of the workflow *Item closed*.
 
-**Giving access to the members.** In the settings of the Project, under **Manage access**, set the base role of the members of the organization to *Write*. A form adds an entry to a Project only when the author of the entry holds this role.
+**Giving access to the members.** In the settings of the GitHub Project, under **Manage access**, set the base role of the members of the organization to *Write*. A form adds an entry to a GitHub Project only when the author of the entry holds this role.
 
-> [!CHECK] A member other than an owner can change a date in the Project.
+> [!CHECK] A member other than an owner can change a date in the GitHub Project.
 
 ## 3. Forms
 
-Publish the forms `project-track.yml` and `project-goal.yml` in the folder `.github/ISSUE_TEMPLATE/` of the repository. Both forms name the Project `Project tracking` under the key `projects`, so that each track and each goal is added to it.
+Publish the forms `project-track.yml` and `project-goal.yml` in the folder `.github/ISSUE_TEMPLATE/` of the repository. Both forms name the GitHub Project `Project tracking` under the key `projects`, so that each track and each goal is added to it.
 
-The repository also holds the entries of the meetings, which their forms add to the [Project of the meetings](../../../team-meetings/docs/administration/setup.md#3-project) in the same way. The workflow *Auto-add to project* stays turned off in both Projects, since it cannot select entries by type.
+The repository also holds the entries of the meetings, which their forms add to the [Project of the meetings](../../../team-meetings/docs/administration/setup.md#3-github-project) in the same way. The workflow *Auto-add to project* stays turned off in both GitHub Projects, since it cannot select entries by type.
 
-> [!CHECK] A goal posted from its form is listed in the Project `Project tracking`, and absent from the Project of the meetings.
+> [!CHECK] A goal posted from its form is listed in the GitHub Project `Project tracking`, and absent from the GitHub Project of the meetings.
 
 ## 4. Views
 

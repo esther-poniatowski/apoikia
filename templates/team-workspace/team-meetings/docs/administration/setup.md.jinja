@@ -22,35 +22,35 @@ A member designates the addressees of an entry with the *Assignees* of GitHub, w
 
 > [!CHECK] A member other than an owner can select **Assignees** on an entry.
 
-## 3. Project
+## 3. GitHub Project
 
-The Project gathers the entries of the repository, and holds the [fields](../usage/project.md#fields), among which the field that assigns each entry to a meeting. A field of a Project is defined inside the Project itself, from one of its table views.
+The GitHub Project gathers the entries of the repository, and holds the [fields](../usage/project.md#fields), among which the field that assigns each entry to a meeting. A field of a GitHub Project is defined inside the GitHub Project itself, from one of its table views.
 
-**Creating the Project.**
+**Creating the GitHub Project.**
 
 1. On GitHub, open the page of the organization, and select the tab **Projects**.
 2. Select **New project**, then **Table** under *Start from scratch*.
 3. Enter the name `Team meetings`, and select **Create project**.
-4. From the menu **…** of the Project, under **Settings**, enter the short description: "Plans the weekly meeting: builds its agenda from the logistics matters, updates and presentations posted by the members".
+4. From the menu **…** of the GitHub Project, under **Settings**, enter the short description: "Plans the weekly meeting: builds its agenda from the logistics matters, updates and presentations posted by the members".
 
-A new Project is private: only the members of the organization see it.
+A new GitHub Project is private: only the members of the organization see it.
 
 **Adding the field `Scheduled`.** The field is of type *Iteration*: its values are successive weeks, each ending on the day of a meeting. The week in progress then corresponds to the upcoming meeting, until that meeting is held.
 
-1. In the table of the Project, select the button **+** at the right end of the row of column headers, then **New field**.
+1. In the table of the GitHub Project, select the button **+** at the right end of the row of column headers, then **New field**.
 2. Enter the name `Scheduled`, and select **Iteration** as field type.
 3. Under *Starts on*, select the current day, set the duration to 7 days, and select **Save**. The interface accepts no earlier date.
-4. From the menu **…** of the Project, under **Settings**, select the field `Scheduled`, and change the dates of the first week so that it ends on the day of the next meeting. Change the dates of the following weeks so that each starts the day after a meeting, and select **Save changes**.
+4. From the menu **…** of the GitHub Project, under **Settings**, select the field `Scheduled`, and change the dates of the first week so that it ends on the day of the next meeting. Change the dates of the following weeks so that each starts the day after a meeting, and select **Save changes**.
 
-**Collecting the entries.** Each form adds its entries to the Project, through its key `projects`, which holds the name of the organization and the number of the Project (the last segment of its address). The repository also holds the entries of the [project tracking](../../../project-tracking/docs/administration/setup.md), which go to another Project in the same way.
+**Collecting the entries.** Each form adds its entries to the GitHub Project, through its key `projects`, which holds the name of the organization and the number of the GitHub Project (the last segment of its address). The repository also holds the entries of the [project tracking](../../../project-tracking/docs/administration/setup.md), which go to another GitHub Project in the same way.
 
 1. In each form of the meetings, check the line `projects: ["{{ org_login }}/{{ team_workspace.meetings.project_number }}"]`.
-2. Open the menu **…** at the top right of the Project, and select **Settings**, then **Manage access**. Set the base role of the members of the organization to *Write*: a form adds an entry to a Project only when the author of the entry holds this role.
+2. Open the menu **…** at the top right of the GitHub Project, and select **Settings**, then **Manage access**. Set the base role of the members of the organization to *Write*: a form adds an entry to a GitHub Project only when the author of the entry holds this role.
 3. In the menu **…**, select **Workflows**, and turn off the workflow **Auto-add to project**, which would collect the entries of every kind.
 
-**Leaving the field `Status` aside.** The [state of an entry](../usage/project.md#states) follows from the field `Scheduled` and from the closing of the entry, so that the process relies on no value of the field `Status`, present in every Project. Its two built-in workflows stay enabled: *Item added to project* sets `Proposed`, and *Item closed* sets `Done`. The field shows neither the assignment to a meeting nor a cancellation; in each view, its column is hidden from the menu of its header, with **Hide field**.
+**Leaving the field `Status` aside.** The [state of an entry](../usage/project.md#states) follows from the field `Scheduled` and from the closing of the entry, so that the process relies on no value of the field `Status`, present in every GitHub Project. Its two built-in workflows stay enabled: *Item added to project* sets `Proposed`, and *Item closed* sets `Done`. The field shows neither the assignment to a meeting nor a cancellation; in each view, its column is hidden from the menu of its header, with **Hide field**.
 
-**Adding the fields filled from the forms.** A view shows, filters and groups the entries by a field of the Project only, and a form cannot fill such a field. The workflow `.github/workflows/project-fields.yml` of the repository therefore copies some answers of the forms to these fields, each time an entry is posted or edited. Add these fields to the Project:
+**Adding the fields filled from the forms.** A view shows, filters and groups the entries by a field of the GitHub Project only, and a form cannot fill such a field. The workflow `.github/workflows/project-fields.yml` of the repository therefore copies some answers of the forms to these fields, each time an entry is posted or edited. Add these fields to the Project:
 
 | Field | Type | Options |
 | ----- | ---- | ------- |
@@ -59,7 +59,7 @@ A new Project is private: only the members of the organization see it.
 
 The options of a field carry the same names as those of the form: the workflow reports a warning in its log for an answer that matches no option.
 
-The workflow writes to the Project as a *GitHub App* of the organization: an identity of its own, independent of any member, from which the workflow obtains a short-lived token at each run.
+The workflow writes to the GitHub Project as a *GitHub App* of the organization: an identity of its own, independent of any member, from which the workflow obtains a short-lived token at each run.
 
 1. In the settings of the organization, open **Developer settings**, then **GitHub Apps**, and select **New GitHub App**. Enter a name and any address as *Homepage URL*, and untick **Active** under *Webhook*.
 2. Grant the repository permission **Issues**: *Read-only*, and the organization permission **Projects**: *Read and write*. Under *Where can this GitHub App be installed?*, select **Only on this account**, then create the App.
@@ -67,13 +67,13 @@ The workflow writes to the Project as a *GitHub App* of the organization: an ide
 4. From the menu **Install App** of that page, install the App on the organization, restricted to this repository.
 5. In the repository, open **Settings**, then **Secrets and variables**, then **Actions**. Add the Client ID as a *variable* named `PROJECT_APP_CLIENT_ID`, and the content of the file `.pem` as a *secret* named `PROJECT_APP_PRIVATE_KEY`.
 
-> [!CHECK] A new entry posted from a form of the meetings by a member other than an owner is listed in the Project, with an empty column `Scheduled`. A presentation posted from its form shows its nature in the column `Nature`.
+> [!CHECK] A new entry posted from a form of the meetings by a member other than an owner is listed in the GitHub Project, with an empty column `Scheduled`. A presentation posted from its form shows its nature in the column `Nature`.
 
 ## 4. Views
 
-The views of the Project serve the organizer, and leave the dashboard unaffected, since the dashboard reads the fields. Create each of the [views](../usage/project.md#views):
+The views of the GitHub Project serve the organizer, and leave the dashboard unaffected, since the dashboard reads the fields. Create each of the [views](../usage/project.md#views):
 
-1. In the row of tabs of the Project, select **New view**, and the layout of the view.
+1. In the row of tabs of the GitHub Project, select **New view**, and the layout of the view.
 2. Enter the filter of the view in the bar above the entries.
 3. From the menu of the tab of the view, select the grouping under **Group by**, or the column field of a board under **Column by**, then rename the view.
 4. Select **Save**.
@@ -82,6 +82,6 @@ The views of the Project serve the organizer, and leave the dashboard unaffected
 
 ## 5. Configuration of the dashboard
 
-The file `team-meetings/config.toml` is rendered from the key `team_workspace` of the specification of the organization: the organization, the number of the Project (the last segment of its address), the name of the team, and the weekday and time of the meeting. The durations of the parts are adjusted in the file itself, which later renderings leave unchanged. The other keys are described in the [configuration of the dashboard](dashboard-reference.md#configuration).
+The file `team-meetings/config.toml` is rendered from the key `team_workspace` of the specification of the organization: the organization, the number of the GitHub Project (the last segment of its address), the name of the team, and the weekday and time of the meeting. The durations of the parts are adjusted in the file itself, which later renderings leave unchanged. The other keys are described in the [configuration of the dashboard](dashboard-reference.md#configuration).
 
-> [!CHECK] The dashboard, started as described in the [dashboard guide](../usage/dashboard.md#start), shows the entries of the Project. If the dashboard shows no entry, compare the names of the fields and of the issue types with those of `config.toml`.
+> [!CHECK] The dashboard, started as described in the [dashboard guide](../usage/dashboard.md#start), shows the entries of the GitHub Project. If the dashboard shows no entry, compare the names of the fields and of the issue types with those of `config.toml`.

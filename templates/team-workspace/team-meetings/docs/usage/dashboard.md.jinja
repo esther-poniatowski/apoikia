@@ -8,9 +8,9 @@ The dashboard is a command of the program `apoikia`, which runs on the computer 
 
 The dashboard only displays what the GitHub Project of the meetings contains. Before its first use:
 
-- **Project configured.** The Project holds the field `Scheduled`, as set by the [setup](../administration/setup.md#3-project). The dashboard reads the Project named in its [configuration](../administration/dashboard-reference.md#configuration).
-- **Entries posted and assigned.** The members post their entries with the [forms](forms.md), and the organizer assigns the logistics entries and the presentations to a meeting in the [Project](project.md#handling-of-the-entries). An entry without meeting is absent from the agenda.
-- **Access of the facilitator.** The facilitator is a member of the organization, and can open the Project on GitHub: the dashboard reads it with the facilitator's own sign-in.
+- **Project configured.** The GitHub Project holds the field `Scheduled`, as set by the [setup](../administration/setup.md#3-github-project). The dashboard reads the GitHub Project named in its [configuration](../administration/dashboard-reference.md#configuration).
+- **Entries posted and assigned.** The members post their entries with the [forms](forms.md), and the organizer assigns the logistics entries and the presentations to a meeting in the [GitHub Project](project.md#handling-of-the-entries). An entry without meeting is absent from the agenda.
+- **Access of the facilitator.** The facilitator is a member of the organization, and can open the GitHub Project on GitHub: the dashboard reads it with the facilitator's own sign-in.
 
 ## Installation
 
@@ -18,7 +18,7 @@ The installation is done once per computer.
 
 1. Install [Python](https://www.python.org/downloads/) (3.11 or later) and the [GitHub CLI](https://cli.github.com/), the program that signs in to GitHub from a terminal.
 
-2. Sign in, then grant the right to read Projects. Both commands open a confirmation page in the browser:
+2. Sign in, then grant the right to read GitHub Projects. Both commands open a confirmation page in the browser:
 
     ```sh
     gh auth login

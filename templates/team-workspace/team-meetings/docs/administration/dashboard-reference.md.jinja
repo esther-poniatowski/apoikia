@@ -25,29 +25,29 @@ The file `team-meetings/config.toml` adapts the dashboard to the team. The file 
 
 | Key | Content |
 | --- | ------- |
-| `organization`, `project_number` | Project read by the dashboard, set during the [setup](setup.md#5-configuration-of-the-dashboard) |
+| `organization`, `project_number` | GitHub Project read by the dashboard, set during the [setup](setup.md#5-configuration-of-the-dashboard) |
 | `title` | Title shown at the top of the page |
 | `[meeting]` | Weekday and time of the meeting |
 | `[[blocks]]` | Parts of a meeting, in order, each with its duration in minutes (`minutes`) |
 | `meetings_ahead` | Number of upcoming meetings shown in the view *By week* |
-| `cache_seconds` | Minimum delay between two readings of the Project |
-| `[fields]` | Names of the fields of the Project |
+| `cache_seconds` | Minimum delay between two readings of the GitHub Project |
+| `[fields]` | Names of the fields of the GitHub Project |
 | `[kinds]` | Issue types that identify each kind of entry |
 
 The dashboard identifies the answers of a form by the label of each question. Renaming a question in a form therefore requires the matching change in the program.
 
-### Optional fields of the Project
+### Optional fields of the GitHub Project
 
-The Project may hold the fields `Order` (number), `Purpose` and `Nature`. When set on an entry, each replaces the corresponding answer of the form. Their names are set under `[fields]`.
+The GitHub Project may hold the fields `Order` (number), `Purpose` and `Nature`. When set on an entry, each replaces the corresponding answer of the form. Their names are set under `[fields]`.
 
 ## Confidentiality
 
-The content of the Project remains restricted to the members allowed by GitHub:
+The content of the GitHub Project remains restricted to the members allowed by GitHub:
 
 - **Local access:** the program accepts connections from its own computer only.
-- **Personal credentials:** the program reads the Project with the sign-in of the member who runs it, so the access rights of GitHub apply.
+- **Personal credentials:** the program reads the GitHub Project with the sign-in of the member who runs it, so the access rights of GitHub apply.
 - **Protected sign-in:** the sign-in remains inside the program, and is absent from the page shown in the browser.
-- **Exported file:** the file written by `--export` contains the entries shown, and is therefore as confidential as the Project.
+- **Exported file:** the file written by `--export` contains the entries shown, and is therefore as confidential as the GitHub Project.
 
 ## Program
 

@@ -2,7 +2,7 @@
 
 This document describes the tracking of the research projects of the team, for every member: its entries, its fields, and the handling of the entries. The creation of the system is covered by its [setup](../administration/setup.md).
 
-The system shows the research projects of the team on a common time axis, one row per research project, with the results that each one aims at. Its motivation and its principles are stated in the [presentation of the Project](../../README.md).
+The system shows the research projects of the team on a common time axis, one row per research project, with the results that each one aims at. Its motivation and its principles are stated in the [presentation of the GitHub Project](../../README.md).
 
 ## Entries
 
@@ -35,7 +35,7 @@ The dates of a track bound those of its goals. GitHub does not check this rule, 
 
 | State | Meaning | Set by |
 | ----- | ------- | ------ |
-| Planned | Posted, work not started | GitHub, when the entry is added to the Project |
+| Planned | Posted, work not started | GitHub, when the entry is added to the GitHub Project |
 | In progress | Work started | A member who works on the entry |
 | Achieved | Goal reached, or project ended; the entry is closed | GitHub, when the entry is closed |
 | Dropped | Abandoned | The member who abandons the entry |
@@ -58,7 +58,7 @@ Each member obtains the goals of which that member is an assignee by typing `ass
 
 **Opening a track.** Open the form [*Project: Track*](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=project-track.yml), fill its fields, and select **Create**. The form is also reached from the tab **Issues** of the repository, by selecting **New issue**. Once the track is created, select its contributors under *Assignees*, and set its dates from its row in the view *Tracks*, or from the panel at the right of its page.
 
-**Posting a goal.** Open the page of the track, and select **Create sub-issue**, then the form [*Project: Goal*](forms.md#goal). The goal is then attached to the track and added to the Project. Its members in charge are selected under *Assignees*, and its dates are set from its row in the view *Goals*, or from the panel at the right of its page.
+**Posting a goal.** Open the page of the track, and select **Create sub-issue**, then the form [*Project: Goal*](forms.md#goal). The goal is then attached to the track and added to the GitHub Project. Its members in charge are selected under *Assignees*, and its dates are set from its row in the view *Goals*, or from the panel at the right of its page.
 
 **Revising a goal.** A date is changed from the view *Goals*, or by dragging an end of the bar in the view *Timeline*. A comment on the goal may state the reason for the change.
 
