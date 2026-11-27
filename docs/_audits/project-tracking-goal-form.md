@@ -53,7 +53,7 @@ Outside the form:
 | Element | Location | Reason |
 | --- | --- | --- |
 | Track | Parent issue of the goal | Set by creating the goal from the page of its track |
-| Dates | Fields `Start date` and `Target date` of the Project | A form cannot fill a date field of a Project |
+| Dates | Fields `Start date` and `Target date` of the GitHub Project | A form cannot fill a date field of a GitHub Project |
 | Members in charge | *Assignees* of the entry | Same convention as for the other entries |
 
 ### Values of the nature
@@ -76,7 +76,7 @@ The statement and the criterion of completion are merged into one optional field
 
 | Element | Reason |
 | --- | --- |
-| Dates | Fields of the Project |
+| Dates | Fields of the GitHub Project |
 | Reference to the track, as a text field | A text does not create the relation of sub-issue to parent |
 | Dependency | GitHub records it as a relation between entries, outside the form |
 | Measurable indicator | Suited to management objectives; a research result is reached or not |
@@ -86,11 +86,11 @@ The statement and the criterion of completion are merged into one optional field
 
 | Location | Change |
 | --- | --- |
-| `templates/team-workspace/{{ forms_dir }}/project-goal.yml.jinja` | The adopted fields; key `projects` naming the Project |
+| `templates/team-workspace/{{ forms_dir }}/project-goal.yml.jinja` | The adopted fields; key `projects` naming the GitHub Project |
 | `templates/team-workspace/project-tracking/docs/usage/forms.md` | Section on the form |
 
 ## Open points
 
-- The nature is a text of the entry, not a field of the Project: the views of the Project cannot filter or group by it. The same holds for the nature of a track. A single-select field of the Project, set by hand, would be needed for that use.
+- The nature is a text of the entry, not a field of the Project: the views of the GitHub Project cannot filter or group by it. The same holds for the nature of a track. A single-select field of the GitHub Project, set by hand, would be needed for that use.
 - The form is not published, and its rendering on GitHub is not verified.
 - Whether the creation of a sub-issue from the page of a track offers the choice of the form remains to verify.

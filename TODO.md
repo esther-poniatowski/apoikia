@@ -94,14 +94,14 @@ Unblocks: setup phases 5, 7 and 9 (properties set by script, compliance check, o
 
 The planning of a team (meetings, project tracking, discussions) is provided by the template `team-workspace` and by the command `apoikia meetings` (module `apoikia.meetingboard`). Its principles are stated in [Planning objects](docs/concepts/planning-objects.md) and [Member documentation](docs/concepts/member-documentation.md), its setup in [Setting up the planning of a team](docs/procedures/set-up-the-planning.md), and the facts on which it relies in [GitHub issues and Projects](docs/reference/github-planning.md). The state of each organization is recorded in its own administration repository, not here.
 
-- [x] Template `team-workspace`: issue forms, guides, README of the repository and of each Project, configuration of the dashboard, rendered from the key `team_workspace` of the specification.
+- [x] Template `team-workspace`: issue forms, guides, README of the repository and of each GitHub Project, configuration of the dashboard, rendered from the key `team_workspace` of the specification.
 - [x] Dashboard as a module of the package, with its sample data and its tests.
 - [ ] Split the [decisions](docs/_decisions/_index.md) and the [audits](docs/_audits/_index.md) written for the first organization: the generic rationale stays here, the facts of that organization move to its administration repository.
 - [ ] Replace the examples of the guides that belong to one research field (title of a track, keywords) with neutral ones, or with variables.
-- [ ] Template Project, copied into each organization with `gh project copy`, so that fields, states and views are not configured by hand.
+- [ ] Template GitHub Project, copied into each organization with `gh project copy`, so that fields, states and views are not configured by hand.
 - [ ] Verify the entries marked "Open" in [GitHub issues and Projects](docs/reference/github-planning.md) at the first use with real entries.
 - [ ] Render the template `team-workspace` from the example specification in CI (phase 3).
-- [ ] Read the Project through one transport: the dashboard uses its own HTTP client, and the other commands the GitHub CLI.
+- [ ] Read the GitHub Project through one transport: the dashboard uses its own HTTP client, and the other commands the GitHub CLI.
 - [ ] Decide the criterion on which a team reviews its meeting process, since the dashboard no longer produces a time summary.
 
 ## Training

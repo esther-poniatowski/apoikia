@@ -91,7 +91,7 @@ Each option of the form carries its meaning in its own text, so that the meaning
 
 ### Addressees
 
-The members concerned by an entry are designated with the *Assignees* of GitHub, not with a field of the form. A field of a form is only text inside the entry, which a Project can neither display as a column nor filter, whereas the assignees are a native attribute: chosen in a list, notified, shown in the Project, and found with the filter "assigned to me". The field *Reviewers* was also considered: it applies to pull requests only.
+The members concerned by an entry are designated with the *Assignees* of GitHub, not with a field of the form. A field of a form is only text inside the entry, which a GitHub Project can neither display as a column nor filter, whereas the assignees are a native attribute: chosen in a list, notified, shown in the GitHub Project, and found with the filter "assigned to me". The field *Reviewers* was also considered: it applies to pull requests only.
 
 Two conventions follow. For a logistics entry, an assignee is a member concerned, whereas the usual meaning is a member in charge. An entry without assignee concerns the whole team. Assigning requires the role *Triage* on the repository, which the setup grants to the members.
 

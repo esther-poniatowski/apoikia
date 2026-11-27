@@ -23,7 +23,7 @@ The elements of each framework are cited from general knowledge. They were not c
 | --- | --- |
 | Scrum, daily meeting | Three questions: what was done, what comes next, what impedes progress |
 | Progress, Plans, Problems (PPP) | Three sections of a few lines each, written weekly |
-| Holacracy, tactical meeting | Project updates limited to what has changed since the last meeting, without discussion |
+| Holacracy, tactical meeting | GitHub Project updates limited to what has changed since the last meeting, without discussion |
 | Entrepreneurial Operating System | Headlines: one sentence of news each, good or bad |
 | Status reports with indicators | A colour per project (red, amber, green) and figures |
 | Weeknotes | Free narrative of the week |

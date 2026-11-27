@@ -44,7 +44,7 @@ The design first held a fourth kind of entry, "Action", with its issue type and 
 | Attribution | Assignee | Assignee | Mention in the comment | Mention in the text | Assignee |
 | Acceptance expected | Low | Medium | High | High | Low |
 
-Option C satisfies the four criteria at the lowest cost. It relies on a state that the Project already holds, "In progress", defined as a treatment started and continued after the meeting. It also keeps the task with the discussion that produced it, whereas a dedicated entry separates them.
+Option C satisfies the four criteria at the lowest cost. It relies on a state that the GitHub Project already holds, "In progress", defined as a treatment started and continued after the meeting. It also keeps the task with the discussion that produced it, whereas a dedicated entry separates them.
 
 Option C has two weaknesses. Several tasks on one entry share a single state, so the entry stays in progress until the last one is fulfilled. A task that arises from no entry has no place, and requires an entry created for it.
 
@@ -86,7 +86,7 @@ A team asked whether the workflow could be simplified. Two observations followed
 | Done | Closed with the reason "completed" |
 | Cancelled | Closed with the reason "not planned" |
 
-The field `Status` of the Project is therefore left unused, and its workflows are turned off. The dashboard computes the state of each entry. The Project keeps three views: a board and a table of the open entries, both arranged by the iteration field, in which the position of an entry shows its state, and a table of the past presentations (`is:closed reason:completed type:Presentation`). One view per state was set aside, as it multiplied the views. Filling `Status` by a scheduled automation was set aside: it requires a dedicated token and a component to maintain, to store a value that is already determined.
+The field `Status` of the GitHub Project is therefore left unused, and its workflows are turned off. The dashboard computes the state of each entry. The GitHub Project keeps three views: a board and a table of the open entries, both arranged by the iteration field, in which the position of an entry shows its state, and a table of the past presentations (`is:closed reason:completed type:Presentation`). One view per state was set aside, as it multiplied the views. Filling `Status` by a scheduled automation was set aside: it requires a dedicated token and a component to maintain, to store a value that is already determined.
 
 An entry whose task is due later is assigned to the meeting of that date, which defers its review.
 

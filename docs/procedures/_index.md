@@ -14,7 +14,7 @@ Setup, in order:
 - [Defining the classification](define-the-classification.md): custom properties, allowed values and topic vocabulary (phase 0)
 - [Creating the teams](create-the-teams.md): base permission, member privileges, teams and their access (phase 1)
 - [Adopting an organization](adopt-an-organization.md): derives the instances of a new organization from apoikia (phase 3)
-- [Setting up the planning of a team](set-up-the-planning.md): repository, issue types, forms and Projects of the meetings and of the project tracking (phase 5)
+- [Setting up the planning of a team](set-up-the-planning.md): repository, issue types, forms and GitHub Projects of the meetings and of the project tracking (phase 5)
 - [Migrating a personal repository](migrate-a-personal-repository.md): transfer of a repository into the organization (phase 7)
 - [Migrating the website](migrate-the-website.md): static site generated from versioned content (phase 8)
 

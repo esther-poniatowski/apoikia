@@ -14,7 +14,7 @@ id: apoikia-team-meetings-dashboard-scope
 
 ## Problem
 
-The dashboard of the meetings was designed before the Project had views. It held a view *Board*, showing the upcoming meetings and the open entries, and a view *Meeting*, showing one meeting step by step with a timer. The Project now has views of its own, and the dashboard has a cost: an installation on the computer of the facilitator, code maintained by one person, and a dependence on the labels of the forms.
+The dashboard of the meetings was designed before the GitHub Project had views. It held a view *Board*, showing the upcoming meetings and the open entries, and a view *Meeting*, showing one meeting step by step with a timer. The GitHub Project now has views of its own, and the dashboard has a cost: an installation on the computer of the facilitator, code maintained by one person, and a dependence on the labels of the forms.
 
 ## Criteria
 
@@ -27,13 +27,13 @@ The dashboard of the meetings was designed before the Project had views. It held
 
 | Option | Content |
 | --- | --- |
-| A. Native only | The facilitator projects a view of the Project; the timekeeper uses a separate timer |
+| A. Native only | The facilitator projects a view of the GitHub Project; the timekeeper uses a separate timer |
 | B. Dashboard unchanged | Views *Board* and *Meeting* |
-| C. Dashboard of the current meeting | The dashboard displays and times the upcoming meeting only; the preparation takes place in the Project |
+| C. Dashboard of the current meeting | The dashboard displays and times the upcoming meeting only; the preparation takes place in the GitHub Project |
 
 ## Assessment
 
-| Function | Views of the Project | Dashboard |
+| Function | Views of the GitHub Project | Dashboard |
 | --- | :-: | :-: |
 | Entries of each upcoming meeting | Yes | Duplicate |
 | Entries left in progress | Yes | Yes, as first part of the meeting |
@@ -50,13 +50,13 @@ The dashboard of the meetings was designed before the Project had views. It held
 | Display for the meeting | No | Yes | Yes |
 | Cost | None | Highest | Reduced |
 
-The view *Board* of the dashboard crosses the meetings, which is the role of the views of the Project. The view *Meeting* does what the Project cannot do.
+The view *Board* of the dashboard crosses the meetings, which is the role of the views of the GitHub Project. The view *Meeting* does what the GitHub Project cannot do.
 
 ## Outcome
 
 Option D is adopted: the dashboard keeps the view of the upcoming meetings, and is revised.
 
-- **Views:** *By week*, first named *Board* (upcoming meetings, each with its parts and their entries), *Open*, first named *Backlog* (open entries in three columns by kind, formerly below the meetings), *Meeting* (one meeting, block by block). The first two carry the names of the views of the Project that show the same entries.
+- **Views:** *By week*, first named *Board* (upcoming meetings, each with its parts and their entries), *Open*, first named *Backlog* (open entries in three columns by kind, formerly below the meetings), *Meeting* (one meeting, block by block). The first two carry the names of the views of the GitHub Project that show the same entries.
 - **Time:** a single cursor, moved through a list of the blocks; the block displayed is independent of the cursor. The elapsed time of the meeting, the share of non-scientific time, the large countdown and the time summary of the closing are removed, as too insistent for the team; the time left in the current block is shown on request.
 - **Order of the parts:** updates, follow-up, logistics, presentations, closing.
 - **Closing:** the entries assigned to the next meeting, without instruction.
@@ -74,4 +74,4 @@ Option C had been recommended: the dashboard would display one meeting, the firs
 
 ## Reassessment
 
-A team examines, at the review of its meeting process, whether the countdown and the time summary are used. If they are not, option A is considered, and the dashboard retired. The dashboard has not yet been run against the real Project.
+A team examines, at the review of its meeting process, whether the countdown and the time summary are used. If they are not, option A is considered, and the dashboard retired. The dashboard has not yet been run against the real GitHub Project.

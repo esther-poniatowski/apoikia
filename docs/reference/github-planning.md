@@ -4,7 +4,7 @@ index: "[[docs/reference/_index]]"
 
 # GitHub issues and Projects
 
-The planning systems of a team ([Planning objects](../concepts/planning-objects.md)) rely on issue types, issue forms, sub-issues and Projects. The entries below were collected on 2026-11-25. Each one states its provenance:
+The planning systems of a team ([Planning objects](../concepts/planning-objects.md)) rely on issue types, issue forms, sub-issues and GitHub Projects. The entries below were collected on 2026-11-25. Each one states its provenance:
 
 - **Doc**: read in the documentation page cited as source;
 - **Seen**: observed in an organization on the Free plan, through the interface or the GraphQL API;
@@ -18,9 +18,9 @@ Source: [Syntax for issue forms](https://docs.github.com/en/communities/using-te
 |---|---|
 | A form is a YAML file of `.github/ISSUE_TEMPLATE/` in the default branch of a repository; no other location is read | Seen |
 | The top-level keys are fixed: `name`, `description` and `body`, required, and `title`, `labels`, `assignees`, `projects`, `type`, optional; a key cannot be renamed | Doc |
-| `type` assigns an issue type of the organization; `projects` adds the issue to Projects, written `OWNER/NUMBER` | Seen |
-| `projects` acts only when the author holds the role *Write* on the Project | Doc; open for a member who is not an owner |
-| A form sets no field of a Project and no issue field; it offers no date picker and no conditional field | Seen |
+| `type` assigns an issue type of the organization; `projects` adds the issue to GitHub Projects, written `OWNER/NUMBER` | Seen |
+| `projects` acts only when the author holds the role *Write* on the GitHub Project | Doc; open for a member who is not an owner |
+| A form sets no field of a GitHub Project and no issue field; it offers no date picker and no conditional field | Seen |
 | A text area accepts `placeholder` (shown while empty, never submitted) and `value` (pre-filled, submitted when left untouched) | Doc for the two attributes; their behaviour open |
 | A dropdown accepts several choices with `multiple: true` | Doc; rendering open |
 | The answers are written in the body of the issue as `### Label` followed by the answer, `_No response_` when empty, and `- [X]` for a ticked box | Seen for the headings; open for the box |
@@ -37,9 +37,9 @@ Sources: [Managing issue fields in your organization](https://docs.github.com/en
 |---|---|
 | Issue types are defined for the whole organization, and offered in all its repositories | Seen |
 | Issue fields are defined for the whole organization, on every plan; types: single select, text, number, date | Doc |
-| Limits: 25 issue fields per organization, 100 options per single select, 10 fields pinned per issue type, 50 fields per Project | Doc |
+| Limits: 25 issue fields per organization, 100 options per single select, 10 fields pinned per issue type, 50 fields per GitHub Project | Doc |
 | A field pinned to an issue type is shown in the creation window and the side panel of the issues of that type | Doc |
-| An issue field holds one value per issue, shared by all Projects; a field of a Project holds one value per item of that Project | Doc |
+| An issue field holds one value per issue, shared by all GitHub Projects; a field of a GitHub Project holds one value per item of that GitHub Project | Doc |
 | A date issue field can serve as date of a Roadmap view | Open |
 
 ## Sub-issues and milestones
@@ -54,35 +54,35 @@ Source: [Adding sub-issues](https://docs.github.com/en/issues/tracking-your-work
 | The creation of a sub-issue from the page of its parent offers the forms of the repository | Open |
 | A table or Roadmap view groups its items by parent issue | Open |
 
-## Projects
+## GitHub Projects
 
 Source: [Adding items automatically](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/adding-items-automatically).
 
 | Fact | Provenance |
 |---|---|
-| A Project belongs to the organization; linking it to a repository lists it in the tab *Projects* of that repository | Seen |
-| A new Project is private | Seen |
+| A GitHub Project belongs to the organization; linking it to a repository lists it in the tab *Projects* of that repository | Seen |
+| A new GitHub Project is private | Seen |
 | The workflows are a fixed list of built-in ones; none reacts to the change of a field | Seen |
-| *Auto-add to project* filters by `is`, `label`, `reason`, `assignee` and `no`, and not by issue type; one such workflow per Project on the Free plan, five on Team | Doc |
+| *Auto-add to project* filters by `is`, `label`, `reason`, `assignee` and `no`, and not by issue type; one such workflow per GitHub Project on the Free plan, five on Team | Doc |
 | *Item closed* sets its state on every closure, whatever the reason | Open |
 | In a filter, `@current` designates the iteration that contains the current day; `FIELD:>=@current` keeps the current and later iterations | Seen for the storage; effect open |
 | `FIELD:<@current` keeps the iterations before the current one; `no:FIELD` keeps the items whose field is empty; `reason:completed` and `reason:"not planned"` keep the items closed with that reason | Doc ([Filtering projects](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/filtering-projects)); effect open |
 | The interface refuses an iteration starting in the past; the API accepts it | Seen |
 | A table has a single grouping; the column field of a board is a single select or an iteration, never the issue type | Seen |
-| The README of a Project is shown in a side panel, closed by default; relative links do not resolve in it | Seen |
-| A Project created from the *Roadmap* template holds the fields `Start date`, `Target date`, `Team`, `Iteration` and `Quarter` | Seen |
+| The README of a GitHub Project is shown in a side panel, closed by default; relative links do not resolve in it | Seen |
+| A GitHub Project created from the *Roadmap* template holds the fields `Start date`, `Target date`, `Team`, `Iteration` and `Quarter` | Seen |
 
 ### GraphQL API
 
 | Fact | Provenance |
 |---|---|
-| Reading a Project requires the scope `read:project`; every mutation requires `project` | Seen |
+| Reading a GitHub Project requires the scope `read:project`; every mutation requires `project` | Seen |
 | `createProjectV2View` and `updateProjectV2View` set the name, the layout, the filter and the visible fields of a view; the grouping, the sorting and the date fields of a Roadmap are set in the interface only | Seen |
 | `updateProjectV2Field` replaces the options of a single select; an option passed with its `id` keeps its identity, and the workflows that designate it keep working | Seen |
 | `updateProjectV2Field` with `iterationConfiguration` replaces the iterations of an iteration field | Seen |
 | `updateProjectV2` sets the short description and the README | Seen |
 | The workflows expose their name and whether they are enabled, not their filter or the value that they set; they cannot be turned on or off | Seen |
-| The base role of the members on a Project is not exposed | Seen |
+| The base role of the members on a GitHub Project is not exposed | Seen |
 
 ## Organization and repositories
 

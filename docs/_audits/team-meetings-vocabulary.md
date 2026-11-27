@@ -11,7 +11,7 @@ purpose: "checks the terms of the meeting system against reference frameworks, a
 
 ## Audit state
 
-This audit assesses the vocabulary of the planning repository: the kinds of entries, the states, the parts of a meeting, the roles, and the fields of the forms and of the Project. The audit was conducted on 18 November 2026, and its decisions are applied to the forms, the dashboard and the documentation of the template `team-workspace`.
+This audit assesses the vocabulary of the planning repository: the kinds of entries, the states, the parts of a meeting, the roles, and the fields of the forms and of the GitHub Project. The audit was conducted on 18 November 2026, and its decisions are applied to the forms, the dashboard and the documentation of the template `team-workspace`.
 
 The audit was triggered by the term "Practical point", whose two words depart from the single-term labels of the other kinds of entries.
 
@@ -65,7 +65,7 @@ The category gathers the matters that are not scientific content. It is defined 
 
 | Former term | Reference terms | Decision |
 | --- | --- | --- |
-| News | "Project updates" (Holacracy), "headlines" (Entrepreneurial Operating System), "reports" (parliamentary procedure) | **Replaced by "Update".** "News" also denotes announcements, and the README defined the kind as an update on recent work. |
+| News | "GitHub Project updates" (Holacracy), "headlines" (Entrepreneurial Operating System), "reports" (parliamentary procedure) | **Replaced by "Update".** "News" also denotes announcements, and the README defined the kind as an update on recent work. |
 | Presentation | "Talk", "journal club" (academic usage) | Kept. |
 | Action | "Action item" (minutes), "to-do" (Entrepreneurial Operating System), "next action" (Getting Things Done, Holacracy) | Kept. |
 
@@ -94,7 +94,7 @@ The category gathers the matters that are not scientific content. It is defined 
 | Purposes of a logistics entry | Inform, Discuss, Decide, Solve |
 | Parts of a meeting | Follow-up, Logistics, Updates, Presentations, Closing ("Follow-up" replaced "Actions") |
 | Roles | Organizer, Facilitator, Timekeeper, Scribe |
-| Field of the Project assigning an entry to a meeting | `Scheduled` (first named `Meeting`) |
+| Field of the GitHub Project assigning an entry to a meeting | `Scheduled` (first named `Meeting`) |
 | View of the dashboard displayed during a meeting | *Meeting* |
 | Time allotted to an entry or to a part | Duration |
 
@@ -116,4 +116,4 @@ The checks passed after the changes: the unit tests, the validation of the query
 ## Open points
 
 - The README designates the facilitator as "the person who projects the screen"; the two designations are not yet unified.
-- The issue types and the Project are not created yet, so the adopted names have no cost of migration.
+- The issue types and the GitHub Project are not created yet, so the adopted names have no cost of migration.

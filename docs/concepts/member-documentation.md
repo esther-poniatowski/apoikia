@@ -12,7 +12,7 @@ The documentation of a system rendered from apoikia is read by team members who 
 - **Usage apart from administration.** The documents followed by the members from week to week are separated from those followed once by an administrator.
 - **Motivation before mechanics.** A document states the need, then the principle that answers it, then the component that applies the principle. The needs and the principles are listed in the same order.
 - **No repetition.** An idea is stated in one document, and the others link to it.
-- **One README per object.** The repository, and each Project, has its own. The README of a Project is kept as a file, then written into the settings of the Project; its links are full addresses, since relative links do not resolve there.
+- **One README per object.** The repository, and each GitHub Project, has its own. The README of a GitHub Project is kept as a file, then written into the settings of the GitHub Project; its links are full addresses, since relative links do not resolve there.
 
 ## Wording
 

@@ -21,7 +21,7 @@ The elements of each framework are cited from general knowledge. They were not c
 
 | Framework | Fields prescribed for a project |
 | --- | --- |
-| Project charter (project management) | Title, purpose, objectives, scope, responsible person, stakeholders, milestones, budget, risks |
+| GitHub Project charter (project management) | Title, purpose, objectives, scope, responsible person, stakeholders, milestones, budget, risks |
 | Grant proposal | Title, acronym, abstract, aims, principal investigator, partners, duration, funding |
 | Preregistration | Title, authors, research questions, hypotheses, design |
 | Laboratory project registry, data management plan | Members, location of the data and of the code, ethics approval |
@@ -58,7 +58,7 @@ Outside the form:
 | Element | Location | Reason |
 | --- | --- | --- |
 | Contributors | *Assignees* of the entry | Same convention as the presenter of a presentation; allows the filter `assignee:@me` |
-| Start and end | Fields `Start date` and `Target date` of the Project | A form cannot fill a date field of a Project |
+| Start and end | Fields `Start date` and `Target date` of the GitHub Project | A form cannot fill a date field of a GitHub Project |
 
 ### Name of the field "Aim"
 
@@ -85,7 +85,7 @@ Several values may be selected, since a project often combines two natures.
 
 ### Dates
 
-The dates of a track bound the dates admissible for its goals. They are recorded in the same fields as those of the goals, so each track enters the Project, and a view restricted to the tracks shows every project over its duration. GitHub does not enforce the bounds: a goal dated outside its track is accepted.
+The dates of a track bound the dates admissible for its goals. They are recorded in the same fields as those of the goals, so each track enters the GitHub Project, and a view restricted to the tracks shows every project over its duration. GitHub does not enforce the bounds: a goal dated outside its track is accepted.
 
 ### Lead
 
@@ -104,10 +104,10 @@ The dates of a track bound the dates admissible for its goals. They are recorded
 
 | Location | Change |
 | --- | --- |
-| `templates/team-workspace/{{ forms_dir }}/project-track.yml.jinja` | The adopted fields, in the order nature, aim, keywords, lead, collaborators, resources; key `projects` naming the Project |
+| `templates/team-workspace/{{ forms_dir }}/project-track.yml.jinja` | The adopted fields, in the order nature, aim, keywords, lead, collaborators, resources; key `projects` naming the GitHub Project |
 | `templates/team-workspace/project-tracking/docs/usage/forms.md` | Section on the form |
 | `templates/team-workspace/project-tracking/docs/usage/tracking.md` | Dates of the tracks; view *Tracks* |
-| `templates/team-workspace/project-tracking/docs/administration/setup.md` | Routing of the tracks to the Project; views |
+| `templates/team-workspace/project-tracking/docs/administration/setup.md` | Routing of the tracks to the GitHub Project; views |
 
 ## Open points
 

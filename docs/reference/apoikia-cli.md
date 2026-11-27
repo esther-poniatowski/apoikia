@@ -61,7 +61,7 @@ Adding to a team a login that is not a member of the organization sends it an in
 
 ## Dashboard of the meetings
 
-`apoikia meetings` displays the dashboard of the team meetings, read from an organization Project. It serves a page on the computer that runs it (`http://127.0.0.1:8765/`), reads the Project with the sign-in of the GitHub CLI (scope `read:project`), and writes nothing.
+`apoikia meetings` displays the dashboard of the team meetings, read from an organization GitHub Project. It serves a page on the computer that runs it (`http://127.0.0.1:8765/`), reads the GitHub Project with the sign-in of the GitHub CLI (scope `read:project`), and writes nothing.
 
 | Option | Effect |
 |---|---|
@@ -78,9 +78,9 @@ The dashboard identifies the answers of an issue form by the label of each quest
 |---|---|
 | `cli` | Options, and choice of the source of data |
 | `config` | Reading of the configuration |
-| `github` | Sign-in, and reading of the Project through the GraphQL API |
-| `model` | Construction of the content of the dashboard from the data of the Project |
-| `providers` | Sources of data: Project, sample data, and temporary storage of the last reading |
+| `github` | Sign-in, and reading of the GitHub Project through the GraphQL API |
+| `model` | Construction of the content of the dashboard from the data of the GitHub Project |
+| `providers` | Sources of data: GitHub Project, sample data, and temporary storage of the last reading |
 | `web` | Local server and export |
 | `page.html` | Page of the dashboard |
 
