@@ -163,7 +163,7 @@ An update entry shares recent work or news of a member, read briefly at the begi
 
 ### Title
 
-The title states the news itself, as a headline, for instance "Camera-ready version submitted". The author is recorded by GitHub, so the title does not repeat the name of the member.
+The title states the news itself, as a headline that starts with a verb, for instance "Submitted the camera-ready version". The author is recorded by GitHub, so the title does not repeat the name of the member.
 
 ### Nature
 
