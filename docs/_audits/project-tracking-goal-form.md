@@ -44,7 +44,7 @@ Every framework states the result and what shows it is reached; those that plan 
 
 | Field | Type | Required | Role |
 | --- | --- | :-: | --- |
-| Title | Text, provided by GitHub | Yes | The result, stated as reached: "Data collection completed" |
+| Title | Text, provided by GitHub | Yes | The result to reach, starting with a verb: "Complete the data collection" |
 | Nature | Choice among Preparation, Data, Analysis, Dissemination, Resource | Yes | Kind of result |
 | Description | Free text | No | Result expected and criterion of completion, when the title does not suffice |
 
@@ -70,7 +70,7 @@ Outside the form:
 
 ### Description
 
-The statement and the criterion of completion are merged into one optional field. A title such as "Article submitted" carries both; a separate required criterion would add effort to most goals without adding information.
+The statement and the criterion of completion are merged into one optional field. A title such as "Submit the article" carries both; a separate required criterion would add effort to most goals without adding information.
 
 ## Elements excluded
 

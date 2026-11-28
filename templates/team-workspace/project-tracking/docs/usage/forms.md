@@ -8,7 +8,7 @@ A goal states a result that a research project aims to reach by a date. Its form
 
 | Field | Required | Content |
 | ----- | :------: | ------- |
-| Title | Yes | The result, stated as reached |
+| Title | Yes | The result to reach, starting with a verb |
 | [Nature](#nature) | Yes | Kind of result |
 | [Description](#description) | No | Result expected, and what allows judging it reached |
 
@@ -28,12 +28,12 @@ The nature states the kind of result:
 
 ### Description
 
-The description states the result expected, and what allows judging it reached. It may be left empty when the title suffices, as in "Article submitted".
+The description states the result expected, and what allows judging it reached. It may be left empty when the title suffices, as in "Submit the article".
 
 ### Example
 
 | Field | Answer |
 | ----- | ------ |
-| Title | Simulations of the pattern-formation model completed |
+| Title | Complete the simulations of the pattern-formation model |
 | Nature | Analysis |
 | Description | The four planned simulations are run, and their patterns compared with the predictions of the model. |
