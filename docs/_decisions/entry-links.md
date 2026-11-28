@@ -10,7 +10,7 @@ id: apoikia-entry-links
 
 # Location of the links and files of an entry
 
-**Status**: Decided on 28 November 2026.
+**Status**: Decided on 28 November 2026, amended the same day (follow-up moved to the field, deadline moved to the GitHub Project, link on the name of a venue).
 
 ## Problem
 
@@ -39,9 +39,15 @@ Option A is adopted.
 - Every form ends with an optional field *Links*, of type text area.
 - The field holds one line per resource, each a markdown link with a label that states what the resource is. A file dragged into the field becomes such a link. Another entry is designated by its reference, preceded by its role.
 - The description holds text only. The field *Link* of a production is replaced by the field *Links*.
+- The field *Follow-up* of a presentation is merged into the field: the earlier presentation is designated by the line `- Follow-up of: #12`. The wording states the direction of the relation, which the label "Follow-up" alone left ambiguous.
+- The field concerns the resources of the entry. A name stated in another field may carry the link to its official page, as the venue of a production.
 - A resource that arrives after the posting is added by editing the entry, under the heading *Links*.
 
 Option A has one weakness: GitHub reserves the edition of an entry to its author and to the persons with the role Write. A presenter who is not the author of the entry therefore posts the link in a comment, and the author moves it to the field.
+
+## Fields rarely filled
+
+The use of the forms showed that the fields *Follow-up* and *Deadline* stay empty in most entries, whereas the field *Links* is almost always filled. Both were therefore removed from the forms. The follow-up joins the field *Links*. The deadline is set in a date field of the GitHub Project, as the dates of a goal are: a date stated in a form is free text, which a workflow must copy to the field, and which diverges from it once the field is changed by hand.
 
 The field is placed last, since it is the least often filled at the posting, and since a fixed position spares a search across forms whose other fields differ.
 
@@ -51,4 +57,5 @@ The field is placed last, since it is the least often filled at the posting, and
 | --- | --- |
 | Forms *Logistics*, *Update*, *Presentation*, *Production* (`templates/team-workspace`) and *Goal* (`templates/github`) | Field *Links* added last; mentions of links removed from the descriptions; field *Link* of a production removed |
 | `templates/team-workspace/team-meetings/docs/usage/forms.md` | Section *Links*, which states the convention once; the other guides refer to it |
-| `src/apoikia/meetingboard/model.py` | The material of a presentation is the first link of the field *Links*, and of the description for an entry posted before the convention |
+| `src/apoikia/meetingboard/model.py` | The material of a presentation is the first link of the field *Links*, and of the description for an entry posted before the convention; the follow-up is read from the field *Links*, and the deadline from the field of the GitHub Project |
+| `.github/workflows/project-fields.yml` | Text fields are filled, a markdown link being reduced to its label, so that the venue of a production is a column of its GitHub Project |

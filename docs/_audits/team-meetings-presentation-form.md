@@ -61,9 +61,7 @@ The former form held six fields: "Format", "Duration (minutes)", "Abstract", "Ob
 | Nature | Choice among Research, Literature, Conference, Tutorial, Rehearsal | Yes | Kind of content presented |
 | Description | Free text | Yes | Summary of the content, with the questions addressed to the team, if any |
 | Keywords | Text | No | Terms that characterize the subject |
-| Follow-up | Text | No | Number of the earlier presentation that this one continues |
-| Deadline | Date written as text | No | Date before which the presentation must take place |
-| Links | Free text | No | Slides, and material to read before the meeting |
+| Links | Free text | No | Slides, material to read before the meeting, and earlier presentation that this one continues |
 
 The presenter is designated with the *Assignees* of GitHub; without assignee, the author presents.
 
@@ -82,6 +80,8 @@ Each value is defined by a kind of content, independently of the length:
 "Nature" was preferred to "Format", which suggested the length, and to "Kind", which designates the kinds of entries.
 
 ### Follow-up
+
+The field *Follow-up* was removed on 28 November 2026, since it stayed empty in most entries: the earlier presentation is designated in the field *Links*, by the line `- Follow-up of: #12` ([location of the links](../_decisions/entry-links.md)). The deadline was removed from the form on the same ground, and is set in the date field `Deadline` of the GitHub Project. The paragraph below records the initial choice.
 
 A presentation may continue an earlier one. The field holds the number of the earlier entry, which GitHub turns into a link visible on both entries. The native relations between issues (sub-issues) were not retained: they express a hierarchy, not a sequence.
 
@@ -104,7 +104,7 @@ The slides were first attached in a comment, since they rarely exist when the pr
 
 | Location | Change |
 | --- | --- |
-| `templates/team-workspace/{{ forms_dir }}/meeting-presentation.yml.jinja` | The adopted fields, in the order nature, description, keywords, follow-up, deadline, links |
+| `templates/team-workspace/{{ forms_dir }}/meeting-presentation.yml.jinja` | The adopted fields, in the order nature, description, keywords, links |
 | `src/apoikia/meetingboard/` | Reading of the new fields; the presentations of a meeting share the duration of their part equally, each with its timer |
 | `templates/team-workspace/team-meetings/config.toml.jinja` | Key `nature` under `[fields]`, replacing `format` and `duration` |
 | `templates/team-workspace/team-meetings/docs/usage/forms.md` | Section on the form |

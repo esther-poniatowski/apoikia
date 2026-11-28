@@ -47,7 +47,7 @@ The elements of each scheme are cited from general knowledge. They were not chec
 | Title | Text, provided by GitHub | Yes | Title of the production |
 | Nature | Choice among Talk, Poster, Abstract, Article, Preprint, Thesis, Preregistration, Report | Yes | Type of the production |
 | Date | Text, written as YYYY-MM-DD | Yes | Date of the talk, the presentation, the publication or the defence |
-| Venue | Text | No | Conference, journal or institution |
+| Venue | Text | No | Conference, journal or institution, whose name may carry the link to its official page; copied without the link to a text field of the GitHub Project |
 | Authors | Text | Yes | All the authors, in the order of the production |
 | Track | Text, written as `#12` | No | Research project from which the production arises |
 | Description | Free text | No | Abstract or summary |
