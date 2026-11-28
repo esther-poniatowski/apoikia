@@ -104,14 +104,29 @@ jobs:
             );
             const project = organization.projectV2;
 
-            // Adding an issue that the Project already holds returns its existing item.
-            const added = await github.graphql(
-              `mutation($project: ID!, $content: ID!) {
-                 addProjectV2ItemById(input: { projectId: $project, contentId: $content }) { item { id } }
-               }`,
-              { project: project.id, content: issue.node_id },
-            );
-            const item = added.addProjectV2ItemById.item.id;
+            // Adding an issue that the Project already holds returns its existing item. Two runs started by
+            // the same entry may add it at the same moment: the second is then refused, and reads the item.
+            let item;
+            try {
+              const added = await github.graphql(
+                `mutation($project: ID!, $content: ID!) {
+                   addProjectV2ItemById(input: { projectId: $project, contentId: $content }) { item { id } }
+                 }`,
+                { project: project.id, content: issue.node_id },
+              );
+              item = added.addProjectV2ItemById.item.id;
+            } catch (error) {
+              if (!/already exists/i.test(error.message)) throw error;
+              const found = await github.graphql(
+                `query($content: ID!) {
+                   node(id: $content) { ... on Issue { projectItems(first: 20) { nodes { id project { id } } } } }
+                 }`,
+                { content: issue.node_id },
+              );
+              const existing = found.node.projectItems.nodes.find((n) => n.project.id === project.id);
+              if (!existing) throw error;
+              item = existing.id;
+            }
 
             const set = (field, value) => github.graphql(
               `mutation($project: ID!, $item: ID!, $field: ID!, $value: ProjectV2FieldValue!) {
