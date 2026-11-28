@@ -21,6 +21,7 @@ NOT_PLANNED = "NOT_PLANNED"
 _HEADING = re.compile(r"^###\s+(.+?)\s*$", re.MULTILINE)
 _EMPTY_ANSWERS = {"", "_no response_", "none", "no", "n/a", "na", "-", "nothing"}
 _CHECKED = re.compile(r"^\s*[-*] \[[xX]\]", re.MULTILINE)  # a ticked checkbox of a form
+_FOLLOWS = re.compile(r"(?im)^\s*(?:[-*]\s*)?follow-up of\s*:\s*(.+)$")
 _URL = re.compile(r"https?://[^\s<>()\[\]\"']+")
 
 
@@ -123,6 +124,12 @@ def _iso_date(text: Any) -> str | None:
         return None
 
 
+def _follows(links: str | None) -> str | None:
+    """``"- Follow-up of: #12"`` in the field "Links" -> ``"#12"``."""
+    match = _FOLLOWS.search(links or "")
+    return match.group(1).strip() if match else None
+
+
 def _first_url(text: str | None) -> str | None:
     match = _URL.search(text or "")
     return match.group().rstrip(".,;") if match else None
@@ -218,10 +225,11 @@ def _item(node: Mapping[str, Any], config: Config, earlier: frozenset[str]) -> I
         order=float(order) if isinstance(order, (int, float)) else None,
         purpose=_choice(values.get(names_of.purpose) or sections.get("purpose")),
         addressees=addressees,
-        deadline=_iso_date(sections.get("deadline")),
+        # The deadline is a field of the Project; older entries stated it in their form.
+        deadline=_iso_date(values.get(names_of.deadline) or sections.get("deadline")),
         nature=values.get(names_of.nature) or sections.get("nature"),
         keywords=sections.get("keywords"),
-        follows=sections.get("follow_up"),
+        follows=_follows(sections.get("links")) or sections.get("follow_up"),
         blocked=bool(_CHECKED.search(sections.get("obstacle", ""))),
         comments=(content.get("comments") or {}).get("totalCount", 0),
         # The field "Links" holds the resources; older entries kept them in the description.

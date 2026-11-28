@@ -52,6 +52,13 @@
             "field": {
               "name": "Scheduled"
             }
+          },
+          {
+            "__typename": "ProjectV2ItemFieldDateValue",
+            "date": "2026-11-20",
+            "field": {
+              "name": "Deadline"
+            }
           }
         ]
       },
@@ -61,7 +68,7 @@
         "title": "Computing quota before the January submissions",
         "url": "https://github.com/sample-lab/team-meetings/issues/101",
         "state": "OPEN",
-        "body": "### Purpose\n\nDecide\n\n### Subject\n\nComputing\n\n### Description\n\nThree projects plan large simulations in the same two weeks, and the shared quota covers about two of them. Proposal: reserve 60 % of the quota for the two submissions, and schedule the third series after 15 January.\n\n### Deadline\n\n2026-11-20",
+        "body": "### Purpose\n\nDecide\n\n### Subject\n\nComputing\n\n### Description\n\nThree projects plan large simulations in the same two weeks, and the shared quota covers about two of them. Proposal: reserve 60 % of the quota for the two submissions, and schedule the third series after 15 January.",
         "updatedAt": "2026-11-11T16:20:00Z",
         "issueType": {
           "name": "Logistics"
@@ -106,7 +113,7 @@
         "title": "Journal club: move to a fortnightly rhythm?",
         "url": "https://github.com/sample-lab/team-meetings/issues/102",
         "state": "OPEN",
-        "body": "### Purpose\n\nDiscuss\n\n### Subject\n\nPractices\n\n### Description\n\nAttendance fell below half of the team over the last four weeks. Proposal: alternate the journal club with a writing hour, and review after six weeks.\n\n### Deadline\n\n_No response_",
+        "body": "### Purpose\n\nDiscuss\n\n### Subject\n\nPractices\n\n### Description\n\nAttendance fell below half of the team over the last four weeks. Proposal: alternate the journal club with a writing hour, and review after six weeks.",
         "updatedAt": "2026-11-11T16:20:00Z",
         "issueType": {
           "name": "Logistics"
@@ -135,7 +142,15 @@
       "id": "PVTI_103",
       "isArchived": false,
       "fieldValues": {
-        "nodes": []
+        "nodes": [
+          {
+            "__typename": "ProjectV2ItemFieldDateValue",
+            "date": "2026-12-04",
+            "field": {
+              "name": "Deadline"
+            }
+          }
+        ]
       },
       "content": {
         "__typename": "Issue",
@@ -143,7 +158,7 @@
         "title": "Spring conference: who attends, and who presents the poster",
         "url": "https://github.com/sample-lab/team-meetings/issues/103",
         "state": "OPEN",
-        "body": "### Purpose\n\nDecide\n\n### Subject\n\nEvents\n\n### Description\n\nRegistration closes on 4 December, and the budget covers three members.\n\n### Deadline\n\n2026-12-04",
+        "body": "### Purpose\n\nDecide\n\n### Subject\n\nEvents\n\n### Description\n\nRegistration closes on 4 December, and the budget covers three members.",
         "updatedAt": "2026-11-11T16:20:00Z",
         "issueType": {
           "name": "Logistics"
@@ -191,7 +206,7 @@
         "title": "Naming convention for the analysis scripts",
         "url": "https://github.com/sample-lab/team-meetings/issues/104",
         "state": "OPEN",
-        "body": "### Purpose\n\nInform\n\n### Subject\n\nPractices\n\n### Description\n\nThe convention is described in the linked document. It is adopted unless an objection is posted before the meeting.\n\n### Deadline\n\n_No response_",
+        "body": "### Purpose\n\nInform\n\n### Subject\n\nPractices\n\n### Description\n\nThe convention is described in the linked document. It is adopted unless an objection is posted before the meeting.",
         "updatedAt": "2026-11-11T16:20:00Z",
         "issueType": {
           "name": "Logistics"
@@ -254,7 +269,7 @@
         "title": "On the simultaneity of distant events",
         "url": "https://github.com/sample-lab/team-meetings/issues/105",
         "state": "OPEN",
-        "body": "### Nature\n\nResearch\n\n### Description\n\nTwo events are called simultaneous when two clocks show the same time; the talk examines how distant clocks are synchronized, and shows that observers in relative motion disagree on the result.\n\nWhich measurement would reveal the disagreement?\n\n### Keywords\n\nsimultaneity, measurement of time\n\n### Follow-up\n\n_No response_\n\n### Deadline\n\n_No response_\n\n### Links\n\n- [Notes](https://github.com/sample-lab/notes/blob/main/simultaneity.pdf)",
+        "body": "### Nature\n\nResearch\n\n### Description\n\nTwo events are called simultaneous when two clocks show the same time; the talk examines how distant clocks are synchronized, and shows that observers in relative motion disagree on the result.\n\nWhich measurement would reveal the disagreement?\n\n### Keywords\n\nsimultaneity, measurement of time\n\n### Links\n\n- [Notes](https://github.com/sample-lab/notes/blob/main/simultaneity.pdf)",
         "updatedAt": "2026-11-11T16:20:00Z",
         "issueType": {
           "name": "Presentation"
@@ -305,7 +320,7 @@
         "title": "Can machines think? The imitation game",
         "url": "https://github.com/sample-lab/team-meetings/issues/106",
         "state": "OPEN",
-        "body": "### Nature\n\nResearch\n\n### Description\n\nThe question is replaced by a game: an interrogator converses in writing with a machine and with a person, and tries to tell them apart. The talk states the game, and answers the main objections.\n\nWhich objection does the team find the strongest?\n\n### Keywords\n\ncomputing machinery, intelligence\n\n### Follow-up\n\n_No response_\n\n### Deadline\n\n_No response_",
+        "body": "### Nature\n\nResearch\n\n### Description\n\nThe question is replaced by a game: an interrogator converses in writing with a machine and with a person, and tries to tell them apart. The talk states the game, and answers the main objections.\n\nWhich objection does the team find the strongest?\n\n### Keywords\n\ncomputing machinery, intelligence",
         "updatedAt": "2026-11-11T16:20:00Z",
         "issueType": {
           "name": "Presentation"
@@ -356,7 +371,7 @@
         "title": "Rays emitted by the compounds of uranium and thorium: review of the measurements",
         "url": "https://github.com/sample-lab/team-meetings/issues/107",
         "state": "OPEN",
-        "body": "### Nature\n\nLiterature\n\n### Description\n\nReview of the published measurements of the rays of uranium, and of the electrical method that compares the activity of different compounds.\n\n### Keywords\n\nradioactivity, measurement\n\n### Follow-up\n\n_No response_\n\n### Deadline\n\n_No response_",
+        "body": "### Nature\n\nLiterature\n\n### Description\n\nReview of the published measurements of the rays of uranium, and of the electrical method that compares the activity of different compounds.\n\n### Keywords\n\nradioactivity, measurement",
         "updatedAt": "2026-11-11T16:20:00Z",
         "issueType": {
           "name": "Presentation"
@@ -399,7 +414,7 @@
         "title": "Notes on the Analytical Engine: computing the Bernoulli numbers",
         "url": "https://github.com/sample-lab/team-meetings/issues/108",
         "state": "OPEN",
-        "body": "### Nature\n\nTutorial\n\n### Description\n\nA walk through the sequence of operations by which the engine computes the Bernoulli numbers: variables, cycles of operations, and the diagram that records them.\n\n### Keywords\n\ncomputation, analytical engine\n\n### Follow-up\n\n_No response_\n\n### Deadline\n\n_No response_",
+        "body": "### Nature\n\nTutorial\n\n### Description\n\nA walk through the sequence of operations by which the engine computes the Bernoulli numbers: variables, cycles of operations, and the diagram that records them.\n\n### Keywords\n\ncomputation, analytical engine",
         "updatedAt": "2026-11-11T16:20:00Z",
         "issueType": {
           "name": "Presentation"
@@ -441,6 +456,13 @@
             "field": {
               "name": "Scheduled"
             }
+          },
+          {
+            "__typename": "ProjectV2ItemFieldDateValue",
+            "date": "2026-12-10",
+            "field": {
+              "name": "Deadline"
+            }
           }
         ]
       },
@@ -450,7 +472,7 @@
         "title": "Symmetries and conservation laws",
         "url": "https://github.com/sample-lab/team-meetings/issues/109",
         "state": "OPEN",
-        "body": "### Nature\n\nResearch\n\n### Description\n\nTo each continuous symmetry of a variational problem corresponds a conserved quantity. The talk states the result, and applies it to the conservation of energy.\n\n### Keywords\n\nsymmetry, calculus of variations\n\n### Follow-up\n\n#105\n\n### Deadline\n\n2026-12-10",
+        "body": "### Nature\n\nResearch\n\n### Description\n\nTo each continuous symmetry of a variational problem corresponds a conserved quantity. The talk states the result, and applies it to the conservation of energy.\n\n### Keywords\n\nsymmetry, calculus of variations\n\n### Links\n\n- Follow-up of: #105",
         "updatedAt": "2026-11-11T16:20:00Z",
         "issueType": {
           "name": "Presentation"
@@ -493,7 +515,7 @@
         "title": "The stream of thought",
         "url": "https://github.com/sample-lab/team-meetings/issues/110",
         "state": "OPEN",
-        "body": "### Nature\n\nResearch\n\n### Description\n\nThought is presented as a continuous stream rather than a chain of separate ideas: personal, always changing, and selective.\n\n### Keywords\n\n_No response_\n\n### Follow-up\n\n_No response_\n\n### Deadline\n\n_No response_",
+        "body": "### Nature\n\nResearch\n\n### Description\n\nThought is presented as a continuous stream rather than a chain of separate ideas: personal, always changing, and selective.\n\n### Keywords\n\n_No response_",
         "updatedAt": "2026-11-11T16:20:00Z",
         "issueType": {
           "name": "Presentation"
@@ -841,6 +863,13 @@
             "field": {
               "name": "Scheduled"
             }
+          },
+          {
+            "__typename": "ProjectV2ItemFieldDateValue",
+            "date": "2026-11-10",
+            "field": {
+              "name": "Deadline"
+            }
           }
         ]
       },
@@ -850,7 +879,7 @@
         "title": "Migration of the scripts to the new pipeline",
         "url": "https://github.com/sample-lab/team-meetings/issues/117",
         "state": "OPEN",
-        "body": "### Purpose\n\nSolve\n\n### Subject\n\nComputing\n\n### Description\n\nThe figure scripts still use the former options.\n\n### Deadline\n\n2026-11-10",
+        "body": "### Purpose\n\nSolve\n\n### Subject\n\nComputing\n\n### Description\n\nThe figure scripts still use the former options.",
         "updatedAt": "2026-11-11T16:20:00Z",
         "issueType": {
           "name": "Logistics"
@@ -888,6 +917,13 @@
             "field": {
               "name": "Scheduled"
             }
+          },
+          {
+            "__typename": "ProjectV2ItemFieldDateValue",
+            "date": "2026-11-12",
+            "field": {
+              "name": "Deadline"
+            }
           }
         ]
       },
@@ -897,7 +933,7 @@
         "title": "Travel to the spring conference",
         "url": "https://github.com/sample-lab/team-meetings/issues/118",
         "state": "OPEN",
-        "body": "### Purpose\n\nDecide\n\n### Subject\n\nEvents\n\n### Description\n\nThree members attend; the quotes for the travel are awaited.\n\n### Deadline\n\n2026-11-12",
+        "body": "### Purpose\n\nDecide\n\n### Subject\n\nEvents\n\n### Description\n\nThree members attend; the quotes for the travel are awaited.",
         "updatedAt": "2026-11-11T16:20:00Z",
         "issueType": {
           "name": "Logistics"
@@ -935,6 +971,13 @@
             "field": {
               "name": "Scheduled"
             }
+          },
+          {
+            "__typename": "ProjectV2ItemFieldDateValue",
+            "date": "2026-11-19",
+            "field": {
+              "name": "Deadline"
+            }
           }
         ]
       },
@@ -944,7 +987,7 @@
         "title": "Use of the computing quota in October",
         "url": "https://github.com/sample-lab/team-meetings/issues/119",
         "state": "OPEN",
-        "body": "### Purpose\n\nInform\n\n### Subject\n\nComputing\n\n### Description\n\nThe report of the use by project is in preparation.\n\n### Deadline\n\n2026-11-19",
+        "body": "### Purpose\n\nInform\n\n### Subject\n\nComputing\n\n### Description\n\nThe report of the use by project is in preparation.",
         "updatedAt": "2026-11-11T16:20:00Z",
         "issueType": {
           "name": "Logistics"
@@ -991,7 +1034,7 @@
         "title": "Next cycle of the journal club",
         "url": "https://github.com/sample-lab/team-meetings/issues/120",
         "state": "OPEN",
-        "body": "### Purpose\n\nDiscuss\n\n### Subject\n\nPractices\n\n### Description\n\nThree articles are to be proposed for the next cycle.\n\n### Deadline\n\n_No response_",
+        "body": "### Purpose\n\nDiscuss\n\n### Subject\n\nPractices\n\n### Description\n\nThree articles are to be proposed for the next cycle.",
         "updatedAt": "2026-11-11T16:20:00Z",
         "issueType": {
           "name": "Logistics"

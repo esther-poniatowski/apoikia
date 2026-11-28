@@ -44,6 +44,7 @@ class FieldNames:
     order: str = "Order"
     purpose: str = "Purpose"
     nature: str = "Nature"
+    deadline: str = "Deadline"
 
 
 @dataclass(frozen=True, slots=True)

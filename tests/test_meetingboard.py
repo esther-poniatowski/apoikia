@@ -20,8 +20,10 @@ def sample_board(today: str = "2026-11-12"):
 
 class ParseSections(unittest.TestCase):
     def test_answers_are_keyed_by_normalized_heading(self):
-        body = "### Purpose\n\nDecide\n\n### Follow-up\n\n#12\n"
-        self.assertEqual(parse_sections(body), {"purpose": "Decide", "follow_up": "#12"})
+        body = "### Purpose\n\nDecide\n\n### Links\n\n- Follow-up of: #12\n"
+        self.assertEqual(
+            parse_sections(body), {"purpose": "Decide", "links": "- Follow-up of: #12"}
+        )
 
     def test_unanswered_fields_are_dropped(self):
         self.assertEqual(
