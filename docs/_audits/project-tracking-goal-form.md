@@ -11,7 +11,7 @@ purpose: "checks the fields of the goal form against reference frameworks, and f
 
 ## Audit state
 
-This audit assesses the fields of the form *Goal* of the planning repository, which posts a result aimed at by a research project in the [project tracking](../_decisions/team-timeline-structure.md). The audit was conducted on 25 November 2026. Its fields were adopted without a prior selection by the person responsible, and remain open to revision.
+This audit assesses the fields of the form *Goal* of the planning repository, which posts a result aimed at by a research project in the [project tracking](../_decisions/team-timeline-structure.md). The audit was conducted on 25 November 2026. Its fields were adopted without a prior selection by the person responsible, and remain open to revision. Since 28 November 2026, the form is published as a form of the organization and a goal is posted in the repository of its research project; the track of a goal is that repository, and no longer a parent issue.
 
 The audit applies the criteria of the [audit of the logistics form](team-meetings-logistics-form.md): effort, convention, and no duplication. Effort weighs more here than for a [track](project-tracking-track-form.md): a project has many goals, each to post in a few seconds.
 

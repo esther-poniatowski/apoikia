@@ -25,7 +25,7 @@ A name is checked against the vocabulary of GitHub before adoption, since a coll
 
 | Candidate | Collision | Name adopted |
 |---|---|---|
-| "GitHub Project", for a research project | The GitHub Projects of GitHub | "Track" |
+| "Project", for a research project | The GitHub Projects | "Research project", held by a repository; "Track" was first used for an entry that represented it |
 | "Milestone", for a dated result | The milestones of GitHub | "Goal" |
 | `team`, for the repository of the planning | The teams of GitHub, and the members themselves | `team-workspace`, which designates a place |
 | `activities`, for the same repository | No collision, but an ambiguous word: scientific, social or administrative activities | `team-workspace` |

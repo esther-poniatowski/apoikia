@@ -11,7 +11,7 @@ purpose: "checks the fields of the track form against reference frameworks, and 
 
 ## Audit state
 
-This audit assesses the fields of the form *Track* of the planning repository, which opens the entry of a research project in the [project tracking](../_decisions/team-timeline-structure.md). The audit was conducted on 25 November 2026, and its decisions are applied to the form and the documentation of the template `team-workspace`.
+This audit assesses the fields of the form *Track* of the planning repository, which opens the entry of a research project in the [project tracking](../_decisions/team-timeline-structure.md). The audit was conducted on 25 November 2026, and its decisions are applied to the form and the documentation of the template `team-workspace`. The form was withdrawn on 28 November 2026, when a research project became a repository ([structure of the timeline](../_decisions/team-timeline-structure.md)); the audit is kept as the record of its fields.
 
 The audit applies the criteria of the [audit of the logistics form](team-meetings-logistics-form.md): effort, convention, and no duplication.
 

@@ -68,6 +68,7 @@ Source: [Adding items automatically](https://docs.github.com/en/issues/planning-
 | In a filter, `@current` designates the iteration that contains the current day; `FIELD:>=@current` keeps the current and later iterations | Seen for the storage; effect open |
 | `FIELD:<@current` keeps the iterations before the current one; `no:FIELD` keeps the items whose field is empty; `reason:completed` and `reason:"not planned"` keep the items closed with that reason | Doc ([Filtering projects](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/filtering-projects)); effect open |
 | The interface refuses an iteration starting in the past; the API accepts it | Seen |
+| A GitHub Project shows to each person the items of the repositories that person can read | Open |
 | A table has a single grouping; the column field of a board is a single select or an iteration, never the issue type | Seen |
 | The README of a GitHub Project is shown in a side panel, closed by default; relative links do not resolve in it | Seen |
 | A GitHub Project created from the *Roadmap* template holds the fields `Start date`, `Target date`, `Team`, `Iteration` and `Quarter` | Seen |
@@ -92,3 +93,19 @@ Source: [Adding items automatically](https://docs.github.com/en/issues/planning-
 | Renaming a repository redirects its former address, until a repository takes the former name | Seen |
 | The role *Triage* is granted per repository, under **Settings → Collaborators and teams**, and allows assigning issues | Seen |
 | Several assignees on an issue of a private repository on the Free plan | Open |
+
+## Repositories, secrets and forks
+
+Sources: [Using secrets in GitHub Actions](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets), [Creating a default community health file](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file).
+
+| Fact | Provenance |
+|---|---|
+| With the base permission `none`, a member reads only the repositories created by that member and those on which a team or the member holds a role | Seen for the setting; effect open |
+| Organization-level secrets and variables are not accessible by private repositories on the Free plan | Doc |
+| A secret cannot be read back once stored; a GitHub App accepts several private keys | Seen |
+| A contributor with write access to a repository can read its secrets through a workflow | Open |
+| Two workflow runs started by the same issue (`opened`, `typed`) may add it to a GitHub Project at the same moment; the second addition is refused with "Content already exists in this project" | Seen |
+| A fork has its issues disabled by default, and its workflows are not run until enabled | Seen for the issues; open for the workflows |
+| A fork does not follow its original; **Sync fork** brings in the commits of the original | Open |
+| The fork of a private repository is removed when its original is deleted | Open |
+| A repository cannot be transferred to an account that holds a fork of it | Open |
