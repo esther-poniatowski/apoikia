@@ -11,6 +11,7 @@ A goal states a result that a research project aims to reach by a date. Its form
 | Title | Yes | The result to reach, starting with a verb |
 | [Nature](#nature) | Yes | Kind of result |
 | [Description](#description) | No | Result expected, and what allows judging it reached |
+| [Links](#links) | No | Production or other evidence that the goal is reached |
 
 The dates and the members in charge are set outside the form, as described in the [handling of the entries](tracking.md#handling-of-the-entries). The research project is the repository in which the goal is posted.
 
@@ -30,6 +31,10 @@ The nature states the kind of result:
 
 The description states the result expected, and what allows judging it reached. It may be left empty when the title suffices, as in "Submit the article".
 
+### Links
+
+The field holds the evidence that the goal is reached, following the [convention of the links](../../../team-meetings/docs/usage/forms.md#links). A goal reached by a [production](../../../productions/README.md) designates the entry of that production, as in `- Production: {{ org_login }}/{{ team_workspace.repository }}#19`, since an entry of another repository is designated with the name of its repository.
+
 ### Example
 
 | Field | Answer |
@@ -37,3 +42,4 @@ The description states the result expected, and what allows judging it reached. 
 | Title | Complete the simulations of the pattern-formation model |
 | Nature | Analysis |
 | Description | The four planned simulations are run, and their patterns compared with the predictions of the model. |
+| Links | *(empty)* |

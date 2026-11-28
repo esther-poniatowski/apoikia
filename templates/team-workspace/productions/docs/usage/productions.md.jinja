@@ -22,10 +22,10 @@ The entry is then closed automatically: a production is a record, and calls for 
 | Date | Yes | Date of the talk, of the presentation, of the publication or of the defence, written as year, month and day |
 | Venue | No | Conference, journal or institution in which the production was presented or published |
 | [Authors](#authors) | Yes | All the authors, in the order of the production |
-| [Link](#link) | No | DOI or address of the archive that holds the file |
 | [Project](#project) | No | Research project from which the production arises |
-| [Description](#description) | No | Abstract or summary, and the file when no archive holds it |
+| [Description](#description) | No | Abstract or summary |
 | Keywords | No | Terms that characterize the production, separated by commas |
+| [Links](#links) | No | DOI or address of the archive that holds the production, or the file itself |
 
 ### Nature
 
@@ -48,17 +48,20 @@ The field *Authors* lists all the authors, in the order of the production, separ
 
 A member of the team who is an author may also be set among the *Assignees* of GitHub, outside the form. The productions of that member are then obtained with the filter `assignee:`, and the member is notified of the entry. A member who co-authors many productions, such as a supervisor, may be left out of the assignees to avoid these notifications.
 
-### Link
-
-The link designates the place where the file is found, when an archive holds it: the DOI of an article, the address of a thesis on an institutional archive, the address of a poster on a public repository. A production that is archived elsewhere is thus recorded without copying its file.
-
 ### Project
 
 The project is the research project from which the production arises, designated by the name of its repository in the [project tracking](../../../project-tracking/README.md). Several names may be given for a production that arises from several research projects.
 
 ### Description
 
-The description holds the abstract or a summary. When no archive holds the file, the file is dropped into this field, and is then stored with the entry. A file too large to be attached is stored on a storage of the institution, whose address is given in the field *Link*.
+The description holds the abstract or a summary.
+
+### Links
+
+The field designates the place where the production is found, following the [convention of the links](../../../team-meetings/docs/usage/forms.md#links):
+
+- **Production held by an archive:** the link gives the DOI of an article, the address of a thesis on an institutional archive, or the address of a poster on a public repository. The production is thus recorded without copying its file.
+- **Production held by no archive:** the file is dragged into the field, and is then stored with the entry.
 
 ## Retrieving a production
 

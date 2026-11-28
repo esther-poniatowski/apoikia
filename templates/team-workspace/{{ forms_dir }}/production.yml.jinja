@@ -50,12 +50,6 @@ body:
     validations:
       required: true
   - type: input
-    id: link
-    attributes:
-      label: Link
-      description: "DOI or address of the archive that holds the file. Leave empty when the file is attached to the description below."
-      placeholder: "https://doi.org/..."
-  - type: input
     id: project
     attributes:
       label: Project
@@ -65,9 +59,16 @@ body:
     id: description
     attributes:
       label: Description
-      description: "Abstract or summary. When no archive holds the file, drop the file into this field."
+      description: "Abstract or summary."
   - type: input
     id: keywords
     attributes:
       label: Keywords
       description: "Terms that characterize the production, separated by commas."
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: "Place where the production is found, one per line, each as a link with a label: the DOI or the address of the archive that holds it, or the file itself, dropped here, which becomes a link."
+      placeholder: |
+        - [Label](https://...)

@@ -42,7 +42,7 @@ body:
     id: description
     attributes:
       label: Description
-      description: "The matter itself, and optionally the decision or solution proposed, and links to the documents concerned, if any. The members may answer in the comments before the meeting."
+      description: "The matter itself, and optionally the decision or solution proposed. The members may answer in the comments before the meeting."
     validations:
       required: true
   - type: input
@@ -51,3 +51,10 @@ body:
       label: Deadline
       description: "Date by which the matter must be settled, written as YYYY-MM-DD."
       placeholder: "2026-12-04"
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: "Documents concerned by the matter, one per line, each as a link with a label. A file dropped here becomes a link."
+      placeholder: |
+        - [Label](https://...)

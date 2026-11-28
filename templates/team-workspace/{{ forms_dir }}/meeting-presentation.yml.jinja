@@ -26,7 +26,7 @@ body:
     id: description
     attributes:
       label: Description
-      description: "Summary of the questions and/or content, addressed, optional pre-requisites with and links to the material to read before the meeting, if any."
+      description: "Summary of the content, and questions addressed to the team, if any."
     validations:
       required: true
   - type: input
@@ -46,3 +46,10 @@ body:
       label: Deadline
       description: "Date before which the presentation must take place, written as YYYY-MM-DD."
       placeholder: "2026-12-04"
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: "Slides, and material to read before the meeting, one per line, each as a link with a label. A file dropped here becomes a link. The slides may be added later, by editing the entry."
+      placeholder: |
+        - [Label](https://...)

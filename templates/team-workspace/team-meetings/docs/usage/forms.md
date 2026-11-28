@@ -1,6 +1,6 @@
 # Forms
 
-This document explains the fields of the forms, for the member who posts an entry. It covers the forms of the [kinds of entries](process.md#entries): *Logistics*, *Presentation* and *Update*.
+This document explains the fields of the forms, for the member who posts an entry. It covers the forms of the [kinds of entries](process.md#entries): *Logistics*, *Presentation* and *Update*, and the field [Links](#links) that they share.
 
 ## Logistics
 
@@ -14,6 +14,7 @@ A logistics entry raises a practical or organizational matter. Its form asks wha
 | [Addressees](#addressees) | No | Members concerned, when the entry does not concern the whole team; set with the *Assignees*, outside the form |
 | [Description](#description) | Yes | The matter itself, with the decision or the solution proposed, if any |
 | [Deadline](#deadline) | No | Date by which the matter must be settled |
+| [Links](#links) | No | Documents concerned by the matter |
 
 ### Purpose
 
@@ -54,10 +55,7 @@ For a logistics entry, an assignee is therefore a member concerned, not a member
 
 ### Description
 
-The description states the matter itself: the facts, the question raised, and the constraints known. It may also contain:
-
-- the decision that the author suggests, for an entry to decide, or a possible solution, for an entry to solve;
-- links to the documents concerned.
+The description states the matter itself: the facts, the question raised, and the constraints known. It may also contain the decision that the author suggests, for an entry to decide, or a possible solution, for an entry to solve.
 
 The members may answer in the comments before the meeting, which shortens the treatment of the entry during the meeting.
 
@@ -93,7 +91,7 @@ A presentation entry proposes a subject to present to the team. Its form asks wh
 | [Keywords](#keywords) | No | Terms that characterize the subject |
 | [Follow-up](#follow-up) | No | Earlier presentation that this one continues |
 | [Deadline](#deadline-1) | No | Date before which the presentation must take place |
-| [Slides](#slides) | No | File of the presentation, attached to the entry outside the form |
+| [Links](#links) | No | Slides, and material to read before the meeting |
 
 The form asks for no duration: the presentations of a meeting share the time of their [part of the meeting](process.md#holding-the-meeting), to which each presenter adapts.
 
@@ -115,10 +113,7 @@ The presenter is designated outside the form, with the *Assignees* of GitHub, as
 
 ### Description
 
-The description summarizes the content of the presentation. It may also contain:
-
-- the questions that the presenter addresses to the team;
-- links to the material to read before the meeting.
+The description summarizes the content of the presentation. It may also contain the questions that the presenter addresses to the team.
 
 ### Keywords
 
@@ -132,12 +127,6 @@ The follow-up designates the earlier presentation that this one continues, by th
 
 The deadline is the date before which the presentation must take place, written as year, month and day. It applies, for instance, to a rehearsal held before a conference.
 
-### Slides
-
-The file of the presentation is attached to its entry, and stored nowhere else. The presenter drags the file, for instance a PDF, into the comment box of the entry, and submits the comment, at the latest the day after the meeting.
-
-The slides thus stay with the entry, and are found afterwards with the filters of the entries: by type, by keyword or by presenter.
-
 ### Example
 
 | Field | Answer |
@@ -149,6 +138,7 @@ The slides thus stay with the entry, and are found afterwards with the filters o
 | Keywords | radioactivity, measurement |
 | Follow-up | `#12` |
 | Deadline | *(empty)* |
+| Links | `- [Slides](https://github.com/...)` |
 
 ## Update
 
@@ -160,6 +150,7 @@ An update entry shares recent work or news of a member, read briefly at the begi
 | [Nature](#nature-1) | Yes | Kind of news |
 | [Description](#description-2) | Yes | What was achieved, the next step, and the obstacle met, if any |
 | [Obstacle](#obstacle) | No | Box ticked when an obstacle arises |
+| [Links](#links) | No | Result or announcement that the update reports |
 
 ### Title
 
@@ -198,3 +189,29 @@ An obstacle of practical order, which requires a solution from the team, is rath
 | Description | The remaining two have not started, since the queue of the cluster has been full since Monday. A spare allocation of about 40 hours would unblock them. |
 | Obstacle | Ticked |
 
+## Links
+
+The field *Links* is the last field of every form of the organization, and the single place of an entry for its files and its addresses. A reader thus finds the resources of any entry at the same place, and the description holds text only.
+
+**Content.** The field holds one line per resource, each a link with a label that states what the resource is:
+
+```markdown
+- [Slides](https://github.com/...)
+- [Article discussed](https://doi.org/...)
+```
+
+A line is written as a dash, the label between square brackets, and the address between parentheses. Another entry is designated by its reference instead, preceded by its role, as in `- Production: #19`.
+
+**Files.** A file, for instance a PDF, is dragged into the field: GitHub stores the file with the entry, and inserts its link, whose label is then adjusted. A file too large to be attached is stored on a storage of the institution, and its address is given as a link.
+
+**Later additions.** A resource that arrives after the posting, such as the slides of a presentation, is added by editing the entry (menu `...` of the entry, then *Edit*), under the heading *Links*. A comment is reserved for the discussion, with one exception: a member who cannot edit the entry of another member posts the link in a comment, and the author moves it to the field.
+
+The content of the field depends on the kind of entry:
+
+| Entry | Content of the field *Links* |
+| ----- | ---------------------------- |
+| Logistics | Documents concerned by the matter |
+| Presentation | Slides, added at the latest the day after the meeting, and material to read before the meeting |
+| Update | Result or announcement that the update reports |
+| [Production](../../../productions/docs/usage/productions.md) | DOI or address of the archive that holds the production, or the file itself |
+| [Goal](../../../project-tracking/docs/usage/forms.md) | Production or other evidence that the goal is reached |
