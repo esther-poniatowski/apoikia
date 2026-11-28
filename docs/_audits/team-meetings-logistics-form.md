@@ -69,8 +69,9 @@ The former form held four fields: "Expected outcome", "Duration (minutes)", "Con
 | Title | Text, provided by GitHub | Yes | The matter in one line |
 | Purpose | Choice among Inform, Discuss, Decide, Solve | Yes | What the entry expects from its addressees |
 | Subject | Choice among Facilities, Computing, Events, People, Practices, Other | No | Domain of the matter, for the review of the process |
-| Description | Free text | Yes | The matter itself, with the decision or the solution proposed and the links to the documents concerned, if any |
+| Description | Free text | Yes | The matter itself, with the decision or the solution proposed, if any |
 | Deadline | Date written as text | No | Date by which the matter must be settled |
+| Links | Free text | No | Documents concerned by the matter |
 
 ### Meanings of the purposes
 
@@ -114,7 +115,7 @@ Labels describing the follow-up of an entry (decision taken, entry carried over,
 | Root cause, driver | Formalisms of the Entrepreneurial Operating System and of sociocracy, disproportionate for logistics. |
 | Decision roles (approver, contributors) | The team decides collectively during the meeting. |
 | Priority | Redundant with the deadline, and subjective. |
-| Supporting documents | Given as links in the description. |
+| Supporting documents | Given in the field *Links*. |
 
 ## Limits of the forms of GitHub
 
@@ -126,7 +127,7 @@ Labels describing the follow-up of an entry (decision taken, entry carried over,
 
 | Location | Change |
 | --- | --- |
-| `templates/team-workspace/{{ forms_dir }}/meeting-logistics.yml.jinja` | The adopted fields, in the order purpose, subject, description, deadline |
+| `templates/team-workspace/{{ forms_dir }}/meeting-logistics.yml.jinja` | The adopted fields, in the order purpose, subject, description, deadline, links |
 | `src/apoikia/meetingboard/` | Reading of the new fields; the part "Logistics" becomes one step showing all the entries assigned to the meeting, with one timer |
 | `templates/team-workspace/team-meetings/config.toml.jinja` | Key `purpose` under `[fields]`, replacing `outcome` |
 | `templates/team-workspace/team-meetings/docs/usage/forms.md`, `process.md.jinja` | Table of the purposes; one duration for the whole part |

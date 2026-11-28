@@ -47,6 +47,7 @@ Every framework states the result and what shows it is reached; those that plan 
 | Title | Text, provided by GitHub | Yes | The result to reach, starting with a verb: "Complete the data collection" |
 | Nature | Choice among Preparation, Data, Analysis, Dissemination, Resource | Yes | Kind of result |
 | Description | Free text | No | Result expected and criterion of completion, when the title does not suffice |
+| Links | Free text | No | Production or other evidence that the goal is reached |
 
 Outside the form:
 
@@ -87,7 +88,7 @@ The statement and the criterion of completion are merged into one optional field
 | Location | Change |
 | --- | --- |
 | `templates/team-workspace/{{ forms_dir }}/project-goal.yml.jinja` | The adopted fields; key `projects` naming the GitHub Project |
-| `templates/team-workspace/project-tracking/docs/usage/forms.md` | Section on the form |
+| `templates/team-workspace/project-tracking/docs/usage/forms.md.jinja` | Section on the form |
 
 ## Open points
 

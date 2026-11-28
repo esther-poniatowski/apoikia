@@ -60,6 +60,7 @@ The former form followed the pattern of Scrum, with four text areas: "Done", "Ne
 | Nature | Choice among Progress, Dissemination, Recognition, Event, Collaboration | Yes | Kind of news |
 | Description | Free text | Yes | What was achieved, the next step, and the obstacle met, if any |
 | Obstacle | Checkbox | No | Ticked when an obstacle arises |
+| Links | Free text | No | Result or announcement that the update reports |
 
 ### Values of the nature
 
@@ -90,7 +91,7 @@ A separate text area for the obstacle was first proposed, since every structured
 
 | Location | Change |
 | --- | --- |
-| `templates/team-workspace/{{ forms_dir }}/meeting-update.yml.jinja` | The adopted fields, in the order nature, description, obstacle |
+| `templates/team-workspace/{{ forms_dir }}/meeting-update.yml.jinja` | The adopted fields, in the order nature, description, obstacle, links |
 | `src/apoikia/meetingboard/` | Each update shows its title, its nature and its description; an update whose box is ticked is highlighted and shown first |
 | `templates/team-workspace/team-meetings/docs/usage/forms.md` | Section on the form |
 

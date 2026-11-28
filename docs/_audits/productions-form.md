@@ -49,10 +49,10 @@ The elements of each scheme are cited from general knowledge. They were not chec
 | Date | Text, written as YYYY-MM-DD | Yes | Date of the talk, the presentation, the publication or the defence |
 | Venue | Text | No | Conference, journal or institution |
 | Authors | Text | Yes | All the authors, in the order of the production |
-| Link | Text | No | DOI or address of the archive that holds the file |
 | Track | Text, written as `#12` | No | Research project from which the production arises |
-| Description | Free text | No | Abstract, and the file itself when no archive holds it |
+| Description | Free text | No | Abstract or summary |
 | Keywords | Text | No | Retrieval |
+| Links | Free text | No | DOI or address of the archive that holds the production, or the file itself |
 
 Outside the form:
 
@@ -77,4 +77,4 @@ Outside the form:
 | --- | --- |
 | Stage of a publication (in preparation, submitted, published) | Followed by the goals of the project tracking |
 | Licence, language, funding | Carried by the archive that holds the file |
-| Field named "Location" | Renamed *Link*, since the word could be read as a geographic place |
+| Field named "Location" | Renamed *Link*, since the word could be read as a geographic place, then replaced by the field *Links* shared by every form ([location of the links](../_decisions/entry-links.md)) |
