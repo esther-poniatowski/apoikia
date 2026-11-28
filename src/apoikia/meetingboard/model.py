@@ -224,7 +224,12 @@ def _item(node: Mapping[str, Any], config: Config, earlier: frozenset[str]) -> I
         follows=sections.get("follow_up"),
         blocked=bool(_CHECKED.search(sections.get("obstacle", ""))),
         comments=(content.get("comments") or {}).get("totalCount", 0),
-        material=_first_url(sections.get("description")) if kind == "presentation" else None,
+        # The field "Links" holds the resources; older entries kept them in the description.
+        material=(
+            _first_url(sections.get("links")) or _first_url(sections.get("description"))
+            if kind == "presentation"
+            else None
+        ),
         updated_at=content.get("updatedAt"),
         owners=owners,
         sections=sections,

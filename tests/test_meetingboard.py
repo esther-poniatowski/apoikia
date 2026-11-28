@@ -51,7 +51,10 @@ class BuildBoard(unittest.TestCase):
             (talk.kind, talk.nature, talk.keywords),
             ("presentation", "Research", "simultaneity, measurement of time"),
         )
-        self.assertTrue(talk.material.startswith("https://"))
+        self.assertEqual(
+            talk.material, "https://github.com/sample-lab/notes/blob/main/simultaneity.pdf"
+        )
+        self.assertNotIn("https://", talk.sections["description"])
         later = next(i for i in sample_board().items if i.title.startswith("Symmetries"))
         self.assertEqual((later.follows, later.deadline), ("#105", "2026-12-10"))
 
