@@ -1,56 +1,49 @@
-# {{ team_workspace.repository | replace('-', ' ') | capitalize }}
+# Team workspace
 
-This repository organizes the collective activities of the {{ team_workspace.team_name }}: it plans the weekly meeting, tracks the research projects on a common timeline, and hosts the discussions of the team.
+This private repository organizes the collective activities of the {{ team_workspace.team_name }}: planning the weekly meetings, tracking the research projects on a common timeline, and hosting the discussions of the team.
 
 ---
 
 ## Overview
 
-The repository offers four functionalities:
+The repository offers three functionalities:
 
 - **[Team meetings](https://github.com/orgs/{{ org_login }}/projects/{{ team_workspace.meetings.project_number }}):**
-	- each member posts the logistics matters to raise, the updates and the subjects to present before the weekly meeting;
+	- each member posts the logistics matters to raise, the updates and the subjects to present to future weekly meetings;
 	- the agenda is built from these contributions, and displayed during the meeting on a private dashboard.
 - **[Project tracking](https://github.com/orgs/{{ org_login }}/projects/{{ team_workspace.tracking.project_number }}):**
 	- each research project has its own repository, in which its goals are posted;
 	- the goals of all the research projects appear on a common time axis.
 - **[Productions](https://github.com/orgs/{{ org_login }}/projects/{{ team_workspace.productions.project_number }}):**
 	- each talk, poster, abstract, article, thesis or memoir produced by members is recorded;
-	- each record states where the file is found, and the research project from which it arises.
+	- each record briefly describes the production, states where its content can be accessed, and optionally, names the research project from which it arises.
 - **[Discussions](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/discussions):**
-	- each member can open a thread for an exchange that expects no decision during a meeting: a question, an announcement, a poll or a resource to share;
+	- each member can open a thread for an exchange that does not require a slot during a meeting: a question, an announcement, a poll or a resource to share;
 	- the threads are sorted by category, and remain available to all the members.
 
-These functionalities rely on the following tools of GitHub:
+These functionalities rely on specific GitHub tools:
 
 - **Issues:** a contribution to the meetings or to the productions is specified by a *GitHub issue* of this repository, and a goal by an issue of the repository of its research project: each is a page with a title, a text and a thread of comments, created by filling the form of the corresponding kind;
 - **Projects:** the issues of the meetings, of the project tracking and of the productions are gathered in three *GitHub Projects*: each is a workspace in which the entries can be viewed and organized, listed in the tab [Projects](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/projects) of the repository;
 - **Discussions:** an exchange outside the meetings is a *GitHub discussion*: each is a thread of the tab [Discussions](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/discussions), placed in a category.
 
----
+## Navigation by need
 
-## Orientation
+Each need is met by one action in this repository:
 
-Each need is achieved in one place in this repository:
-
-| Need | Place | Access |
-| ---- | ----- | ------ |
-| Raising a practical or organizational matter at a meeting | Entry of the meetings | Form [Meeting: Logistics](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=meeting-logistics.yml) |
-| Sharing recent work or news at a meeting | Entry of the meetings | Form [Meeting: Update](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=meeting-update.yml) |
-| Proposing a subject to present | Entry of the meetings | Form [Meeting: Presentation](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=meeting-presentation.yml) |
-| Starting a research project | Repository of the project | **Use this template**, on the page of [`template-repository`](https://github.com/{{ org_login }}/template-repository) |
-| Stating a result that a research project aims to reach | Goal | Form *Goal*, in the repository of the research project |
-| Recording a talk, a poster, an abstract, an article, a thesis or a memoir | Production | Form [Production](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=production.yml) |
-| Answering an entry, recording a decision or a task | Comment | Comment box of the entry |
-| Asking a question that calls for no decision, on a method, a tool or a resource | Discussion | Tab [Discussions](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/discussions), category *Q&A* |
-| Giving an information that requires no time slot at a meeting | Discussion | Tab [Discussions](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/discussions), category *Announcements* |
-| Collecting the preferences of the members on a practical choice, such as a date | Discussion | Tab [Discussions](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/discussions), category *Polls* |
-| Sharing a resource related to {{ team_workspace.research_field }}, such as an article, a post or a video | Discussion | Tab [Discussions](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/discussions), category *Resources* |
-
-> [!NOTE] Distinguishing meeting entries, discussions, pools
-> - An entry to treat at a meeting suits a matter to decide or to follow: it carries a state, a date and members in charge. 
-> - A discussion suits an exchange that expects no specific decision: it never appears on the agenda of a meeting. 
-> - A poll informs a choice without settling it, and a resource to present to the team is posted as a presentation entry.
+| Need                                                                                        | Action                                                                                                                                                        |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Raising a practical or organizational matter at a meeting                                   | Submit an entry with the form [Meeting: Logistics](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=meeting-logistics.yml)       |
+| Sharing recent work or news at a meeting                                                    | Submit an entry with the form [Meeting: Update](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=meeting-update.yml)             |
+| Proposing a subject to present                                                              | Submit an entry with the form [Meeting: Presentation](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=meeting-presentation.yml) |
+| Starting a research project                                                                 | Create its repository from [`template-repository`](https://github.com/{{ org_login }}/template-repository), with **Use this template**                |
+| Stating a result that a research project aims to reach                                      | Submit an entry with the form *Goal*, in the repository of the research project                                                                               |
+| Recording a talk, a poster, an abstract, an article, a thesis or a memoir                   | Submit an entry with the form [Production](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=production.yml)                      |
+| Answering an entry, recording a decision or a task                                          | Comment the entry, in the comment box of its page                                                                                                             |
+| Asking a question that calls for no decision, on a method, a tool or a resource             | Open a [discussion](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/discussions) in the category *Q&A*                                              |
+| Giving an information that requires no time slot at a meeting                               | Open a [discussion](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/discussions) in the category *Announcements*                                    |
+| Collecting the preferences of the members on a practical choice, such as a date             | Open a [discussion](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/discussions) in the category *Polls*                                            |
+| Sharing a resource related to {{ team_workspace.research_field }}, such as an article, a post or a video | Open a [discussion](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/discussions) in the category *Resources*                                        |
 
 ---
 

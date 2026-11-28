@@ -1,31 +1,36 @@
 # {{ org_name }}: members
 
-This page is shown to the members of the organization only. It directs each member to the places of common use.
+This page is displayed to the members of the organization exclusively. It directs each member to the resources of common use.
 
-## Where to go
+## Navigation by need
 
-| Need | Place |
-| ---- | ----- |
-| Raising a matter, sharing news or proposing a presentation for the weekly meeting | [Entries of the meetings](https://github.com/{{ org_login }}/{{ team_workspace.repository }}#orientation) |
-| Reading the agenda of the upcoming meetings | GitHub Project [Team meetings](https://github.com/orgs/{{ org_login }}/projects/{{ team_workspace.meetings.project_number }}) |
-| Starting a research project, or posting one of its goals | [Project tracking](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/blob/HEAD/project-tracking/docs/usage/tracking.md#handling-of-the-entries) |
-| Following the research projects of the team and their goals | GitHub Project [Project tracking](https://github.com/orgs/{{ org_login }}/projects/{{ team_workspace.tracking.project_number }}) |
-| Recording or retrieving a talk, a poster, an article or a thesis of the team | GitHub Project [Productions](https://github.com/orgs/{{ org_login }}/projects/{{ team_workspace.productions.project_number }}) |
-| Asking a question, sharing a resource, reading an announcement | [Discussions](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/discussions) |
-| Creating or contributing to a repository of code | [Contribution guidelines](https://github.com/{{ org_login }}/.github/blob/HEAD/CONTRIBUTING.md) |
+| Need                                                                                                     | Resource                                                                                                                                                |
+| -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Contributing to the weekly meeting: raising a logistics matter, sharing news or proposing a presentation | [Entries of the meetings](https://github.com/{{ org_login }}/{{ team_workspace.repository }}#navigation-by-need)                                                 |
+| Reading the agenda of the upcoming meetings                                                              | GitHub Project [Team meetings](https://github.com/orgs/{{ org_login }}/projects/{{ team_workspace.meetings.project_number }})                                                              |
+| Starting a research project, or posting one of its goals                                                 | [Project tracking](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/blob/HEAD/project-tracking/docs/usage/tracking.md#handling-of-the-entries) |
+| Tracking the research projects of the team and their goals                                               | GitHub Project [Project tracking](https://github.com/orgs/{{ org_login }}/projects/{{ team_workspace.tracking.project_number }})                                                           |
+| Recording or retrieving a talk, a poster, an article or a thesis of the team                             | GitHub Project [Productions](https://github.com/orgs/{{ org_login }}/projects/{{ team_workspace.productions.project_number }})                                                                |
+| Asking a question, sharing a resource, reading an announcement                                           | [Discussions](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/discussions)                                                                    |
+| Creating or contributing to a repository of code                                                         | [Contribution guidelines](https://github.com/{{ org_login }}/.github/blob/HEAD/CONTRIBUTING.md)                                                 |
 
 ## Repositories common to the team
 
-The repositories below hold no research code. Every other repository of the organization belongs to a research project.
+The organization hosts two types of repositories:
 
-| Repository | Purpose | Used by |
-| ---------- | ------- | ------- |
-| [`{{ team_workspace.repository }}`](https://github.com/{{ org_login }}/{{ team_workspace.repository }}) | Weekly meeting, tracking of the research projects, discussions | Every member |
-| [`.github`](https://github.com/{{ org_login }}/.github) | Public presentation of the team, and contribution guidelines | Every member, as readers |
-| [`.github-private`](https://github.com/{{ org_login }}/.github-private) | This page, and the administration of the organization in the folder `admin/` | Administrators |
-{%- if admin_name %}
+- the common repositories serve the organization of the team as a whole (common activities, administration);
+- every other repository holds the code of one research project.
 
+The table below states the contents of each common repository and its users:
+
+| Repository                                                                              | Contents                                                                                                  | Used by                               |
+| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| [`{{ team_workspace.repository }}`](https://github.com/{{ org_login }}/{{ team_workspace.repository }})           | Entries of the weekly meetings and of the productions, discussions, and the guides of the team           | Every member                          |
+| [`template-repository`](https://github.com/{{ org_login }}/template-repository) | Initial structure of a new code repository, which can be copied via the `Use this template` button        | Every member who creates a repository |
+| [`.github`](https://github.com/{{ org_login }}/.github)                         | Public home page of the team, and contribution guidelines that apply to every repository                  | Every member, as readers              |
+| [`.github-private`](https://github.com/{{ org_login }}/.github-private)         | Private home page (this file), and resources for the administration of the organization (folder `admin/`) | Administrators ("owners")             |
+
+---
 ## Contact
 
-Questions on the organization are addressed to {% if admin_email %}[{{ admin_name }}](mailto:{{ admin_email }}){% else %}{{ admin_name }}{% endif %}.
-{%- endif %}
+For questions on the organization, please contact [Esther Poniatowski](mailto:esther.poniatowski@u-pariscite.fr).
