@@ -171,6 +171,11 @@ jobs:
                   await clear(field);
                   core.warning(`The field "${fieldName}" holds no single option for the answer "${answer}": emptied.`);
                 }
+              } else if (field.dataType === 'TEXT') {
+                // A field of a Project displays raw text: a markdown link is reduced to its label.
+                const text = answer.replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1').replace(/\s+/g, ' ').trim();
+                await set(field, { text });
+                core.info(`Issue #${issue.number}: ${fieldName} = ${text}.`);
               } else {
                 core.warning(`The field "${fieldName}" has the type ${field.dataType}, which this workflow does not set.`);
               }
