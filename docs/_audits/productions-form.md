@@ -45,10 +45,10 @@ The elements of each scheme are cited from general knowledge. They were not chec
 | Field | Type | Required | Role |
 | --- | --- | :-: | --- |
 | Title | Text, provided by GitHub | Yes | Title of the production |
-| Nature | Choice among Talk, Poster, Abstract, Article, Preprint, Thesis, Memoir | Yes | Type of the production |
+| Nature | Choice among Talk, Poster, Abstract, Article, Preprint, Thesis, Preregistration, Report | Yes | Type of the production |
 | Date | Text, written as YYYY-MM-DD | Yes | Date of the talk, the presentation, the publication or the defence |
 | Venue | Text | No | Conference, journal or institution |
-| Other authors | Text | No | Authors outside the team |
+| Authors | Text | Yes | All the authors, in the order of the production |
 | Link | Text | No | DOI or address of the archive that holds the file |
 | Track | Text, written as `#12` | No | Research project from which the production arises |
 | Description | Free text | No | Abstract, and the file itself when no archive holds it |
@@ -58,16 +58,18 @@ Outside the form:
 
 | Element | Location | Reason |
 | --- | --- | --- |
-| Authors of the team | *Assignees* of the entry | Same convention as for the other entries; filter by member |
+| Members to notify | *Assignees* of the entry | Filter by member; an assignee is notified, so a frequent co-author may be left out |
 | Nature and date as columns | Fields `Nature` and `Date` of the GitHub Project | Filled from the answers by the workflow `project-fields.yml` |
 | State | Closing of the entry | A production is a record: its entry is closed as soon as it is posted |
 
 ### Values of the nature
 
-- **Thesis and Memoir** are distinct, since a doctoral thesis and a master's memoir differ in scope and in value.
+- **Thesis** designates the doctoral thesis only. A master's memoir differs in scope and in value, and is recorded as a report.
 - **Abstract** designates the text submitted to a conference, distinct from the talk or the poster that may follow.
+- **Preregistration** was added at the first use of the form: the plan of a study, written before the study is conducted, fitted none of the other natures.
 - **Workshop** was set aside: a workshop is an event, whose materials are kept in a repository of their own.
-- **Dataset, Software, Report, Teaching** were set aside until a team produces them outside its code repositories.
+- **Report** was added for a manuscript that is neither published nor deposited: a master's memoir, a review or an internship report. A separate nature for the memoir was first adopted, then merged into this one.
+- **Dataset, Software, Teaching** were set aside until a team produces them outside its code repositories.
 
 ### Elements set aside
 
