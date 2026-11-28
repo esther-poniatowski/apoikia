@@ -42,7 +42,7 @@ A new GitHub Project is private: only the members of the organization see it.
 3. Under *Starts on*, select the current day, set the duration to 7 days, and select **Save**. The interface accepts no earlier date.
 4. From the menu **…** of the GitHub Project, under **Settings**, select the field `Scheduled`, and change the dates of the first week so that it ends on the day of the next meeting. Change the dates of the following weeks so that each starts the day after a meeting, and select **Save changes**.
 
-**Collecting the entries.** Each form adds its entries to the GitHub Project, through its key `projects`, which holds the name of the organization and the number of the GitHub Project (the last segment of its address). The repository also holds the entries of the [project tracking](../../../project-tracking/docs/administration/setup.md), which go to another GitHub Project in the same way.
+**Collecting the entries.** Each form adds its entries to the GitHub Project, through its key `projects`, which holds the name of the organization and the number of the GitHub Project (the last segment of its address). The repository also holds the entries of the [productions](../../../productions/docs/administration/setup.md), which go to another GitHub Project in the same way.
 
 1. In each form of the meetings, check the line `projects: ["{{ org_login }}/{{ team_workspace.meetings.project_number }}"]`.
 2. Open the menu **…** at the top right of the GitHub Project, and select **Settings**, then **Manage access**. Set the base role of the members of the organization to *Write*: a form adds an entry to a GitHub Project only when the author of the entry holds this role.

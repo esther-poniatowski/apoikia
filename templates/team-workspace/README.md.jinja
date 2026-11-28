@@ -12,8 +12,8 @@ The repository offers four functionalities:
 	- each member posts the logistics matters to raise, the updates and the subjects to present before the weekly meeting;
 	- the agenda is built from these contributions, and displayed during the meeting on a private dashboard.
 - **[Project tracking](https://github.com/orgs/{{ org_login }}/projects/{{ team_workspace.tracking.project_number }}):**
-	- each research project of the team is tracked, with the goals that it aims to reach;
-	- all the tracks appear on a common time axis.
+	- each research project has its own repository, in which its goals are posted;
+	- the goals of all the research projects appear on a common time axis.
 - **[Productions](https://github.com/orgs/{{ org_login }}/projects/{{ team_workspace.productions.project_number }}):**
 	- each talk, poster, abstract, article, thesis or memoir produced by members is recorded;
 	- each record states where the file is found, and the research project from which it arises.
@@ -23,7 +23,7 @@ The repository offers four functionalities:
 
 These functionalities rely on the following tools of GitHub:
 
-- **Issues:** a contribution to the meetings or to the project tracking is specified by a *GitHub issue*: each is a page with a title, a text and a thread of comments, created by filling the form of the corresponding kind;
+- **Issues:** a contribution to the meetings or to the productions is specified by a *GitHub issue* of this repository, and a goal by an issue of the repository of its research project: each is a page with a title, a text and a thread of comments, created by filling the form of the corresponding kind;
 - **Projects:** the issues of the meetings, of the project tracking and of the productions are gathered in three *GitHub Projects*: each is a workspace in which the entries can be viewed and organized, listed in the tab [Projects](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/projects) of the repository;
 - **Discussions:** an exchange outside the meetings is a *GitHub discussion*: each is a thread of the tab [Discussions](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/discussions), placed in a category.
 
@@ -38,8 +38,8 @@ Each need is achieved in one place in this repository:
 | Raising a practical or organizational matter at a meeting | Entry of the meetings | Form [Meeting: Logistics](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=meeting-logistics.yml) |
 | Sharing recent work or news at a meeting | Entry of the meetings | Form [Meeting: Update](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=meeting-update.yml) |
 | Proposing a subject to present | Entry of the meetings | Form [Meeting: Presentation](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=meeting-presentation.yml) |
-| Declaring a research project | Track | Form [Project: Track](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=project-track.yml) |
-| Stating a result that a research project aims to reach | Goal | **Create sub-issue**, on the page of the track |
+| Starting a research project | Repository of the project | **Use this template**, on the page of [`template-repository`](https://github.com/{{ org_login }}/template-repository) |
+| Stating a result that a research project aims to reach | Goal | Form *Goal*, in the repository of the research project |
 | Recording a talk, a poster, an abstract, an article, a thesis or a memoir | Production | Form [Production](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/issues/new?template=production.yml) |
 | Answering an entry, recording a decision or a task | Comment | Comment box of the entry |
 | Asking a question that calls for no decision, on a method, a tool or a resource | Discussion | Tab [Discussions](https://github.com/{{ org_login }}/{{ team_workspace.repository }}/discussions), category *Q&A* |

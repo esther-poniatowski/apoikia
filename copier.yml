@@ -110,7 +110,7 @@ languages:
 
 team_workspace:
   type: yaml
-  when: "{{ template in ['team-workspace', 'github-private'] }}"
+  when: "{{ template in ['github', 'team-workspace', 'github-private'] }}"
   help: Workspace of the team, as a YAML mapping (see `team_workspace` in examples/spec.example.yml)
   default:
     repository: team-workspace
