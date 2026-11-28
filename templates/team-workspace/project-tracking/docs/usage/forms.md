@@ -33,7 +33,7 @@ The nature states the kind of work of the project. Several natures may be select
 
 ### Aim
 
-The aim states what the project seeks to establish or to produce, and by which approach, in a few sentences. It describes the direction of the whole project; the dated results are posted separately, as [goals](tracking.md#entries).
+The aim states what the project seeks to establish or to produce, and by which approach, in a few sentences that start with a verb. It describes the direction of the whole project; the dated results are posted separately, as [goals](tracking.md#entries).
 
 ### Keywords
 
@@ -61,7 +61,7 @@ The resources are links to the material of the project, one per line: the reposi
 | ----- | ------ |
 | Title | The chemical basis of morphogenesis |
 | Nature | Theoretical, Computational |
-| Aim | To explain how patterns arise in a developing organism, by a model of substances that react and diffuse, and by its numerical simulation. |
+| Aim | Explain how patterns arise in a developing organism, by a model of substances that react and diffuse, and by its numerical simulation. |
 | Keywords | pattern formation, reaction and diffusion |
 | Assignees | Alan Turing |
 | Lead | Alan Turing |
