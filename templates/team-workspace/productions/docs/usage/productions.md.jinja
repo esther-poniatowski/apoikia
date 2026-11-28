@@ -20,7 +20,7 @@ The entry is then closed automatically: a production is a record, and calls for 
 | Title | Yes | Title of the production |
 | [Nature](#nature) | Yes | Kind of production |
 | Date | Yes | Date of the talk, of the presentation, of the publication or of the defence, written as year, month and day |
-| Venue | No | Conference, journal or institution in which the production was presented or published |
+| [Venue](#venue) | No | Conference, journal or institution in which the production was presented or published |
 | [Authors](#authors) | Yes | All the authors, in the order of the production |
 | [Project](#project) | No | Research project from which the production arises |
 | [Description](#description) | No | Abstract or summary |
@@ -41,6 +41,16 @@ The entry is then closed automatically: a production is a record, and calls for 
 | Report | Manuscript that is neither published nor deposited, such as a master's memoir, a review or an internship report |
 
 A preprint and the article that follows it are two productions, each with its own date and its own link.
+
+### Venue
+
+The venue names the conference, the journal or the institution in which the production was presented or published. Its name may carry the link to its official page, written as the label between square brackets and the address between parentheses:
+
+```markdown
+[Name of the conference](https://...), institution
+```
+
+The GitHub Project shows the venue without its link, in the column `Venue`.
 
 ### Authors
 
@@ -65,7 +75,7 @@ The field designates the place where the production is found, following the [con
 
 ## Retrieving a production
 
-The GitHub Project [Productions](https://github.com/orgs/{{ org_login }}/projects/{{ team_workspace.productions.project_number }}) lists the productions, grouped by nature and sorted by date. Typing words of a title in the filter bar of the view narrows the list, and `assignee:` followed by the name of an account keeps the productions assigned to one member.
+The GitHub Project [Productions](https://github.com/orgs/{{ org_login }}/projects/{{ team_workspace.productions.project_number }}) lists the productions, grouped by nature and sorted by date. Typing words of a title in the filter bar of the view narrows the list. The filter `assignee:` followed by the name of an account keeps the productions assigned to one member, and the filter `venue:` followed by words of a venue, between quotation marks, keeps the productions of that venue.
 
 The productions of an author who is not assigned are found in the tab **Issues** of the repository, whose search also reads the text of the entries: the filter `is:closed type:Production` followed by the name of the author, between quotation marks.
 

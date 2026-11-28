@@ -34,22 +34,11 @@ body:
     attributes:
       label: Keywords
       description: "Terms that characterize the subject, separated by commas."
-  - type: input
-    id: follow-up
-    attributes:
-      label: Follow-up
-      description: "Number of the earlier presentation that this one continues, written as `#12`, so that GitHub links the two entries."
-      placeholder: "#12"
-  - type: input
-    id: deadline
-    attributes:
-      label: Deadline
-      description: "Date before which the presentation must take place, written as YYYY-MM-DD."
-      placeholder: "2026-12-04"
   - type: textarea
     id: links
     attributes:
       label: Links
-      description: "Slides, and material to read before the meeting, one per line, each as a link with a label. A file dropped here becomes a link. The slides may be added later, by editing the entry."
+      description: "Slides, and material to read before the meeting, one per line, each as a link with a label. A file dropped here becomes a link. The slides may be added later, by editing the entry. An earlier presentation that this one continues is designated as `- Follow-up of: #12`."
       placeholder: |
         - [Label](https://...)
+        - Follow-up of: #12

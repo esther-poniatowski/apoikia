@@ -4,7 +4,7 @@ This document explains the fields of the forms, for the member who posts an entr
 
 ## Logistics
 
-A logistics entry raises a practical or organizational matter. Its form asks what the entry expects, from whom, on what matter, and by when:
+A logistics entry raises a practical or organizational matter. Its form asks what the entry expects, from whom, and on what matter:
 
 | Field | Required | Content |
 | ----- | :------: | ------- |
@@ -13,8 +13,8 @@ A logistics entry raises a practical or organizational matter. Its form asks wha
 | [Subject](#subject) | No | Domain of the matter |
 | [Addressees](#addressees) | No | Members concerned, when the entry does not concern the whole team; set with the *Assignees*, outside the form |
 | [Description](#description) | Yes | The matter itself, with the decision or the solution proposed, if any |
-| [Deadline](#deadline) | No | Date by which the matter must be settled |
 | [Links](#links) | No | Documents concerned by the matter |
+| [Deadline](#deadline) | No | Date by which the matter must be settled; set in the GitHub Project, outside the form |
 
 ### Purpose
 
@@ -63,9 +63,9 @@ For an entry to inform, the description is the announcement.
 
 ### Deadline
 
-The deadline is the date by which the matter must be settled, written as year, month and day, for instance `2026-12-04`. The organizer relies on it to assign the entry to a meeting held before that date.
+The deadline is the date by which the matter must be settled. The organizer relies on it to assign the entry to a meeting held before that date.
 
-The field is left empty when the matter has no time constraint.
+The form holds no field for it, since most entries have no time constraint. Once the entry is posted, its author sets the date on the page of the entry: in the panel *Projects*, at the right, the field `Deadline` of the GitHub Project *Team meetings* opens a calendar.
 
 ### Example
 
@@ -76,7 +76,8 @@ The field is left empty when the matter has no time constraint.
 | Subject | Events |
 | Assignees | William James, Alan Turing |
 | Description | The registration closes on 4 December, and the budget covers three members. Proposal: the members presenting a poster attend. |
-| Deadline | `2026-12-04` |
+| Links | *(empty)* |
+| Deadline | 4 December 2026, set after the posting |
 
 ## Presentation
 
@@ -89,9 +90,8 @@ A presentation entry proposes a subject to present to the team. Its form asks wh
 | [Presenter](#presenter) | No | Member who presents, when different from the author; set with the *Assignees*, outside the form |
 | [Description](#description-1) | Yes | Summary of the content |
 | [Keywords](#keywords) | No | Terms that characterize the subject |
-| [Follow-up](#follow-up) | No | Earlier presentation that this one continues |
-| [Deadline](#deadline-1) | No | Date before which the presentation must take place |
-| [Links](#links) | No | Slides, and material to read before the meeting |
+| [Links](#links) | No | Slides, material to read before the meeting, and [earlier presentation](#follow-up) that this one continues |
+| [Deadline](#deadline-1) | No | Date before which the presentation must take place; set in the GitHub Project, outside the form |
 
 The form asks for no duration: the presentations of a meeting share the time of their [part of the meeting](process.md#holding-the-meeting), to which each presenter adapts.
 
@@ -121,11 +121,11 @@ The keywords are the terms that characterize the subject, separated by commas. T
 
 ### Follow-up
 
-The follow-up designates the earlier presentation that this one continues, by the number of its entry, written as `#12`. GitHub turns the number into a link, and mentions the new entry on the page of the earlier one.
+A presentation that continues an earlier one designates it in the field [Links](#links), by a line that states the direction of the relation: `- Follow-up of: #12` reads "this presentation is the follow-up of the presentation #12". GitHub turns the number into a link, and mentions the new entry on the page of the earlier one.
 
 ### Deadline
 
-The deadline is the date before which the presentation must take place, written as year, month and day. It applies, for instance, to a rehearsal held before a conference.
+The deadline is the date before which the presentation must take place. It applies, for instance, to a rehearsal held before a conference. It is set as the [deadline of a logistics entry](#deadline), on the page of the entry.
 
 ### Example
 
@@ -136,9 +136,7 @@ The deadline is the date before which the presentation must take place, written 
 | Assignees | Marie Curie |
 | Description | Review of the published measurements of the rays of uranium, and of the electrical method that compares the activity of different compounds. Question: which compounds should the team measure next? |
 | Keywords | radioactivity, measurement |
-| Follow-up | `#12` |
-| Deadline | *(empty)* |
-| Links | `- [Slides](https://github.com/...)` |
+| Links | `- [Slides](https://github.com/...)`<br>`- Follow-up of: #12` |
 
 ## Update
 
@@ -200,7 +198,9 @@ The field *Links* is the last field of every form of the organization, and the s
 - [Article discussed](https://doi.org/...)
 ```
 
-A line is written as a dash, the label between square brackets, and the address between parentheses. Another entry is designated by its reference instead, preceded by its role, as in `- Production: #19`.
+A line is written as a dash, the label between square brackets, and the address between parentheses. Another entry is designated by its reference instead, preceded by its relation to the entry, as in `- Production: #19` or `- Follow-up of: #12`.
+
+The field concerns the resources of the entry. A name stated in another field may carry the link to its official page, as the venue of a production.
 
 **Files.** A file, for instance a PDF, is dragged into the field: GitHub stores the file with the entry, and inserts its link, whose label is then adjusted. A file too large to be attached is stored on a storage of the institution, and its address is given as a link.
 
@@ -211,7 +211,7 @@ The content of the field depends on the kind of entry:
 | Entry | Content of the field *Links* |
 | ----- | ---------------------------- |
 | Logistics | Documents concerned by the matter |
-| Presentation | Slides, added at the latest the day after the meeting, and material to read before the meeting |
+| Presentation | Slides, added at the latest the day after the meeting, material to read before the meeting, and earlier presentation that this one continues |
 | Update | Result or announcement that the update reports |
 | [Production](../../../productions/docs/usage/productions.md) | DOI or address of the archive that holds the production, or the file itself |
 | [Goal](../../../project-tracking/docs/usage/forms.md) | Production or other evidence that the goal is reached |

@@ -50,12 +50,13 @@ A new GitHub Project is private: only the members of the organization see it.
 
 **Leaving the field `Status` aside.** The [state of an entry](../usage/project.md#states) follows from the field `Scheduled` and from the closing of the entry, so that the process relies on no value of the field `Status`, present in every GitHub Project. Its two built-in workflows stay enabled: *Item added to project* sets `Proposed`, and *Item closed* sets `Done`. The field shows neither the assignment to a meeting nor a cancellation; in each view, its column is hidden from the menu of its header, with **Hide field**.
 
-**Adding the fields filled from the forms.** A view shows, filters and groups the entries by a field of the GitHub Project only, and a form cannot fill such a field. The workflow `.github/workflows/project-fields.yml` of the repository therefore copies some answers of the forms to these fields, each time an entry is posted or edited. Add these fields to the Project:
+**Adding the fields.** A view shows, filters and groups the entries by a field of the GitHub Project only, and a form cannot fill such a field. The workflow `.github/workflows/project-fields.yml` of the repository therefore copies some answers of the forms to these fields, each time an entry is posted or edited. Add this field to the Project:
 
 | Field | Type | Options |
 | ----- | ---- | ------- |
 | `Nature` | Single select | The natures of a [presentation](../usage/forms.md#nature) and of an [update](../usage/forms.md#nature-1), and the [purposes](../usage/forms.md#purpose) of a logistics entry |
-| `Deadline` | Date | None |
+
+Add also a field `Deadline`, of type *Date*, which the members set by hand: no form fills it.
 
 The options of a field carry the same names as those of the form: the workflow reports a warning in its log for an answer that matches no option.
 
