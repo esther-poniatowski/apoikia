@@ -4,11 +4,11 @@ index: "[[docs/reference/_index]]"
 
 # GitHub REST API
 
-The organization specification is applied through the GitHub REST API. The API is versioned by date, through the header `X-GitHub-Api-Version`; `gh api` sends a supported version by default. The entries below were verified on 2026-11-14 against the documentation pages linked in each section.
+The organization specification is applied through the GitHub REST API. The API is versioned by date, through the header `X-GitHub-Api-Version`. The command `gh api` sends a supported version by default. The entries below were verified on 2026-11-14 against the documentation pages linked in each section.
 
 ## Custom properties
 
-Source: [REST API endpoints for custom properties](https://docs.github.com/en/rest/orgs/custom-properties); interface: [Managing custom properties for repositories in your organization](https://docs.github.com/en/organizations/managing-organization-settings/managing-custom-properties-for-repositories-in-your-organization).
+Source: [REST API endpoints for custom properties](https://docs.github.com/en/rest/orgs/custom-properties). Interface: [Managing custom properties for repositories in your organization](https://docs.github.com/en/organizations/managing-organization-settings/managing-custom-properties-for-repositories-in-your-organization).
 
 | Operation | Endpoint |
 |---|---|
@@ -25,16 +25,16 @@ Fields of a definition:
 
 | Field | Type | Values |
 |---|---|---|
-| `property_name` | string | Required in the batch body; taken from the path in `PUT` |
+| `property_name` | string | Required in the batch body, but taken from the path in `PUT` |
 | `value_type` | string, required | `string`, `single_select`, `multi_select`, `true_false`, `url` |
 | `required` | boolean | |
 | `default_value` | string, array or null | |
 | `description` | string or null | |
-| `allowed_values` | array of strings or null | Ordered; at most 200 values |
+| `allowed_values` | array of strings or null | Ordered, with at most 200 values |
 | `values_editable_by` | string or null | `org_actors`, `org_and_repo_actors` |
 | `require_explicit_values` | boolean | Whether a value must be set explicitly |
 
-The batch endpoint replaces each definition entirely: an omitted optional field returns to its default. Defining properties requires an organization owner, or the fine-grained permission `custom_properties_org_definitions_manager`; a fine-grained token needs the organization permission "Custom properties" (admin).
+The batch endpoint replaces each definition entirely: an omitted optional field returns to its default. Defining properties requires an organization owner, or the fine-grained permission `custom_properties_org_definitions_manager`. In addition, a fine-grained token needs the organization permission "Custom properties" (admin).
 
 ## Teams
 

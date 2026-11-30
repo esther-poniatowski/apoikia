@@ -11,7 +11,7 @@ purpose: "checks the fields of the goal form against reference frameworks, and f
 
 ## Audit state
 
-This audit assesses the fields of the form *Goal* of the planning repository, which posts a result aimed at by a research project in the [project tracking](../_decisions/team-timeline-structure.md). The audit was conducted on 25 November 2026. Its fields were adopted without a prior selection by the person responsible, and remain open to revision. Since 28 November 2026, the form is published as a form of the organization and a goal is posted in the repository of its research project; the track of a goal is that repository, and no longer a parent issue.
+This audit assesses the fields of the form *Goal* of the planning repository, which posts a result aimed at by a research project in the [project tracking](../_decisions/team-timeline-structure.md). The audit was conducted on 25 November 2026. Since its fields were adopted without a prior selection by the person responsible, they remain open to revision. Since 28 November 2026, the form is published as a form of the organization, and a goal is posted in the repository of its research project. Therefore, the track of a goal is that repository, and no longer a parent issue.
 
 The audit applies the criteria of the [audit of the logistics form](team-meetings-logistics-form.md): effort, convention, and no duplication. Effort weighs more here than for a [track](project-tracking-track-form.md): a project has many goals, each to post in a few seconds.
 
@@ -38,7 +38,7 @@ The elements of each framework are cited from general knowledge. They were not c
 | Person in charge | | | | ✓ | |
 | Dependency on another item | | | ✓ | | |
 
-Every framework states the result and what shows it is reached; those that plan over time add a date.
+Every framework states the result and what shows it is reached. In addition, the frameworks that plan over time add a date.
 
 ## Adopted fields
 
@@ -71,7 +71,7 @@ Outside the form:
 
 ### Description
 
-The statement and the criterion of completion are merged into one optional field. A title such as "Submit the article" carries both; a separate required criterion would add effort to most goals without adding information.
+The statement and the criterion of completion are merged into one optional field. Indeed, a title such as "Submit the article" carries both. Therefore, a separate required criterion would add effort to most goals without adding information.
 
 ## Elements excluded
 
@@ -80,14 +80,14 @@ The statement and the criterion of completion are merged into one optional field
 | Dates | Fields of the GitHub Project |
 | Reference to the track, as a text field | A text does not create the relation of sub-issue to parent |
 | Dependency | GitHub records it as a relation between entries, outside the form |
-| Measurable indicator | Suited to management objectives; a research result is reached or not |
+| Measurable indicator | Suited to management objectives, whereas a research result is either reached or not |
 | Keywords | Carried by the track |
 
 ## Application
 
 | Location | Change |
 | --- | --- |
-| `templates/team-workspace/{{ forms_dir }}/project-goal.yml.jinja` | The adopted fields; key `projects` naming the GitHub Project |
+| `templates/team-workspace/{{ forms_dir }}/project-goal.yml.jinja` | The adopted fields, and the key `projects` naming the GitHub Project |
 | `templates/team-workspace/project-tracking/docs/usage/forms.md.jinja` | Section on the form |
 
 ## Open points

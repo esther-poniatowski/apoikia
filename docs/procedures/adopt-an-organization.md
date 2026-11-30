@@ -4,7 +4,7 @@ index: "[[docs/procedures/_index]]"
 
 # Adopting an organization
 
-The procedure derives the instances of an organization from apoikia. The commands run in the conda environment `apoikia`, from a folder that holds the clones of the administration repositories of the organization; the research repositories need no clone. The clones of `.github` and `.github-private` are named `github` and `github-private`, without the leading dot, so that they stay visible in a file browser:
+The procedure derives the instances of an organization from apoikia. The commands run in the conda environment `apoikia`, from a folder that holds the clones of the administration repositories of the organization, whereas the research repositories do not need a clone. The clones of the repositories `.github` and `.github-private` are named `github` and `github-private`, without the leading dot, so that they stay visible in a file browser:
 
 ```bash
 gh repo clone <login>/.github github
@@ -27,11 +27,11 @@ Render the template into the clone `github` (create the repository `.github` as 
 copier copy --data-file github-private/admin/spec.yml --data template=github gh:esther-poniatowski/apoikia github
 ```
 
-An existing `profile/README.md` is kept. For any other file that already exists, Copier asks before overwriting it. Before rendering over an existing `CONTRIBUTING.md`, move the decisions it states (data storage, maintainer, licenses, contact) into the corresponding keys of `spec.yml`. Each key left empty renders a TODO comment in place of its decision. Review the diff in the clone, then commit and push it.
+An existing home page (`profile/README.md`) is kept. For any other file that already exists, Copier asks before overwriting it. Before rendering over existing contribution guidelines (`CONTRIBUTING.md`), move the decisions they state (data storage, maintainer, licenses, contact) into the corresponding keys of the specification (`spec.yml`). Each key left empty renders a TODO comment in place of its decision. Review the diff in the clone, then commit and push it.
 
 ## 3. Allow the reusable workflows
 
-When the Actions policy of the organization restricts actions, add the pattern of apoikia to the allowed patterns (Organization settings → Actions → General). The pattern is declared in `actions.patterns_allowed` of `spec.yml`.
+When the Actions policy of the organization restricts actions, add the pattern of apoikia to the allowed patterns (Organization settings → Actions → General). The pattern is declared in the key `actions.patterns_allowed` of the specification.
 
 ## 4. Apply the settings
 
@@ -42,7 +42,7 @@ apoikia plan github-private/admin/spec.yml
 apoikia apply github-private/admin/spec.yml
 ```
 
-The command applies `settings` and `teams`. The other sections (`actions`, `labels`) are not applied yet (see [TODO](../../TODO.md)); until then, apply them by hand from `spec.yml`.
+The command applies `settings` and `teams`. However, the command does not apply the other sections (`actions`, `labels`) yet (see [TODO](../../TODO.md)). Until then, apply them by hand from the specification.
 
 ## 5. Render the planning repository
 

@@ -55,4 +55,4 @@ The [documentation](docs/_index.md) separates three concerns:
 
 ## Requirements
 
-Rendering, validation and the command run in the conda environment `apoikia`, created from the clone with `conda env create -f environment.yml`. The environment provides Python 3.12, [Copier](https://copier.readthedocs.io/) (9.4 or later), [check-jsonschema](https://check-jsonschema.readthedocs.io/), and the command `apoikia` installed from the clone with its development tools (`pytest`, `ruff`). The command uses the [GitHub CLI](https://cli.github.com/) (`gh`) for authentication, which is installed apart.
+Rendering, validation and the command run in the conda environment `apoikia`, created from the clone with the command `conda env create -f environment.yml`. The environment provides Python 3.12, [Copier](https://copier.readthedocs.io/) (9.4 or later), [check-jsonschema](https://check-jsonschema.readthedocs.io/), and the command `apoikia` installed from the clone with its development tools (`pytest`, `ruff`). The command uses the [GitHub CLI](https://cli.github.com/) (`gh`) for authentication, which is installed apart.

@@ -78,7 +78,7 @@ The purposes are distinguished by what the author obtains from the meeting:
 
 | Purpose | Expectation from the addressees | Result |
 | --- | --- | --- |
-| Inform | No answer; questions of clarification only | The addressees are informed |
+| Inform | No answer, except questions of clarification | The addressees are informed |
 | Discuss | Opinions on an open question | The author collects the opinions, and decides alone or posts a later entry to decide |
 | Decide | A decision of the team during the meeting | The decision is recorded in the comments of the entry |
 | Solve | A solution to a problem that the author cannot solve alone | The solution is recorded in the comments, and a member takes charge of it through an action |
@@ -95,7 +95,7 @@ The members concerned by an entry are designated with the *Assignees* of GitHub,
 
 Two conventions follow. For a logistics entry, an assignee is a member concerned, whereas the usual meaning is a member in charge. An entry without assignee concerns the whole team. Assigning requires the role *Triage* on the repository, which the setup grants to the members.
 
-A field of free text with mentions was first adopted, then replaced. GitHub does not offer a mention designating every member of a repository, such as `@all`; presetting the mention of a team of the organization was considered for that field, and rejected.
+A field of free text with mentions was first adopted, then replaced. Indeed, GitHub does not offer a mention designating every member of a repository, such as `@all`. Presetting the mention of a team of the organization was considered for that field, and rejected.
 
 ### Subject
 
@@ -110,7 +110,7 @@ Labels describing the follow-up of an entry (decision taken, entry carried over,
 | Element | Reason |
 | --- | --- |
 | Proposal as a separate field | First adopted, then merged into the description: one text area is faster to fill, and the proposal applies to two purposes only. |
-| Alternatives considered | Belongs in the description when relevant; a dedicated field would mostly stay empty. |
+| Alternatives considered | Belongs in the description when relevant, since a dedicated field would mostly stay empty. |
 | Root cause, driver | Formalisms of the Entrepreneurial Operating System and of sociocracy, disproportionate for logistics. |
 | Decision roles (approver, contributors) | The team decides collectively during the meeting. |
 | Priority | Redundant with the deadline, and subjective. |
@@ -126,13 +126,13 @@ Labels describing the follow-up of an entry (decision taken, entry carried over,
 
 | Location | Change |
 | --- | --- |
-| `templates/team-workspace/{{ forms_dir }}/meeting-logistics.yml.jinja` | The adopted fields, in the order purpose, subject, description, links; the deadline, first a field of the form, is set in the date field `Deadline` of the GitHub Project since 28 November 2026 ([location of the links](../_decisions/entry-links.md)) |
-| `src/apoikia/meetingboard/` | Reading of the new fields; the part "Logistics" becomes one step showing all the entries assigned to the meeting, with one timer |
+| `templates/team-workspace/{{ forms_dir }}/meeting-logistics.yml.jinja` | The adopted fields, in the order purpose, subject, description, links. Since 28 November 2026, the deadline, first a field of the form, is set in the date field `Deadline` of the GitHub Project ([location of the links](../_decisions/entry-links.md)) |
+| `src/apoikia/meetingboard/` | Reading of the new fields. In addition, the part "Logistics" becomes one step showing all the entries assigned to the meeting, with one timer |
 | `templates/team-workspace/team-meetings/config.toml.jinja` | Key `purpose` under `[fields]`, replacing `outcome` |
-| `templates/team-workspace/team-meetings/docs/usage/forms.md`, `process.md.jinja` | Table of the purposes; one duration for the whole part |
+| `templates/team-workspace/team-meetings/docs/usage/forms.md`, `process.md.jinja` | Table of the purposes, one duration for the whole part |
 
 The checks passed after the changes: the unit tests, and a run of both views in a browser with the sample data.
 
 ## Open points
 
-- The notification of the addressees by a mention written in a field of a form is expected, since the answers of a form become the Markdown text of the entry; it remains to verify on the first entry.
+- The notification of the addressees by a mention written in a field of a form is expected, since the answers of a form become the Markdown text of the entry. However, it remains to verify on the first entry.

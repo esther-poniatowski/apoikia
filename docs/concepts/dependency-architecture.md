@@ -4,20 +4,20 @@ index: "[[docs/concepts/_index]]"
 
 # Dependency architecture
 
-Projects depend on shared libraries, never the reverse, and never on each other. The dependency graph is acyclic, and the more stable components (the libraries) sit at its sinks.
+Research projects depend on shared libraries, never the reverse, and never on each other. The dependency graph is acyclic, and the more stable components (the libraries) sit at its sinks.
 
 ## Extraction of a library
 
 Code duplicated in two or three projects is extracted into a tool repository, by a pull request that adds tests and documentation. The maintainers of the library review the extraction, which keeps the assumptions specific to one project out of the shared code.
 
-A library exposes a narrow, documented public interface; internal modules are marked as such (`_module` in Python, `+internal` in MATLAB). Semantic versioning signals the breaking changes to the projects that consume it.
+A library exposes a narrow, documented public interface, whereas its internal modules are marked as such (`_module` in Python, `+internal` in MATLAB). Semantic versioning signals the breaking changes to the projects that consume it.
 
 ## Distribution
 
 | Language | Mechanism | Fallback |
 |---|---|---|
 | Python | Installable package, released on PyPI or installed from a tag (`pip install git+https://github.com/<org>/<lib>@v1.2.0`) | Private package index when confidentiality is required |
-| MATLAB | Toolbox (`.mltbx`) attached to a release | `git subtree`; submodules are avoided, since their detached states confuse occasional users |
+| MATLAB | Toolbox (`.mltbx`) attached to a release | `git subtree`, since the detached states of submodules confuse occasional users |
 
 Copies of library code inside projects are excluded: a fix in the library would not reach them.
 

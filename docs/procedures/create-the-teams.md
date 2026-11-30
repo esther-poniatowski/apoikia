@@ -4,11 +4,11 @@ index: "[[docs/procedures/_index]]"
 
 # Creating the teams
 
-The procedure makes every access to a repository pass through a team, following the [access model](../concepts/access-model.md). Settings and teams are declared in `spec.yml` of the administration repository, reviewed by pull request, and applied with the [apoikia command](../reference/apoikia-cli.md); the organization is never changed by hand for what the specification declares.
+The procedure makes every access to a repository pass through a team, following the [access model](../concepts/access-model.md). Settings and teams are declared in the specification (`spec.yml`) of the administration repository, reviewed by pull request, and applied with the [apoikia command](../reference/apoikia-cli.md). Therefore, the organization is never changed by hand for what the specification declares.
 
 ## 1. Declare the settings
 
-In `spec.yml`:
+In the specification:
 
 ```yaml
 settings:
@@ -24,7 +24,7 @@ Two member privileges are not exposed by the REST API, and are set by hand: Orga
 
 ## 2. Declare the teams
 
-Population teams (`staff`, `phd`, `interns`, `alumni`) are flat, and each member belongs to exactly one of them; functional teams (`infra`, `website-maintainers`) combine with them. A team declaring `maintainers` or `members` has its memberships managed: every login it omits is reported for removal.
+Population teams (`staff`, `phd`, `interns`, `alumni`) are flat, and each member belongs to exactly one of them. In contrast, functional teams (`infra`, `website-maintainers`) combine with them. A team declaring `maintainers` or `members` has its memberships managed: every login it omits is reported for removal.
 
 ```yaml
 teams:
@@ -49,13 +49,13 @@ apoikia plan spec.yml          # differences, without writing
 apoikia apply spec.yml         # applies after confirmation, then verifies
 ```
 
-GitHub adds the account that creates a team as its maintainer. After teams are created, the verification lists that account in each team that does not declare it; `apoikia apply spec.yml --prune` removes it, together with every other undeclared team or membership listed as `[prune]`.
+GitHub adds the account that creates a team as its maintainer. Therefore, after teams are created, the verification lists that account in each team that does not declare it. The command `apoikia apply spec.yml --prune` removes it, together with every other undeclared team or membership listed as `[prune]`.
 
 Logins that are not yet members of the organization receive an invitation.
 
 ## 4. Grant access to repositories
 
-Access to repositories is not declared in the specification yet (see [TODO](../../TODO.md)); it is granted to teams only, by hand. The API names the roles `pull`, `triage`, `push`, `maintain` and `admin`:
+Since access to repositories is not declared in the specification yet (see [TODO](../../TODO.md)), it is granted by hand, to teams only. The API names the roles `pull`, `triage`, `push`, `maintain` and `admin`:
 
 ```bash
 gh api --method PUT /orgs/<org>/teams/proj-x/repos/<org>/<repo> -f permission=push

@@ -15,7 +15,7 @@ For each candidate property, name the ruleset, report or automation that reads i
 For each single-select property:
 
 1. Enumerate the values from the repositories that exist and those expected.
-2. Check that the values are mutually exclusive and collectively exhaustive; add the sentinel `unclassified` as default, and a residual value where needed.
+2. Check that the values are mutually exclusive and collectively exhaustive. Then add the sentinel `unclassified` as default, and a residual value where needed.
 3. Merge two values when no rule or report treats them differently.
 4. Write a one-line definition for each value, and the rule that resolves overlaps.
 5. Align the values of `type` with the prefixes of repository names.
@@ -26,7 +26,7 @@ For each single-select property:
 2. Cluster them, and keep one canonical term per cluster, spelled as GitHub spells it when the topic already exists.
 3. Separate domains from methods and applications.
 4. Record the rejected aliases next to each canonical term.
-5. Declare the vocabulary in `topics` of `spec.yml`.
+5. Declare the vocabulary in the key `topics` of the specification (`spec.yml`).
 
 ## 4. Record and approve
 
@@ -36,7 +36,7 @@ The definitions are recorded in the administration repository of the organizatio
 
 In the interface: Organization settings → Repository → Custom properties → New property.
 
-Through the API, one call per property; the definition is sent as JSON, since it contains arrays:
+Through the API, one call per property. Since the definition contains arrays, it is sent as JSON:
 
 ```bash
 gh api --method PUT /orgs/<org>/properties/schema/type --input - <<'JSON'
@@ -52,7 +52,7 @@ gh api --method PUT /orgs/<org>/properties/schema/type --input - <<'JSON'
 JSON
 ```
 
-The batch endpoint (`PATCH /orgs/<org>/properties/schema`) replaces each definition it receives entirely: an omitted optional field returns to its default (for instance `values_editable_by` returns to `org_actors`). Each call therefore sends complete definitions. Field names and endpoints are listed in [GitHub REST API](../reference/github-rest-api.md).
+The batch endpoint (`PATCH /orgs/<org>/properties/schema`) replaces each definition it receives entirely: an omitted optional field returns to its default (for instance `values_editable_by` returns to `org_actors`). Therefore, each call sends complete definitions. Field names and endpoints are listed in [GitHub REST API](../reference/github-rest-api.md).
 
 ## 6. Set the values
 

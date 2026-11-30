@@ -33,10 +33,10 @@ A child team inherits every repository permission of its parent. Two rules follo
 
 ## Team maintainers and repository maintainers
 
-A *team maintainer* manages the membership of a team; the repository role *Maintain* manages a repository. The two notions are unrelated. Membership stays under the control of the owners until it is managed through pull requests on the organization specification.
+A *team maintainer* manages the membership of a team, whereas the repository role *Maintain* manages a repository. The two notions are unrelated. Membership stays under the control of the owners until it is managed through pull requests on the organization specification.
 
 ## Owners and outside collaborators
 
-- Owners: two or three permanent members. A single owner is a single point of failure; more than three dilutes the responsibility.
+- Owners: two or three permanent members. Indeed, a single owner is a single point of failure, whereas more than three owners dilute the responsibility.
 - Outside collaborators: external co-authors receive access to named repositories only, and does not inherit from the organization.
 - Departure: a member leaving the team moves to `alumni` (Read) or becomes an outside collaborator, after the transfer of the repositories created on a personal account.

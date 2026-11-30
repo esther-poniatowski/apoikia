@@ -30,8 +30,8 @@ The design first held a fourth kind of entry, "Action", with its issue type and 
 | Option | Recording | Follow-up |
 | --- | --- | --- |
 | A. Dedicated entry | One entry of type "Action" per task, created from a form, assigned to the member in charge | List of the open actions |
-| B. Dedicated entry above a threshold | As option A, but only for a task to follow at a later meeting; a smaller one stays in a comment | List of the open actions; the smaller tasks are not followed |
-| C. Comment and state | A comment on the entry from which the task arises, naming the member; the entry stays open in the state "In progress" | List of the entries in progress |
+| B. Dedicated entry above a threshold | As option A, but only for a task to follow at a later meeting, whereas a smaller one stays in a comment | List of the open actions, whereas the smaller tasks are not followed |
+| C. Comment and state | A comment on the originating entry, naming the member, so that the entry stays open in the state "In progress" | List of the entries in progress |
 | D. Checklist | A list of boxes to tick in a comment or in the description of the originating entry | None: GitHub neither lists nor filters the boxes of comments |
 | E. Sub-issue | An entry created as a sub-issue of the originating entry | Progress of the sub-issues shown on the parent entry |
 
@@ -67,9 +67,9 @@ The kind of entry "Action" is removed: its issue type is deleted from the organi
 | --- | --- |
 | Organization | Issue type "Action" deleted |
 | `templates/team-workspace/{{ forms_dir }}/` | Form `action.yml` removed |
-| `templates/team-workspace/team-meetings/docs/usage/process.md` | Three kinds of entries; entries in progress reviewed in the part "Logistics"; recording of the tasks |
-| `templates/team-workspace/team-meetings/docs/usage/project.md` | View "In progress"; derivation of the states |
-| `src/apoikia/meetingboard/` | States derived from the meeting and the closing of each entry; entries in progress at the head of the part "Logistics" |
+| `templates/team-workspace/team-meetings/docs/usage/process.md` | Three kinds of entries, entries in progress reviewed in the part "Logistics", recording of the tasks |
+| `templates/team-workspace/team-meetings/docs/usage/project.md` | View "In progress", derivation of the states |
+| `src/apoikia/meetingboard/` | States derived from the meeting and the closing of each entry, entries in progress at the head of the part "Logistics" |
 
 ## Amendment of 27 November 2026
 
@@ -86,11 +86,11 @@ A team asked whether the workflow could be simplified. Two observations followed
 | Done | Closed with the reason "completed" |
 | Cancelled | Closed with the reason "not planned" |
 
-The field `Status` of the GitHub Project is therefore left unused, and its workflows are turned off. The dashboard computes the state of each entry. The GitHub Project keeps three views: a board and a table of the open entries, both arranged by the iteration field, in which the position of an entry shows its state, and a table of the past presentations (`is:closed reason:completed type:Presentation`). One view per state was set aside, as it multiplied the views. Filling `Status` by a scheduled automation was set aside: it requires a dedicated token and a component to maintain, to store a value that is already determined.
+Therefore, the field `Status` of the GitHub Project is left unused, and its workflows are turned off. The dashboard computes the state of each entry. The GitHub Project keeps three views: a board and a table of the open entries, both arranged by the iteration field, in which the position of an entry shows its state, and a table of the past presentations (`is:closed reason:completed type:Presentation`). One view per state was set aside, as it multiplied the views. Filling `Status` by a scheduled automation was set aside, since it requires a dedicated token and a component to maintain, only to store a value that is already determined.
 
 An entry whose task is due later is assigned to the meeting of that date, which defers its review.
 
-The term "commitment", judged unclear by the members, is replaced by "task" in this record and in the guides.
+This record and the guides use the term "task", which the members judged clearer than the term first used.
 
 ## Reassessment
 

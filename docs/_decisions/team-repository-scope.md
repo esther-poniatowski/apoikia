@@ -27,7 +27,7 @@ A private repository holds the entries of the weekly meeting. The [tracking of t
 
 | Option | Description |
 | --- | --- |
-| A. Dedicated repository | A new repository for the tracks and goals; the repository of the meetings unchanged |
+| A. Dedicated repository | A new repository for the tracks and goals, while the repository of the meetings stays unchanged |
 | B. Shared repository | One repository with a broader name, holding both families of entries |
 
 ## Assessment
@@ -37,7 +37,7 @@ A private repository holds the entries of the weekly meeting. The [tracking of t
 | Number of repositories | Two | One |
 | Separation of the GitHub Projects | By the workflow *Auto-add* of each GitHub Project | By the key `projects` of each form |
 | References | Across repositories (`repository#12`) | Within the repository (`#12`) |
-| Cost of the change | None | Renaming; routing of the entries to revise |
+| Cost of the change | None | Renaming, and revision of the routing of the entries |
 
 Option B answers the first criterion, and shortens the references. Its cost lies in the routing: the workflow *Auto-add to project* selects entries by repository, state, label, assignee or reason, and not by issue type, so it cannot separate the two families inside one repository. The separation then relies on the forms: each form names its GitHub Project under the key `projects`, and the workflow *Auto-add* is turned off. This works because blank issues are disabled, so every entry comes from a form. It requires that the members hold the role *Write* on both GitHub Projects.
 
@@ -45,13 +45,13 @@ Renaming is safe: GitHub redirects the former address, and the dashboard reads t
 
 ## Outcome
 
-Option B is adopted: one repository, named `team-workspace`, holds the entries of both GitHub Projects. The entries are routed by the key `projects` of the forms. The name designates a place and its users, and neither the members alone nor a feature of GitHub ([Planning objects](../concepts/planning-objects.md#names)). The template, the local clone and the repository carry this same name; the key `team_workspace.repository` of the specification allows another one, when an organization has a reason to differ.
+Option B is adopted: one repository, named `team-workspace`, holds the entries of both GitHub Projects. The entries are routed by the key `projects` of the forms. The name designates a place and its users, and neither the members alone nor a feature of GitHub ([Planning objects](../concepts/planning-objects.md#names)). The template, the local clone and the repository carry this same name. However, the key `team_workspace.repository` of the specification allows another name, when an organization has a reason to differ.
 
 GitHub Projects belong to the organization, not to a repository. Each one is linked to the repository, so that both appear in its tab *Projects*.
 
 ## Open points
 
-- **Verification of the routing.** A member who is not an owner posts an entry from a form carrying the key `projects`; the entry must be added to the GitHub Project named. If it is not, the fallback keeps *Auto-add* in both GitHub Projects and filters every view by type; the dashboard already ignores the entries of other types.
+- **Verification of the routing.** A member who is not an owner posts an entry from a form carrying the key `projects`, and checks that the entry is added to the GitHub Project named. Otherwise, the fallback keeps *Auto-add* in both GitHub Projects and filters every view by type. This fallback does not affect the dashboard, which already ignores the entries of other types.
 
 ## Consequences
 
@@ -60,5 +60,5 @@ GitHub Projects belong to the organization, not to a repository. Each one is lin
 | Template `team-workspace` | One repository for the meetings, the project tracking and the discussions |
 | Forms of the meetings | Key `projects` naming the GitHub Project of the meetings |
 | GitHub Project of the meetings | Workflow *Auto-add to project* turned off |
-| Both GitHub Projects | Base role *Write* for the members; link to the repository |
+| Both GitHub Projects | Base role *Write* for the members, link to the repository |
 | Specification | Key `team_workspace`, whose member `repository` defaults to `team-workspace` |

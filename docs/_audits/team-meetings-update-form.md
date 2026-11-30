@@ -49,7 +49,7 @@ The former form followed the pattern of Scrum, with four text areas: "Done", "Ne
 | --- | --- |
 | Done, Next, Blocked, Help wanted | Merged into "Description". Four text areas were excessive for a text read in a few seconds. |
 | Blocked, as a text area | Replaced by a checkbox, "Obstacle", which lets the dashboard highlight the update while the difficulty itself is stated in the description. |
-| Preset title | Removed. The title states the news as a headline; the author is recorded by GitHub. |
+| Preset title | Removed. The title states the news as a headline, since GitHub records the author. |
 | — | "Nature" added, to distinguish the kinds of news of the initial brief. |
 
 ## Adopted fields
@@ -85,14 +85,14 @@ A separate text area for the obstacle was first proposed, since every structured
 | Next step, help wanted, as separate fields | Merged into the description |
 | Indicators and colours | Suited to project management, not to research updates |
 | Keywords, follow-up | An update is read once, and not searched afterwards |
-| Field `Scheduled` | An update is shown at the next meeting, then closed; the organizer does not assign it |
+| Field `Scheduled` | An update is shown at the next meeting, then closed. Therefore, the organizer does not assign it |
 
 ## Application
 
 | Location | Change |
 | --- | --- |
 | `templates/team-workspace/{{ forms_dir }}/meeting-update.yml.jinja` | The adopted fields, in the order nature, description, obstacle, links |
-| `src/apoikia/meetingboard/` | Each update shows its title, its nature and its description; an update whose box is ticked is highlighted and shown first |
+| `src/apoikia/meetingboard/` | Each update shows its title, its nature and its description. In addition, an update whose box is ticked is highlighted and shown first |
 | `templates/team-workspace/team-meetings/docs/usage/forms.md` | Section on the form |
 
 The checks passed after the changes: the unit tests, and a run of both views in a browser with the sample data.
@@ -100,4 +100,4 @@ The checks passed after the changes: the unit tests, and a run of both views in 
 ## Open points
 
 - "Dissemination" and "Recognition" may be merged if the distinction proves too fine at use.
-- The text that GitHub writes in an entry for a ticked box (`- [X]`) is assumed by the dashboard; it remains to verify on the first update.
+- The text that GitHub writes in an entry for a ticked box (`- [X]`) is assumed by the dashboard. However, it remains to verify on the first update.

@@ -27,9 +27,9 @@ The dashboard of the meetings was designed before the GitHub Project had views. 
 
 | Option | Content |
 | --- | --- |
-| A. Native only | The facilitator projects a view of the GitHub Project; the timekeeper uses a separate timer |
+| A. Native only | The facilitator projects a view of the GitHub Project, while the timekeeper uses a separate timer |
 | B. Dashboard unchanged | Views *Board* and *Meeting* |
-| C. Dashboard of the current meeting | The dashboard displays and times the upcoming meeting only; the preparation takes place in the GitHub Project |
+| C. Dashboard of the current meeting | The dashboard displays and times the upcoming meeting only, whereas the preparation takes place in the GitHub Project |
 
 ## Assessment
 
@@ -57,7 +57,7 @@ The view *Board* of the dashboard crosses the meetings, which is the role of the
 Option D is adopted: the dashboard keeps the view of the upcoming meetings, and is revised.
 
 - **Views:** *By week*, first named *Board* (upcoming meetings, each with its parts and their entries), *Open*, first named *Backlog* (open entries in three columns by kind, formerly below the meetings), *Meeting* (one meeting, block by block). The first two carry the names of the views of the GitHub Project that show the same entries.
-- **Time:** a single cursor, moved through a list of the blocks; the block displayed is independent of the cursor. The elapsed time of the meeting, the share of non-scientific time, the large countdown and the time summary of the closing are removed, as too insistent for the team; the time left in the current block is shown on request.
+- **Time:** a single cursor is moved through a list of the blocks, independently of the block displayed. The elapsed time of the meeting, the share of non-scientific time, the large countdown and the time summary of the closing are removed, since the team found them too insistent. Instead, the time left in the current block is shown on request.
 - **Order of the parts:** updates, follow-up, logistics, presentations, closing.
 - **Closing:** the entries assigned to the next meeting, without instruction.
 
@@ -68,9 +68,9 @@ Option C had been recommended: the dashboard would display one meeting, the firs
 | Location | Change |
 | --- | --- |
 | `src/apoikia/meetingboard/page.html` | View *Board*, selector of views and selector of meetings removed |
-| `src/apoikia/meetingboard/model.py`, `config.py`; `templates/team-workspace/team-meetings/config.toml.jinja` | One meeting kept; key `meetings_ahead` removed |
+| `src/apoikia/meetingboard/model.py`, `config.py`, `templates/team-workspace/team-meetings/config.toml.jinja` | One meeting kept, key `meetings_ahead` removed |
 | `tests/test_meetingboard.py` | Tests of the single meeting, and of an iteration ending on the day of the meeting |
-| `templates/team-workspace/team-meetings/docs/usage/dashboard.md.jinja`, `docs/administration/dashboard-reference.md.jinja` | Section "Display"; shortcuts and key removed |
+| `templates/team-workspace/team-meetings/docs/usage/dashboard.md.jinja`, `docs/administration/dashboard-reference.md.jinja` | Section "Display", with the shortcuts and the key removed |
 
 ## Reassessment
 

@@ -64,7 +64,7 @@ Option E is adopted, with issues.
 
 - A research project is an issue of type `Track`, in a repository readable by all the members ([scope of the repository](team-repository-scope.md)). Its assignees are its contributors.
 - A result aimed at is an issue of type `Goal`, sub-issue of its track, with the date fields `Start date` and `Target date` and a state among `Planned`, `In progress`, `Achieved` and `Dropped`.
-- A private organization GitHub Project, named `Project tracking`, gathers the tracks and the goals. A Roadmap view of the goals, grouped by parent issue, shows one row per track; a Roadmap view of the tracks shows each project over its duration, since the dates of a track bound those of its goals.
+- A private organization GitHub Project, named `Project tracking`, gathers the tracks and the goals. A Roadmap view of the goals, grouped by parent issue, shows one row per track. In addition, since the dates of a track bound those of its goals, a Roadmap view of the tracks shows each project over its duration.
 - The milestones of GitHub remain reserved to the code repositories, for instance for the versions of a package.
 
 The name `Track` avoids the collision of "Project" with the GitHub Projects.
@@ -73,7 +73,7 @@ The name `Track` avoids the collision of "Project" with the GitHub Projects.
 
 | Location | Change |
 | --- | --- |
-| Organization | Issue types `Track` and `Goal`; a second private GitHub Project |
+| Organization | Issue types `Track` and `Goal`, a second private GitHub Project |
 | `templates/team-workspace/{{ forms_dir }}/` | Forms `project-track.yml` and `project-goal.yml` |
 | `templates/team-workspace/project-tracking/docs/usage/tracking.md` | Entries, fields, states, views and handling |
 | `templates/team-workspace/project-tracking/docs/administration/setup.md` | Procedure of creation |
@@ -82,7 +82,7 @@ The name `Track` avoids the collision of "Project" with the GitHub Projects.
 
 A team reported that a research project was associated both to a parent entry, its track, and to a repository holding its code, and asked for one place per project. The outcome is revised:
 
-- **A research project is a repository** of the organization, which holds its code, its documentation and its goals. The issue type `Track` and its form are removed; the README of the repository states the aim.
+- **A research project is a repository** of the organization, which holds its code, its documentation and its goals. Therefore, the issue type `Track` and its form are removed, and the README of the repository states the aim of the project.
 - **A goal is an issue of the repository of its project.** The GitHub Project gathers the goals of all the repositories, and its views group them by the built-in field *Repository*, in place of the parent issue. A view of the projects themselves, one bar per project, no longer exists.
 - **A step is an optional sub-issue of a goal.** Milestones were considered again as the representation of a goal, with issues as steps. They were set aside: a milestone is not an item of a GitHub Project, and does not carry a start date, an assignee, a thread of comments or a history of its changes.
 - **The form is published once,** in the repository `.github` of the organization, which offers it in every repository without forms of its own. A copy shipped in the template repository would not receive later changes.
@@ -95,14 +95,14 @@ The objections first raised against the repository as the unit, and the answers 
 | Objection | Answer |
 | --- | --- |
 | A project without code does not have a repository | A repository with a README, documentation and planning entries is a legitimate project space |
-| A project spans several repositories | One repository with folders is the default; a second one is linked from the README, without submodules |
+| A project spans several repositories | One repository with folders is the default, whereas a second repository is linked from the README, without submodules |
 | A shared tool does not belong to a project | It is a project of its own, or stays outside the tracking |
-| The forms must exist in every repository | Forms of the organization, in `.github` |
+| The forms must exist in every repository | Forms of the organization, in its repository `.github` |
 | The workflow and its credentials must be installed in every repository | Accepted as a step of the preparation of a repository, with a bounded exposure of the key |
 
 | Location | Change |
 | --- | --- |
-| Organization | Issue type `Track` removed; base permission `none` |
+| Organization | Issue type `Track` removed, base permission `none` |
 | `templates/github/.github/ISSUE_TEMPLATE/goal.yml.jinja` | Form of a goal, as a form of the organization |
 | `templates/team-workspace/{{ forms_dir }}/` | Forms `project-track.yml` and `project-goal.yml` removed |
 | `templates/team-workspace/project-tracking/` | Guides rewritten: repositories, goals, steps, preparation of a project repository |

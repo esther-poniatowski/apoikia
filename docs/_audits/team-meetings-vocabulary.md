@@ -47,7 +47,7 @@ The terms of each framework are cited from general knowledge of its primary text
 
 ### Practical or organizational matters
 
-The category gathers the matters that are not scientific content. It is defined by exclusion, whereas the frameworks classify by purpose (announcement, exploration, proposal). No single term therefore covers it exactly; the field "Purpose" of the form carries the classification by outcome.
+The category gathers the matters that are not scientific content. It is defined by exclusion, whereas the frameworks classify by purpose (announcement, exploration, proposal). Therefore, no single term covers it exactly. Instead, the field "Purpose" of the form carries the classification by outcome.
 
 | Candidate | Origin | Assessment |
 | --- | --- | --- |
@@ -106,14 +106,14 @@ The decisions are applied as follows:
 
 | Location | Change |
 | --- | --- |
-| `templates/team-workspace/{{ forms_dir }}/` | Forms `logistics.yml` and `update.yml`, with their issue types and labels; option "Discuss"; question "Duration (minutes)", since removed from the logistics form |
-| `templates/team-workspace/team-meetings/config.toml.jinja` | Keys `logistics` and `update` under `[kinds]`; parts "Logistics", "Updates" and "Closing"; keys `meeting` and `duration` under `[fields]`; key `meetings_ahead` |
-| `src/apoikia/meetingboard/` | Same terms in the program and on the page; view *Meeting*, with the shortcut `M` |
-| `README.md`, `docs/` | Same terms; role of timekeeper in the process |
+| `templates/team-workspace/{{ forms_dir }}/` | Forms `logistics.yml` and `update.yml` with their issue types and labels, option "Discuss", question "Duration (minutes)", since removed from the logistics form |
+| `templates/team-workspace/team-meetings/config.toml.jinja` | Keys `logistics` and `update` under `[kinds]`, parts "Logistics", "Updates" and "Closing", keys `meeting` and `duration` under `[fields]`, key `meetings_ahead` |
+| `src/apoikia/meetingboard/` | Same terms in the program and on the page, view *Meeting* with the shortcut `M` |
+| `README.md`, `docs/` | Same terms, role of timekeeper in the process |
 
 The checks passed after the changes: the unit tests, the validation of the query against the published schema of GitHub, and a run of both views in a browser with the sample data.
 
 ## Open points
 
-- The README designates the facilitator as "the person who projects the screen"; the two designations are not yet unified.
+- The README designates the facilitator as "the person who projects the screen". Therefore, the two designations remain to unify.
 - The issue types and the GitHub Project are not created yet, so the adopted names apply without migrating existing entries.

@@ -11,7 +11,7 @@ purpose: "checks the fields of the track form against reference frameworks, and 
 
 ## Audit state
 
-This audit assesses the fields of the form *Track* of the planning repository, which opens the entry of a research project in the [project tracking](../_decisions/team-timeline-structure.md). The audit was conducted on 25 November 2026, and its decisions are applied to the form and the documentation of the template `team-workspace`. The form was withdrawn on 28 November 2026, when a research project became a repository ([structure of the timeline](../_decisions/team-timeline-structure.md)); the audit is kept as the record of its fields.
+This audit assesses the fields of the form *Track* of the planning repository, which opens the entry of a research project in the [project tracking](../_decisions/team-timeline-structure.md). The audit was conducted on 25 November 2026, and its decisions are applied to the form and the documentation of the template `team-workspace`. The form was withdrawn on 28 November 2026, when a research project became a repository ([structure of the timeline](../_decisions/team-timeline-structure.md)). The audit is kept as the record of its fields.
 
 The audit applies the criteria of the [audit of the logistics form](team-meetings-logistics-form.md): effort, convention, and no duplication.
 
@@ -25,7 +25,7 @@ The elements of each framework are cited from general knowledge. They were not c
 | Grant proposal | Title, acronym, abstract, aims, principal investigator, partners, duration, funding |
 | Preregistration | Title, authors, research questions, hypotheses, design |
 | Laboratory project registry, data management plan | Members, location of the data and of the code, ethics approval |
-| Epic (agile planning) | Title, description, owner; the content lies in the child items |
+| Epic (agile planning) | Title, description, owner, while the content lies in the child items |
 
 ## Elements across the frameworks
 
@@ -57,7 +57,7 @@ Outside the form:
 
 | Element | Location | Reason |
 | --- | --- | --- |
-| Contributors | *Assignees* of the entry | Same convention as the presenter of a presentation; allows the filter `assignee:@me` |
+| Contributors | *Assignees* of the entry | Same convention as the presenter of a presentation, which allows the filter `assignee:@me` |
 | Start and end | Fields `Start date` and `Target date` of the GitHub Project | A form cannot fill a date field of a GitHub Project |
 
 ### Name of the field "Aim"
@@ -104,12 +104,12 @@ The dates of a track bound the dates admissible for its goals. They are recorded
 
 | Location | Change |
 | --- | --- |
-| `templates/team-workspace/{{ forms_dir }}/project-track.yml.jinja` | The adopted fields, in the order nature, aim, keywords, lead, collaborators, resources; key `projects` naming the GitHub Project |
+| `templates/team-workspace/{{ forms_dir }}/project-track.yml.jinja` | The adopted fields, in the order nature, aim, keywords, lead, collaborators, resources, and the key `projects` naming the GitHub Project |
 | `templates/team-workspace/project-tracking/docs/usage/forms.md` | Section on the form |
-| `templates/team-workspace/project-tracking/docs/usage/tracking.md` | Dates of the tracks; view *Tracks* |
-| `templates/team-workspace/project-tracking/docs/administration/setup.md` | Routing of the tracks to the GitHub Project; views |
+| `templates/team-workspace/project-tracking/docs/usage/tracking.md` | Dates of the tracks, view *Tracks* |
+| `templates/team-workspace/project-tracking/docs/administration/setup.md` | Routing of the tracks to the GitHub Project, views |
 
 ## Open points
 
-- Whether a private repository on the Free plan accepts several assignees per entry remains to verify; if it accepts one only, the contributors need a text field.
+- Whether a private repository on the Free plan accepts several assignees per entry remains to verify. If it accepts one only, the contributors need a text field.
 - The form is not published, and its rendering on GitHub is not verified, in particular the multiple choice of the nature.

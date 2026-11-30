@@ -18,9 +18,9 @@ Each caller pins a tag or a commit, so that a change in apoikia reaches an organ
 
 ## Rendered into a repository of the organization
 
-GitHub reads the defaults of an organization only from its own public `.github` repository: issue forms in `.github/ISSUE_TEMPLATE/`, workflow templates in `workflow-templates/`, the profile in `profile/README.md`, and the contribution guidelines. No mechanism lets these files point to another account, so apoikia holds templates and each organization holds a rendered copy.
+GitHub reads the defaults of an organization only from its own public repository named `.github`: the issue forms (`.github/ISSUE_TEMPLATE/`), the workflow templates (`workflow-templates/`), the profile (`profile/README.md`) and the contribution guidelines. Since no mechanism lets these files point to another account, apoikia holds templates, whereas each organization holds a rendered copy.
 
-Copier renders the copy from the values of the organization specification, and records the source commit in `.copier-answers.yml`. A later `copier update` merges the changes of apoikia into the copy without discarding the changes made by the organization. The files listed in `_skip_if_exists` (the profile) belong to the organization after the first rendering, and updates never touch them.
+Copier renders the copy from the values of the organization specification, and records the source commit in the file of the answers (`.copier-answers.yml`). A later `copier update` merges the changes of apoikia into the copy without discarding the changes made by the organization. The files listed in `_skip_if_exists` (the profile) belong to the organization after the first rendering, and updates never touch them.
 
 ## Applied through the GitHub API
 

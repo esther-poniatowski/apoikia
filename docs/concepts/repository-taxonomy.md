@@ -13,7 +13,7 @@ An organization holds a small number of kinds of repositories. The repositories 
 | Tool (shared library or pipeline) | Public | Project team | Maintainers |
 | Study (code of a publication) | Private, then public | Authors | First author and PI |
 | Experiment (paradigm, stimulus presentation) | Private | Authors | First author |
-| Dataset (code and data cards; data stored elsewhere) | Depends on the license | Data stewards | Staff |
+| Dataset (code and data cards, with the data stored elsewhere) | Depends on the license | Data stewards | Staff |
 | Manuscript | Private | Authors | PI |
 | Website | Public | Website maintainers | Staff |
 | Sandbox (exploratory code) | Private | Creator | Creator |
@@ -30,8 +30,8 @@ The custom property `lifecycle` (`active`, `frozen`, `archived`) records the sta
 
 ## Membership criterion
 
-A repository belongs to the organization, rather than to a personal account, when at least one of the following holds: it is produced by funded work of the team; it is cited in a publication or a thesis; another member uses it; a shared library depends on it. Exploratory personal code stays on personal accounts.
+A repository belongs to the organization, rather than to a personal account, when at least one of the following holds: it is produced by funded work of the team, it is cited in a publication or a thesis, another member uses it, or a shared library depends on it. Exploratory personal code stays on personal accounts.
 
 ## Data
 
-Large data files do not belong in Git. A dataset repository holds the code and the data cards; the payload lives in the storage declared by `data_storage` in the organization specification (institutional server, DVC remote, Hugging Face Hub). Git LFS is excluded by default, since its quotas are low and billed.
+Large data files do not belong in Git. Therefore, a dataset repository holds the code and the data cards, whereas the payload lives in the storage declared by `data_storage` in the organization specification (institutional server, DVC remote, Hugging Face Hub). Git LFS is excluded by default, since its quotas are low and billed.

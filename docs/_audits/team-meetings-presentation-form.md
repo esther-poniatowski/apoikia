@@ -51,7 +51,7 @@ The former form held six fields: "Format", "Duration (minutes)", "Abstract", "Ob
 | Duration (minutes) | Removed. The duration is fixed by the meeting, and the presenters adapt to it: the presentations of a meeting share the time of their part. |
 | Abstract, Objective | Merged into "Description", as description and proposal in the logistics form. |
 | Requested feedback | Merged into "Description". A separate field "Question" was proposed, on the model of the Critical Response Process, and dropped for a shorter form. |
-| Pre-read | Given in the field *Links*; first merged into "Description". |
+| Pre-read | Given in the field *Links*, after being first merged into "Description". |
 
 ## Adopted fields
 
@@ -63,7 +63,7 @@ The former form held six fields: "Format", "Duration (minutes)", "Abstract", "Ob
 | Keywords | Text | No | Terms that characterize the subject |
 | Links | Free text | No | Slides, material to read before the meeting, and earlier presentation that this one continues |
 
-The presenter is designated with the *Assignees* of GitHub; without assignee, the author presents.
+The presenter is designated with the *Assignees* of GitHub. Without assignee, the author presents.
 
 ### Values of the nature
 
@@ -73,7 +73,7 @@ Each value is defined by a kind of content, independently of the length:
 | --- | --- | --- |
 | Research | Own work, completed or in progress | — |
 | Literature | Published work of others, from one article to a comparative review | Generalizes "Article", first proposed on the model of the journal club |
-| Conference | Account of talks attended at a conference or a workshop | Added on request; first named "Report", which did not state what is reported |
+| Conference | Account of talks attended at a conference or a workshop | Added on request, and first named "Report", which did not state what is reported |
 | Tutorial | Method or tool taught to the team | Conference submissions |
 | Rehearsal | Practice of a talk intended for an outside audience | — |
 
@@ -105,7 +105,7 @@ The slides were first attached in a comment, since they rarely exist when the pr
 | Location | Change |
 | --- | --- |
 | `templates/team-workspace/{{ forms_dir }}/meeting-presentation.yml.jinja` | The adopted fields, in the order nature, description, keywords, links |
-| `src/apoikia/meetingboard/` | Reading of the new fields; the presentations of a meeting share the duration of their part equally, each with its timer |
+| `src/apoikia/meetingboard/` | Reading of the new fields. In addition, the presentations of a meeting share the duration of their part equally, each with its timer |
 | `templates/team-workspace/team-meetings/config.toml.jinja` | Key `nature` under `[fields]`, replacing `format` and `duration` |
 | `templates/team-workspace/team-meetings/docs/usage/forms.md` | Section on the form |
 | `templates/team-workspace/team-meetings/docs/usage/process.md.jinja` | One duration per part, shared by its presentations |
@@ -114,5 +114,5 @@ The checks passed after the changes: the unit tests, and a run of both views in 
 
 ## Open points
 
-- "Conference" names the source of the content, and may be confused with "Rehearsal", which prepares a talk given at a conference; the descriptions of the two values separate them.
+- "Conference" names the source of the content, and may be confused with "Rehearsal", which prepares a talk given at a conference. Therefore, the descriptions of the two values separate them.
 - The equal sharing of the time between the presentations of a meeting is a rule of the dashboard, which the team may replace by another convention.

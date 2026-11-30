@@ -17,13 +17,13 @@ An organization cannot apply to GitHub Education by itself: eligibility belongs 
 
 1. **Create or identify the organization.** The applicant must be an owner of it, since only owners can upgrade it.
 2. **Apply for teacher benefits** with the personal account: billing settings, summary page, section "GitHub Education", *Start an application*. Choose "Teacher" as academic status and upload the supporting documents. Approval may take several days.
-3. **Upgrade the organization** once approved, from the GitHub Education portal. The guide of Brown CCV describes the steps: open `https://education.github.com/globalcampus/teacher`, find the section "Upgrade your academic organizations", click *Upgrade to GitHub Team*, and select the organizations to upgrade.
+3. **Upgrade the organization** once approved, from the GitHub Education portal. The guide of Brown CCV describes the steps: open the page of the teachers (`https://education.github.com/globalcampus/teacher`), find the section "Upgrade your academic organizations", click *Upgrade to GitHub Team*, and select the organizations to upgrade.
 
 Condition of completion: the billing page of the organization shows GitHub Team, with no payment method charged.
 
 ## Common mistake
 
-The upgrade never starts from the public pricing page ("Get started with Team"). A teacher who took that route, as reported in GitHub's community forum, was asked for billing details and charged the standard rate; the reply stated that this route is not eligible for the education plan and creates a regular paid subscription. The free upgrade is granted only through the Education portal.
+The upgrade never starts from the public pricing page ("Get started with Team"). A teacher who took that route, as reported in GitHub's community forum, was asked for billing details and charged the standard rate. The reply stated that this route is not eligible for the education plan and creates a regular paid subscription. Therefore, the free upgrade is granted only through the Education portal.
 
 ## Limits of the benefit
 
