@@ -56,7 +56,7 @@ The former form held four fields: "Expected outcome", "Duration (minutes)", "Con
 | Former field | Assessment |
 | --- | --- |
 | Expected outcome | Kept, renamed "Purpose". The frameworks name the element by what the author asks, and the meanings of the values were left implicit. |
-| Duration (minutes) | Removed. The part of a meeting reserved for logistics has one duration for all its entries, so a duration per entry is useless. |
+| Duration (minutes) | Removed. The part of a meeting reserved for logistics has one duration for all its entries, so a duration per entry does not change the agenda. |
 | Context | Kept, renamed "Description". "Context" suits a decision but not an announcement, whose text is the matter itself. |
 | Proposed resolution | Kept, renamed "Proposal", the term common to the frameworks. |
 | — | "Deadline" added. It is the information that lets the organizer choose between the next meeting and a later one. |

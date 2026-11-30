@@ -65,7 +65,7 @@ The dashboard shows the state of each entry.
 
 **Deferring an entry in progress.** An entry in progress is reviewed at each meeting. Setting its field `Scheduled` to a later meeting defers its review to that meeting.
 
-**Hiding the week of a past meeting.** The view *By week* keeps one column per week, including the weeks of the meetings already held. Once the column of a past week does not hold an open entry, open the menu **…** of the column, and select **Hide from view**. A column that still holds an entry in progress stays visible until that entry is closed or assigned to a later meeting.
+**Hiding the week of a past meeting.** The view *By week* keeps one column per week, including the weeks of the meetings already held. Once each entry of a past week is closed or moved to a later meeting, open the menu **…** of the column, and select **Hide from view**. A column that still holds an entry in progress stays visible until that entry is closed or assigned to a later meeting.
 
 **Closing an entry.** Once an entry is treated, selecting **Close issue** on its page sets its state to `Done`.
 

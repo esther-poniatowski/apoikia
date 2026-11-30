@@ -56,7 +56,7 @@ Option A multiplies the repositories and their access settings. Option B loses t
 
 Draft items are the lightest, but do not have a type, comments or a number. Issues are preferred for these three properties.
 
-"Phase" names an interval of work within a sequence, and describes an activity rather than a result. "Milestone" names a dated achievement, and collides with the milestones of GitHub. "Goal" names a result to reach by a date, covers both a dated achievement and a result prepared over a period, and does not collide with another term.
+"Phase" names an interval of work within a sequence, and describes an activity rather than a result. "Milestone" names a dated achievement, and collides with the milestones of GitHub. "Goal" names a result to reach by a date, covers both a dated achievement and a result prepared over a period, and does not collide with a term of GitHub.
 
 ## Outcome
 

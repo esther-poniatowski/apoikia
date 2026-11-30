@@ -116,4 +116,4 @@ The checks passed after the changes: the unit tests, the validation of the query
 ## Open points
 
 - The README designates the facilitator as "the person who projects the screen"; the two designations are not yet unified.
-- The issue types and the GitHub Project are not created yet, so the adopted names do not carry a cost of migration.
+- The issue types and the GitHub Project are not created yet, so the adopted names apply without migrating existing entries.

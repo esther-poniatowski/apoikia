@@ -151,7 +151,7 @@ Phase 9 makes `spec.yml` the single source of the configuration built by hand in
 - [ ] Run the script in CI of the administration repository: report on every pull request, apply on merge, authenticated by a GitHub App with minimal permissions rather than a personal token.
 - [ ] Schedule the expiry of memberships, and a weekly report of manual changes (drift).
 
-**Gate G9**: the report does not show a difference, and one membership change has been completed through a pull request.
+**Gate G9**: the report lists zero changes, and one membership change has been completed through a pull request.
 
 ## Phase 10 — Operation (from week 10)
 

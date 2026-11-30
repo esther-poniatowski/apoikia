@@ -46,7 +46,7 @@ The design first held a fourth kind of entry, "Action", with its issue type and 
 
 Option C satisfies the four criteria at the lowest cost. It relies on a state that the GitHub Project already holds, "In progress", defined as a treatment started and continued after the meeting. It also keeps the task with the discussion that produced it, whereas a dedicated entry separates them.
 
-Option C has two weaknesses. Several tasks on one entry share a single state, so the entry stays in progress until the last one is fulfilled. A task that does not arise from an entry does not have a place, and requires an entry created for it.
+Option C has two weaknesses. Several tasks on one entry share a single state, so the entry stays in progress until the last one is fulfilled. A task raised outside an entry requires an entry created for it.
 
 Options A and E fail on acceptance, which motivated the decision. Option D fails on follow-up. Option B keeps the binding format for the tasks that matter most, and adds a threshold to judge at each task.
 

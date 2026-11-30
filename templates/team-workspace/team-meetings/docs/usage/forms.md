@@ -23,7 +23,7 @@ The purpose states what the entry expects from its addressees, and therefore how
 | Purpose | Expectation | Result |
 | ------- | ----------- | ------ |
 | Inform | No answer: the entry announces a fact or a decision already taken | The addressees are informed, and may ask for clarifications |
-| Discuss | Opinions about an open question, without an expected decision | The author collects the opinions, then decides alone or posts a later entry to decide |
+| Discuss | Opinions on an open question, to prepare a later decision | The author collects the opinions, then decides alone or posts a later entry to decide |
 | Decide | A choice of the team | The decision is recorded in the comments of the entry, during the meeting or just after |
 | Solve | A solution to a problem that the author cannot solve alone | The solution is recorded in the comments, with the member who takes charge of applying it |
 
@@ -65,7 +65,7 @@ For an entry to inform, the description is the announcement.
 
 The deadline is the date by which the matter must be settled. The organizer relies on it to assign the entry to a meeting held before that date.
 
-The form does not hold a field for it, since most entries do not have a time constraint. Once the entry is posted, its author sets the date on the page of the entry: in the panel *Projects*, at the right, the field `Deadline` of the GitHub Project *Team meetings* opens a calendar.
+Once the entry is posted, its author sets the date on the page of the entry: in the panel *Projects*, at the right, the field `Deadline` of the GitHub Project *Team meetings* opens a calendar. The form omits the date, since few entries carry one.
 
 ### Example
 
@@ -93,7 +93,7 @@ A presentation entry proposes a subject to present to the team. Its form asks wh
 | [Links](#links) | No | Slides, material to read before the meeting, and [earlier presentation](#follow-up) that this one continues |
 | [Deadline](#deadline-1) | No | Date before which the presentation must take place; set in the GitHub Project, outside the form |
 
-The form does not ask for a duration: the presentations of a meeting share the time of their [part of the meeting](process.md#holding-the-meeting), to which each presenter adapts.
+The presentations of a meeting share the time of their [part of the meeting](process.md#holding-the-meeting), to which each presenter adapts; the form therefore omits a duration.
 
 ### Nature
 

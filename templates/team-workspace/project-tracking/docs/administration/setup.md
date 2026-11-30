@@ -24,7 +24,7 @@ Create the issue type `Goal`, as described for the [types of the meetings](../..
 
 ## 3. Form of the organization
 
-Publish the form `goal.yml` in the folder `.github/ISSUE_TEMPLATE/` of the repository `.github` of the organization. GitHub offers the forms of that repository in each repository that does not hold forms of its own: the form *Goal* is thus maintained in one place, and a change reaches each research project. The form names the GitHub Project `Project tracking` under its key `projects`.
+Publish the form `goal.yml` in the folder `.github/ISSUE_TEMPLATE/` of the repository `.github` of the organization. GitHub offers the forms of that repository in each repository without a folder `.github/ISSUE_TEMPLATE/` of its own. A research project repository that adds such a folder loses the form *Goal*, unless it copies `goal.yml` into it. Without such a folder, a change of `goal.yml` applies to all the research projects at once. The form names the GitHub Project `Project tracking` under its key `projects`.
 
 A project repository must therefore hold no folder `.github/ISSUE_TEMPLATE/`.
 
