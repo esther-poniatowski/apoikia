@@ -16,7 +16,7 @@ id: apoikia-team-timeline-structure
 
 A team develops several research projects in parallel, each with several contributors. The reference is a poster with one row per research project, showing its milestones, its goals and its progress, which a page on GitHub replaces, read and updated by every member.
 
-Some research projects have no repository, so the object that represents a research project cannot be a repository.
+Some research projects do not have a repository, so the object that represents a research project cannot be a repository.
 
 ## Criteria
 
@@ -52,11 +52,11 @@ Some research projects have no repository, so the object that represents a resea
 | Typed and referenced items | Yes | Yes | Yes | Yes | Yes |
 | Familiarity | Low | Low | High | Medium | Medium |
 
-Option A multiplies the repositories and their access settings. Option B loses the common axis, since a Roadmap view reads a single GitHub Project. Option C is the simplest, but an option of a field has no page, no description and no discussion. Option D gives a page listing the items and a completion rate, but a milestone has no assignee, no type and no number, has a due date without a start date, and belongs to a single repository. Option E satisfies every criterion except the last, at the cost of one concept, the relation of a sub-issue to its parent. It also accepts sub-issues posted in another repository of the organization, so a research project with a code repository keeps some items there.
+Option A multiplies the repositories and their access settings. Option B loses the common axis, since a Roadmap view reads a single GitHub Project. Option C is the simplest, but an option of a field does not have a page, a description or a discussion. Option D gives a page listing the items and a completion rate, but a milestone has no assignee, no type and no number, has a due date without a start date, and belongs to a single repository. Option E satisfies every criterion except the last, at the cost of one concept, the relation of a sub-issue to its parent. It also accepts sub-issues posted in another repository of the organization, so a research project with a code repository keeps some items there.
 
-Draft items are the lightest, but have no type, no comments and no number. Issues are preferred for these three properties.
+Draft items are the lightest, but do not have a type, comments or a number. Issues are preferred for these three properties.
 
-"Phase" names an interval of work within a sequence, and describes an activity rather than a result. "Milestone" names a dated achievement, and collides with the milestones of GitHub. "Goal" names a result to reach by a date, covers both a dated achievement and a result prepared over a period, and collides with nothing.
+"Phase" names an interval of work within a sequence, and describes an activity rather than a result. "Milestone" names a dated achievement, and collides with the milestones of GitHub. "Goal" names a result to reach by a date, covers both a dated achievement and a result prepared over a period, and does not collide with another term.
 
 ## Outcome
 
@@ -84,7 +84,7 @@ A team reported that a research project was associated both to a parent entry, i
 
 - **A research project is a repository** of the organization, which holds its code, its documentation and its goals. The issue type `Track` and its form are removed; the README of the repository states the aim.
 - **A goal is an issue of the repository of its project.** The GitHub Project gathers the goals of all the repositories, and its views group them by the built-in field *Repository*, in place of the parent issue. A view of the projects themselves, one bar per project, no longer exists.
-- **A step is an optional sub-issue of a goal.** Milestones were considered again as the representation of a goal, with issues as steps. They were set aside: a milestone is not an item of a GitHub Project, and carries no start date, no assignee, no thread of comments and no history of its changes.
+- **A step is an optional sub-issue of a goal.** Milestones were considered again as the representation of a goal, with issues as steps. They were set aside: a milestone is not an item of a GitHub Project, and does not carry a start date, an assignee, a thread of comments or a history of its changes.
 - **The form is published once,** in the repository `.github` of the organization, which offers it in every repository without forms of its own. A copy shipped in the template repository would not receive later changes.
 - **The automation is installed per repository:** a calling file, shipped by the template repository, and the credentials of the GitHub App. The secrets of an organization are not available to its private repositories on the Free plan, so each repository stores a copy, readable by its contributors with write access.
 - **Visibility follows the access to the repositories.** Reading the entries of a repository requires reading its files. With a base permission `none`, the timeline is complete for the owners only, and each member reads the projects to which that member has access.
@@ -94,9 +94,9 @@ The objections first raised against the repository as the unit, and the answers 
 
 | Objection | Answer |
 | --- | --- |
-| A project without code has no repository | A repository with a README, documentation and planning entries is a legitimate project space |
+| A project without code does not have a repository | A repository with a README, documentation and planning entries is a legitimate project space |
 | A project spans several repositories | One repository with folders is the default; a second one is linked from the README, without submodules |
-| A shared tool belongs to no project | It is a project of its own, or stays outside the tracking |
+| A shared tool does not belong to a project | It is a project of its own, or stays outside the tracking |
 | The forms must exist in every repository | Forms of the organization, in `.github` |
 | The workflow and its credentials must be installed in every repository | Accepted as a step of the preparation of a repository, with a bounded exposure of the key |
 

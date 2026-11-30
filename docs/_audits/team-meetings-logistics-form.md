@@ -56,7 +56,7 @@ The former form held four fields: "Expected outcome", "Duration (minutes)", "Con
 | Former field | Assessment |
 | --- | --- |
 | Expected outcome | Kept, renamed "Purpose". The frameworks name the element by what the author asks, and the meanings of the values were left implicit. |
-| Duration (minutes) | Removed. The part of a meeting reserved for logistics has one duration for all its entries, so a duration per entry has no use. |
+| Duration (minutes) | Removed. The part of a meeting reserved for logistics has one duration for all its entries, so a duration per entry is useless. |
 | Context | Kept, renamed "Description". "Context" suits a decision but not an announcement, whose text is the matter itself. |
 | Proposed resolution | Kept, renamed "Proposal", the term common to the frameworks. |
 | — | "Deadline" added. It is the information that lets the organizer choose between the next meeting and a later one. |
@@ -83,7 +83,7 @@ The purposes are distinguished by what the author obtains from the meeting:
 | Decide | A decision of the team during the meeting | The decision is recorded in the comments of the entry |
 | Solve | A solution to a problem that the author cannot solve alone | The solution is recorded in the comments, and a member takes charge of it through an action |
 
-"Discuss" lies between "Inform" and "Decide": it expects more than "Inform", since the addressees answer, and less than "Decide", since the meeting commits to nothing. It corresponds to the "exploration" of sociocracy and to the papers "for discussion" of board practice.
+"Discuss" lies between "Inform" and "Decide": it expects more than "Inform", since the addressees answer, and less than "Decide", since the meeting does not commit to a decision. It corresponds to the "exploration" of sociocracy and to the papers "for discussion" of board practice.
 
 "Solve" differs from "Decide" by its starting point and by its result. An entry to decide starts from options that the author can state, and results in a choice. An entry to solve starts from a problem without known solution, and results in an action with a member in charge. It corresponds to the "solve" phase of the Entrepreneurial Operating System, and to the "request" and "next-action" outputs of Holacracy. A problem met in research work, as opposed to a practical matter, belongs to the obstacles of an update.
 
@@ -95,7 +95,7 @@ The members concerned by an entry are designated with the *Assignees* of GitHub,
 
 Two conventions follow. For a logistics entry, an assignee is a member concerned, whereas the usual meaning is a member in charge. An entry without assignee concerns the whole team. Assigning requires the role *Triage* on the repository, which the setup grants to the members.
 
-A field of free text with mentions was first adopted, then replaced. GitHub has no mention designating every member of a repository, such as `@all`; presetting the mention of a team of the organization was considered for that field, and rejected.
+A field of free text with mentions was first adopted, then replaced. GitHub does not offer a mention designating every member of a repository, such as `@all`; presetting the mention of a team of the organization was considered for that field, and rejected.
 
 ### Subject
 

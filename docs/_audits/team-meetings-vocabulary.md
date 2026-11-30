@@ -21,7 +21,7 @@ The [audit of the logistics form](team-meetings-logistics-form.md), conducted th
 
 A term is retained when it satisfies the criteria below, in decreasing priority:
 
-- **No collision:** the term has no other meaning in GitHub ("issue", "organization", "project").
+- **No collision:** the term does not have another meaning in GitHub ("issue", "organization", "project").
 - **Discrimination:** the term distinguishes its category from the neighbouring ones.
 - **Accessibility:** the term is understood by team members who are neither developers nor native speakers, without knowledge of a framework.
 - **Convention:** the term matches the usage of at least one reference framework.
@@ -116,4 +116,4 @@ The checks passed after the changes: the unit tests, the validation of the query
 ## Open points
 
 - The README designates the facilitator as "the person who projects the screen"; the two designations are not yet unified.
-- The issue types and the GitHub Project are not created yet, so the adopted names have no cost of migration.
+- The issue types and the GitHub Project are not created yet, so the adopted names do not carry a cost of migration.

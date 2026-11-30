@@ -87,7 +87,7 @@ A presentation may continue an earlier one. The field holds the number of the ea
 
 ### Slides
 
-The file of a presentation is attached to its entry, and stored nowhere else. Storing the files in a folder of the repository, with a link in the entry, was considered and rejected: a single policy is kept, and an attachment stays with the entry.
+The file of a presentation is attached to its entry, and stored only there. Storing the files in a folder of the repository, with a link in the entry, was considered and rejected: a single policy is kept, and an attachment stays with the entry.
 
 The slides were first attached in a comment, since they rarely exist when the presentation is proposed, and since a presenter who is not the author cannot edit the entry. They are now placed in the field *Links*, by a later edition of the entry: the decision on the [location of the links](../_decisions/entry-links.md) gives one location to the resources of every kind of entry.
 

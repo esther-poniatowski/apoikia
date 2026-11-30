@@ -4,7 +4,7 @@ index: "[[docs/reference/_index]]"
 
 # apoikia command
 
-The command `apoikia` compares the specification of an organization (`spec.yml`) with the organization, and applies the differences through the GitHub REST API. It follows the model of declarative tools: `plan` computes the changes without writing anything; `apply` executes them after confirmation, then plans again to verify the result.
+The command `apoikia` compares the specification of an organization (`spec.yml`) with the organization, and applies the differences through the GitHub REST API. It follows the model of declarative tools: `plan` computes the changes without writing to the organization; `apply` executes them after confirmation, then plans again to verify the result.
 
 ## Installation
 
@@ -40,7 +40,7 @@ teams
 4 change(s), of which 1 applied only with --prune
 ```
 
-`+` creates, `~` updates, `-` removes. A change marked `[prune]` removes something the specification omits: it is always reported, and applied only with `--prune`.
+`+` creates, `~` updates, `-` removes. A change marked `[prune]` removes an element that the specification omits: it is always reported, and applied only with `--prune`.
 
 ## Sections and their semantics
 
@@ -61,7 +61,7 @@ Adding to a team a login that is not a member of the organization sends it an in
 
 ## Dashboard of the meetings
 
-`apoikia meetings` displays the dashboard of the team meetings, read from an organization GitHub Project. It serves a page on the computer that runs it (`http://127.0.0.1:8765/`), reads the GitHub Project with the sign-in of the GitHub CLI (scope `read:project`), and writes nothing.
+`apoikia meetings` displays the dashboard of the team meetings, read from an organization GitHub Project. It serves a page on the computer that runs it (`http://127.0.0.1:8765/`), reads the GitHub Project with the sign-in of the GitHub CLI (scope `read:project`), and does not write to GitHub.
 
 | Option | Effect |
 |---|---|

@@ -28,5 +28,5 @@ Organization settings, the Actions policy, teams and labels are not files. The o
 
 ## Values specific to one organization
 
-Apoikia holds no value specific to one organization. Each organization declares its values once, in the file `spec.yml` of its private administration repository. The same file answers the
+Apoikia does not hold values specific to one organization. Each organization declares its values once, in the file `spec.yml` of its private administration repository. The same file answers the
 questions of Copier and declares the settings applied through the API.

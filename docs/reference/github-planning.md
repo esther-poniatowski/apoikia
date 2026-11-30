@@ -20,7 +20,7 @@ Source: [Syntax for issue forms](https://docs.github.com/en/communities/using-te
 | The top-level keys are fixed: `name`, `description` and `body`, required, and `title`, `labels`, `assignees`, `projects`, `type`, optional; a key cannot be renamed | Doc |
 | `type` assigns an issue type of the organization; `projects` adds the issue to GitHub Projects, written `OWNER/NUMBER` | Seen |
 | `projects` acts only when the author holds the role *Write* on the GitHub Project | Doc; open for a member who is not an owner |
-| A form sets no field of a GitHub Project and no issue field; it offers no date picker and no conditional field | Seen |
+| A form does not set a field of a GitHub Project or an issue field; it does not offer a date picker or a conditional field | Seen |
 | A text area accepts `placeholder` (shown while empty, never submitted) and `value` (pre-filled, submitted when left untouched) | Doc for the two attributes; their behaviour open |
 | A dropdown accepts several choices with `multiple: true` | Doc; rendering open |
 | The answers are written in the body of the issue as `### Label` followed by the answer, `_No response_` when empty, and `- [X]` for a ticked box | Seen for the headings; open for the box |
