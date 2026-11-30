@@ -52,7 +52,7 @@ Some research projects do not have a repository, so the object that represents a
 | Typed and referenced items | Yes | Yes | Yes | Yes | Yes |
 | Familiarity | Low | Low | High | Medium | Medium |
 
-Option A multiplies the repositories and their access settings. Option B loses the common axis, since a Roadmap view reads a single GitHub Project. Option C is the simplest, but an option of a field does not have a page, a description or a discussion. Option D gives a page listing the items and a completion rate, but a milestone has no assignee, no type and no number, has a due date without a start date, and belongs to a single repository. Option E satisfies every criterion except the last, at the cost of one concept, the relation of a sub-issue to its parent. It also accepts sub-issues posted in another repository of the organization, so a research project with a code repository keeps some items there.
+Option A multiplies the repositories and their access settings. Option B loses the common axis, since a Roadmap view reads a single GitHub Project. Option C is the simplest, but an option of a field does not have a page, a description or a discussion. Option D gives a page listing the items and a completion rate, but a milestone does not have an assignee, a type or a number, has a due date without a start date, and belongs to a single repository. Option E satisfies every criterion except the last, at the cost of one concept, the relation of a sub-issue to its parent. It also accepts sub-issues posted in another repository of the organization, so a research project with a code repository keeps some items there.
 
 Draft items are the lightest, but do not have a type, comments or a number. Issues are preferred for these three properties.
 
