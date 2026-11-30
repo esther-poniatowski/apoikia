@@ -2,7 +2,7 @@
 
 This document addresses the facilitator, who displays the dashboard during the meeting. It covers the prerequisites of the dashboard, its installation, its start and its use. The [dashboard reference](../administration/dashboard-reference.md) covers its options, its configuration and its confidentiality.
 
-The dashboard is a command of the program `apoikia`, which runs on the computer used for the projection. Therefore, this computer must hold the program and a copy of this repository (a *clone*), which contains the configuration of the dashboard, and a member must be signed in to GitHub on that computer.
+The dashboard is a command of the program `apoikia`, which runs on the computer used for the projection. Therefore, this computer must hold the program and a copy of this repository (a *clone*), which contains the configuration of the dashboard. In addition, a member must be signed in to GitHub on that computer.
 
 ## Prerequisites
 
@@ -46,15 +46,15 @@ cd {{ team_workspace.repository }}
 apoikia meetings --config team-meetings/config.toml
 ```
 
-The command opens the dashboard in the browser, at the address `http://127.0.0.1:8765/`. This address is internal to the computer, so the page remains private. The dashboard runs until the terminal is closed.
+The command opens the dashboard in the browser, at the address `http://127.0.0.1:8765/`. Since this address is internal to the computer, the page remains private. The dashboard runs until the terminal is closed.
 
 ## Views
 
 The dashboard offers three views, selected by the buttons at the top of the page.
 
-**By week.** The view shows the upcoming meetings side by side. Each meeting lists its parts, with the duration of each and the entries that it holds; a part without entry is drawn hatched. The updates and the entries in progress appear under the upcoming meeting: the updates in their own part, the entries in progress at the head of the part *Logistics*.
+**By week.** The view shows the upcoming meetings side by side. Each meeting lists its parts, with the duration of each and the entries that it holds. A part without entry is drawn hatched. The updates and the entries in progress appear under the upcoming meeting: the updates in their own part, the entries in progress at the head of the part *Logistics*.
 
-**Open.** The view shows the open entries in three columns, by kind: updates, logistics entries and presentations. A rounded badge states a property of an entry, such as its nature; a rectangle states its state.
+**Open.** The view shows the open entries in three columns, by kind: updates, logistics entries and presentations. A rounded badge states a property of an entry, such as its nature, whereas a rectangle states its state.
 
 **Meeting.** The view shows one meeting, block by block. A block is a part of the meeting, or one presentation: the presentations of a meeting share the duration of their part equally. The meeting displayed is selected in the list at the top of the page.
 
@@ -73,7 +73,7 @@ A bar turns red once the duration of its block is exceeded.
 
 ### Display of the blocks
 
-The block displayed is independent of the time cursor. A click on a bar, or the arrows beside *Displayed block*, show the content of any block without moving the cursor; the bar of the block displayed is outlined. Moving the cursor to a block also displays that block.
+The block displayed is independent of the time cursor. A click on a bar, or the arrows beside *Displayed block*, show the content of any block without moving the cursor. The bar of the block displayed is then outlined. Moving the cursor to a block also displays that block.
 
 ### Demonstration
 

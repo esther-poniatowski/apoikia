@@ -2,7 +2,7 @@
 
 This document describes the GitHub Project of the meetings: its views, its fields, and the handling of the entries by the organizer. The creation of the GitHub Project is covered by the [setup](../administration/setup.md#3-github-project).
 
-Once posted, an entry is listed in the *Project* tab of the repository. The GitHub Project presents the entries through several views: a table shows each entry as a row, and a board shows each entry as a card. In both, selecting an entry opens its page.
+Once posted, an entry is listed in the *Project* tab of the repository. The GitHub Project presents the entries through several views: a table shows each entry as a row, whereas a board shows each entry as a card. In both, selecting an entry opens its page.
 
 ## Views
 
@@ -71,6 +71,6 @@ The dashboard shows the state of each entry.
 
 **Cancelling an entry.** On the page of the entry, open the menu attached to the button **Close issue**, and select **Close as not planned**.
 
-**Retrieving a closed entry.** The view *Past presentations* lists the presentations given, with their slides. Its column `Scheduled` gives the date of each presentation, since an entry keeps its meeting after its closing. Typing words of a title in its filter bar narrows the list. The other closed entries remain in the tab **Issues** of the repository, under the filter `is:closed`, to which `reason:"not planned"` may be added to obtain the cancelled ones.
+**Retrieving a closed entry.** The view *Past presentations* lists the presentations given, with their slides. Since an entry keeps its meeting after its closing, its column `Scheduled` gives the date of each presentation. Typing words of a title in its filter bar narrows the list. The other closed entries remain in the tab **Issues** of the repository, under the filter `is:closed`. Adding `reason:"not planned"` to that filter keeps the cancelled entries.
 
 **Declaring a week without meeting.** A week without meeting is declared from the menu **…** of the GitHub Project, under **Settings**, by selecting the field `Scheduled`, then **Insert break**.

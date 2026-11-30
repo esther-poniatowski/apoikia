@@ -18,7 +18,7 @@ A logistics entry raises a practical or organizational matter. Its form asks wha
 
 ### Purpose
 
-The purpose states what the entry expects from its addressees, and therefore how the meeting treats it:
+The purpose states what the entry expects from its addressees. Therefore, it determines how the meeting treats the entry:
 
 | Purpose | Expectation | Result |
 | ------- | ----------- | ------ |
@@ -51,7 +51,7 @@ The subject serves the [review of the process](process.md#review-of-the-process)
 
 The addressees are the members concerned by the entry. They are designated outside the form, with the *Assignees* of GitHub: in the side panel of the page, select **Assignees**, then the members. Each member assigned receives a notification, and finds the entry with the filter "assigned to me".
 
-For a logistics entry, an assignee is therefore a member concerned, not a member in charge. An entry without assignee concerns the whole team, which is the usual case.
+Therefore, for a logistics entry, an assignee is a member concerned, not a member in charge. An entry without assignee concerns the whole team, which is the usual case.
 
 ### Description
 
@@ -65,7 +65,7 @@ For an entry to inform, the description is the announcement.
 
 The deadline is the date by which the matter must be settled. The organizer relies on it to assign the entry to a meeting held before that date.
 
-Once the entry is posted, its author sets the date on the page of the entry: in the panel *Projects*, at the right, the field `Deadline` of the GitHub Project *Team meetings* opens a calendar. The form omits the date, since few entries carry one.
+Since few entries carry a deadline, the form omits it. Instead, the author sets the date once the entry is posted: on the page of the entry, in the panel *Projects* at the right, the field `Deadline` of the GitHub Project *Team meetings* opens a calendar.
 
 ### Example
 
@@ -93,7 +93,7 @@ A presentation entry proposes a subject to present to the team. Its form asks wh
 | [Links](#links) | No | Slides, material to read before the meeting, and [earlier presentation](#follow-up) that this one continues |
 | [Deadline](#deadline-1) | No | Date before which the presentation must take place; set in the GitHub Project, outside the form |
 
-The presentations of a meeting share the time of their [part of the meeting](process.md#holding-the-meeting), to which each presenter adapts; the form therefore omits a duration.
+The presentations of a meeting share the time of their [part of the meeting](process.md#holding-the-meeting). Therefore, the form omits a duration.
 
 ### Nature
 
@@ -152,7 +152,7 @@ An update entry shares recent work or news of a member, read briefly at the begi
 
 ### Title
 
-The title states the news itself, as a headline that starts with a verb, for instance "Submitted the camera-ready version". The author is recorded by GitHub, so the title does not repeat the name of the member.
+The title states the news itself, as a headline that starts with a verb, for instance "Submitted the camera-ready version". Since GitHub records the author, the title omits the name of the member.
 
 ### Nature
 
@@ -174,7 +174,7 @@ The description states, in a few lines, what was achieved, the next step, and th
 
 ### Obstacle
 
-The box is ticked when a difficulty stated in the description prevents the work from advancing. The dashboard then highlights the update and shows it first, so that the team notices it.
+The box is ticked when a difficulty stated in the description prevents the work from advancing. As a result, the dashboard highlights the update and shows it first.
 
 An obstacle of practical order, which requires a solution from the team, is rather posted as a [logistics](#logistics) entry with the purpose "Solve".
 
@@ -189,7 +189,7 @@ An obstacle of practical order, which requires a solution from the team, is rath
 
 ## Links
 
-The field *Links* is the last field of every form of the organization, and the single place of an entry for its files and its addresses. A reader thus finds the resources of any entry at the same place, and the description holds text only.
+The field *Links* is the last field of every form of the organization, and the single place of an entry for its files and its addresses. Thus, a reader finds the resources of any entry at the same place, while the description holds text only.
 
 **Content.** The field holds one line per resource, each a link with a label that states what the resource is:
 
@@ -210,9 +210,9 @@ The references follow the resources of the entry, and are limited to the studies
 
 The field concerns the resources of the entry. A name stated in another field may carry the link to its official page, as the venue of a production.
 
-**Files.** A file, for instance a PDF, is dragged into the field: GitHub stores the file with the entry, and inserts its link, whose label is then adjusted. A file too large to be attached is stored on a storage of the institution, and its address is given as a link.
+**Files.** A file, for instance a PDF, is dragged into the field: GitHub stores the file with the entry, and inserts its link, whose label is then adjusted. In contrast, a file too large to be attached is stored on a storage of the institution, and its address is given as a link.
 
-**Later additions.** A resource that arrives after the posting, such as the slides of a presentation, is added by editing the entry (menu `...` of the entry, then *Edit*), under the heading *Links*. A comment is reserved for the discussion, with one exception: a member who cannot edit the entry of another member posts the link in a comment, and the author moves it to the field.
+**Later additions.** A resource that arrives after the posting, such as the slides of a presentation, is added by editing the entry (menu `...` of the entry, then *Edit*), under the heading *Links*. A comment is reserved for the discussion, with one exception: a member who cannot edit the entry of another member posts the link in a comment, then the author moves it to the field.
 
 The content of the field depends on the kind of entry:
 

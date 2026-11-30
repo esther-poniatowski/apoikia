@@ -12,7 +12,7 @@ An issue type identifies the [kind of an entry](../usage/process.md#entries). Th
 2. In the sidebar, under *Code, planning, and automation*, select **Planning**, then **Issue types**.
 3. Select **Create new type**, enter the name (e.g. `Logistics`), a description and a color, and select **Create**.
 
-**Publishing the forms.** Each form is a YAML file, which assigns its type to the entries that it creates. GitHub reads the forms from the folder `.github/ISSUE_TEMPLATE/` of the repository, and from no other location. The rendering of this repository from apoikia writes the forms there, together with `config.yml`, which restricts the creation of entries to the forms. They are published by committing and pushing the rendered repository.
+**Publishing the forms.** Each form is a YAML file, which assigns its type to the entries that it creates. GitHub reads the forms only from the folder of the forms of the repository (`.github/ISSUE_TEMPLATE/`). The rendering of this repository from apoikia writes the forms there, together with the configuration file of the forms (`config.yml`), which restricts the creation of entries to the forms. They are published by committing and pushing the rendered repository.
 
 > [!CHECK] Under **Issues**, **New issue** lists the forms, and an entry created from the form *Meeting: Logistics* carries the type `Logistics`.
 
@@ -48,9 +48,9 @@ A new GitHub Project is private: only the members of the organization see it.
 2. Open the menu **…** at the top right of the GitHub Project, and select **Settings**, then **Manage access**. Set the base role of the members of the organization to *Write*: a form adds an entry to a GitHub Project only when the author of the entry holds this role.
 3. In the menu **…**, select **Workflows**, and turn off the workflow **Auto-add to project**, which would collect the entries of every kind.
 
-**Leaving the field `Status` aside.** The [state of an entry](../usage/project.md#states) follows from the field `Scheduled` and from the closing of the entry, so that the process ignores the field `Status`, which GitHub creates in every GitHub Project. Its two built-in workflows stay enabled: *Item added to project* sets `Proposed`, and *Item closed* sets `Done`. The field shows neither the assignment to a meeting nor a cancellation; in each view, its column is hidden from the menu of its header, with **Hide field**.
+**Leaving the field `Status` aside.** The [state of an entry](../usage/project.md#states) follows from the field `Scheduled` and from the closing of the entry, so that the process ignores the field `Status`, which GitHub creates in every GitHub Project. Its two built-in workflows stay enabled: *Item added to project* sets `Proposed`, and *Item closed* sets `Done`. However, the field shows neither the assignment to a meeting nor a cancellation. Therefore, in each view, its column is hidden from the menu of its header, with **Hide field**.
 
-**Adding the fields.** A view shows, filters and groups the entries by a field of the GitHub Project only, and a form cannot fill such a field. The workflow `.github/workflows/project-fields.yml` of the repository therefore copies some answers of the forms to these fields, each time an entry is posted or edited. Add this field to the Project:
+**Adding the fields.** A view shows, filters and groups the entries by a field of the GitHub Project only, whereas a form cannot fill such a field. Therefore, the workflow of the fields (`.github/workflows/project-fields.yml`) copies some answers of the forms to these fields, each time an entry is posted or edited. Add this field to the Project:
 
 | Field | Type | Options |
 | ----- | ---- | ------- |
@@ -85,4 +85,4 @@ The views of the GitHub Project serve the organizer, and leave the dashboard una
 
 The file `team-meetings/config.toml` is rendered from the key `team_workspace` of the specification of the organization: the organization, the number of the GitHub Project (the last segment of its address), the name of the team, and the weekday and time of the meeting. The durations of the parts are adjusted in the file itself, which later renderings leave unchanged. The other keys are described in the [configuration of the dashboard](dashboard-reference.md#configuration).
 
-> [!CHECK] The dashboard, started as described in the [dashboard guide](../usage/dashboard.md#start), shows the entries of the GitHub Project. If the dashboard shows an empty board while the GitHub Project holds entries, compare the names of the fields and of the issue types with those of `config.toml`.
+> [!CHECK] The dashboard, started as described in the [dashboard guide](../usage/dashboard.md#start), shows the entries of the GitHub Project. If the dashboard shows an empty board while the GitHub Project holds entries, compare the names of the fields and of the issue types with those of the configuration file (`config.toml`).
