@@ -11,7 +11,7 @@ A production is recorded once it exists: after the talk is given, the poster pre
 3. Under **Assignees**, at the right of the form, select the members of the team who are authors and who are to be notified.
 4. Select **Create**.
 
-The entry is then closed automatically: a production is a record, and calls for no further treatment. It is listed in the GitHub Project [Productions](https://github.com/orgs/{{ org_login }}/projects/{{ team_workspace.productions.project_number }}), with its nature and its date.
+The entry is then closed automatically: a production is a record, and does not call for further treatment. It is listed in the GitHub Project [Productions](https://github.com/orgs/{{ org_login }}/projects/{{ team_workspace.productions.project_number }}), with its nature and its date.
 
 ## Fields
 
@@ -71,7 +71,8 @@ The description holds the abstract or a summary.
 The field designates the place where the production is found, following the [convention of the links](../../../team-meetings/docs/usage/forms.md#links):
 
 - **Production held by an archive:** the link gives the DOI of an article, the address of a thesis on an institutional archive, or the address of a poster on a public repository. The production is thus recorded without copying its file.
-- **Production held by no archive:** the file is dragged into the field, and is then stored with the entry.
+- **Production not held by an archive:** the file is dragged into the field, and is then stored with the entry.
+- **References:** the external studies that support the production follow, each on a line `- Reference:`.
 
 ## Retrieving a production
 
