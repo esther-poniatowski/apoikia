@@ -51,7 +51,7 @@ The values of a single-select property form a partition of the repositories:
 3. **Policy-relevant**: two values are distinct only if some rule or report treats them differently. Indeed, a distinction can be added later, whereas removing one forces a reclassification.
 4. **Stable**: values describe what a repository is (`type`) or its stage (`lifecycle`), never transient facts such as the person currently working on it.
 
-Each value receives a one-line definition, since an undefined category is applied inconsistently. The values of `type` and the prefixes of repository names correspond one to one (for instance `study` and `study-<name>`).
+Each value receives a one-line definition, since an undefined category is applied inconsistently. The kind of a repository is carried by `type`, not by its name: a naming pattern can be recommended but not imposed, since repositories brought into an organization as forks keep the name of their source.
 
 ### Proposed schema
 

@@ -61,7 +61,8 @@ Unblocks: setup phase 4 (templates call these workflows instead of embedding CI)
 
 The repositories of an organization are rendered from apoikia rather than written by hand (see [Templates and propagation](docs/concepts/templates-and-propagation.md)).
 
-- [ ] Decide the naming pattern left as TODO in `CONTRIBUTING.md.jinja`, with prefixes in one-to-one correspondence with the values of the property `type`.
+- [ ] Replace the naming TODO of `CONTRIBUTING.md.jinja` by a recommendation (lowercase, hyphen-separated; a fork keeps the name of its source), with no type prefix: an organization whose research repositories are forks of personal repositories cannot impose one, so the kind is carried by the custom property `type` alone.
+- [ ] In the template `github`, make the forms *Task* and *Bug* set an issue type (`type: Task`, `type: Bug`) instead of the labels `task` and `bug`, as the form *Goal* does; then remove from the description of the key `labels` in the schema the mention that it must include them, so that an organization may choose its labels freely.
 - [ ] Decide whether the templates of member repositories share `copier.yml` with the organization templates, whose questions differ, or live in a separate repository.
 - [ ] Templates of member repositories, with Copier questions for the language (Python, MATLAB) and the kind (tool, study).
 - [ ] Include a `gitleaks` hook in the `pre-commit` configuration of every member template: on the Free and Team plans, push protection does not cover private repositories.

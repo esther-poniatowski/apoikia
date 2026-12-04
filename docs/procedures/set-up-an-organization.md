@@ -21,7 +21,7 @@ Phase 0 produces the decisions of the organization, recorded in the specificatio
 - [ ] **Plan**: obtain GitHub Team through the GitHub Education verification of an owner ([Obtaining the academic plan](obtain-the-academic-plan.md)). Then check whether the institution operates a GitHub Enterprise account (needed only for SAML SSO and custom repository roles).
 - [ ] **Owners**: designate two or three owners (PI and one or two permanent members).
 - [ ] **Licenses and intellectual property**: confirm with the technology transfer office who owns the code produced by employees and doctoral students. Then fix the default licenses (`license_policy`) and the exceptions imposed by industrial contracts or funders.
-- [ ] **Naming**: lowercase, hyphenated, with prefixes in one-to-one correspondence with the values of `type` (`tool-`, `study-`, `experiment-`, ...).
+- [ ] **Naming**: recommend lowercase names with words separated by hyphens. The kind of a repository is recorded by the property `type`, not by a prefix of its name, since a fork keeps the name of its source ([Classification](../concepts/classification.md)).
 - [ ] **Custom properties**: names, allowed values and their definitions, defaults, editors ([Defining the classification](define-the-classification.md), steps 1 and 2).
 - [ ] **Topic vocabulary**: 15 to 30 canonical terms in `topics` ([Defining the classification](define-the-classification.md), step 3).
 - [ ] **Publication policy**: who makes a repository public, and when (`publication_policy`, `release_archive`).

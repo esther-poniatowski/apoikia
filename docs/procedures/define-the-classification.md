@@ -18,7 +18,6 @@ For each single-select property:
 2. Check that the values are mutually exclusive and collectively exhaustive. Then add the sentinel `unclassified` as default, and a residual value where needed.
 3. Merge two values when no rule or report treats them differently.
 4. Write a one-line definition for each value, and the rule that resolves overlaps.
-5. Align the values of `type` with the prefixes of repository names.
 
 ## 3. Define the topic vocabulary
 
