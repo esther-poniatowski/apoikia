@@ -104,9 +104,3 @@ The planning of a team (meetings, project tracking, discussions) is provided by 
 - [ ] Render the template `team-workspace` from the example specification in CI (phase 3).
 - [ ] Read the GitHub Project through one transport: the dashboard uses its own HTTP client, and the other commands the GitHub CLI.
 - [ ] Decide the criterion on which a team reviews its meeting process, since the dashboard no longer produces a time summary.
-
-## Training
-
-Independent of the phases above.
-
-- [ ] Move the presentations on programming practices from techne; the Overleaf presentation needs the agreement of its co-author before publication.
